@@ -210,3 +210,48 @@ h1, h2, h3, h4, h5, h6 {
   background: #ffffff;
   box-shadow: 0 0 0 4px rgba(34, 88, 255, 0.08);
 }
+
+/* TrySoro-inspired Animations */
+@keyframes soro-shine {
+  0% { background-position: -200% 0; }
+  25% { background-position: 200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes soro-bounce-up {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes soro-float {
+  0% { transform: translateY(3px); }
+  100% { transform: translateY(-3px); }
+}
+
+@keyframes soro-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-soro-shine {
+  background-size: 200% 100%;
+  animation: soro-shine 4s ease-in-out infinite;
+}
+
+.animate-soro-bounce {
+  animation: soro-bounce-up 4s ease-in-out infinite;
+}
+
+.animate-soro-float {
+  animation: soro-float 1.8s ease-in-out infinite alternate;
+}
+
+.animate-soro-marquee {
+  display: flex;
+  width: max-content;
+  animation: soro-marquee 45s linear infinite;
+}
+
+.animate-soro-marquee:hover {
+  animation-play-state: paused;
+}

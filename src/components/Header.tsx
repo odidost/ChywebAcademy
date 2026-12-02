@@ -96,6 +96,13 @@ export default function Header() {
       tag: "AEO + GEO",
     },
     {
+      name: "B2B & Ecommerce SEO",
+      desc: "Rank on Google, ChatGPT & Perplexity for consistent leads.",
+      href: "/seo-agency-nigeria",
+      icon: <Search className="text-[#2258FF]" size={18} />,
+      tag: "B2B + Ecom",
+    },
+    {
       name: "Ecommerce SEO",
       desc: "Get found on Jumia, Google, and conversational AI Search.",
       href: "/ecommerce-seo-agency-nigeria",
