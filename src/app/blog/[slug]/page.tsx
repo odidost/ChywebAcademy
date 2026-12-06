@@ -5,7 +5,22 @@ import { ArrowLeft, Calendar, User } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
-export const revalidate = 60; // Cache for 60 seconds (ISR) to reduce edge requests
+export const revalidate = 86400; // Revalidate once per day (on-demand invalidation via /api/revalidate)
+
+export async function generateStaticParams() {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
+    return [];
+  }
+  try {
+    const { data: posts } = await supabase
+      .from('blog_posts')
+      .select('slug')
+      .eq('published', true);
+    return (posts || []).filter((p) => p.slug).map((p) => ({ slug: p.slug }));
+  } catch {
+    return [];
+  }
+}
 
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;

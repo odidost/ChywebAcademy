@@ -2,7 +2,7 @@ import BlogClient from './BlogClient';
 import { getPageMetadata } from "@/lib/seo";
 import { supabase } from '@/lib/supabase';
 
-export const revalidate = 60; // Cache for 60 seconds (ISR) to reduce edge requests
+export const revalidate = 86400; // Revalidate once per day (on-demand invalidation via /api/revalidate)
 
 export async function generateMetadata() {
   return getPageMetadata('/blog', {
@@ -12,12 +12,20 @@ export async function generateMetadata() {
 }
 
 export default async function BlogPage() {
-  // Fetch only published blog posts, ordered by most recent first
+  // Fetch only published blog posts and strip heavy markdown bodies from RSC props
   const { data: posts } = await supabase
     .from('blog_posts')
-    .select('*')
+    .select('id, title, slug, excerpt, featured_image, published_at, content')
     .eq('published', true)
     .order('published_at', { ascending: false });
 
-  return <BlogClient initialPosts={posts || []} />;
+  const summaries = (posts || []).map(({ content, ...rest }) => {
+    const wordCount = content ? content.trim().split(/\s+/).length : 0;
+    return {
+      ...rest,
+      readTimeMins: Math.max(1, Math.ceil(wordCount / 200)),
+    };
+  });
+
+  return <BlogClient initialPosts={summaries} />;
 }

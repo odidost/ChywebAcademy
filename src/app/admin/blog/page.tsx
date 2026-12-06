@@ -139,6 +139,23 @@ export default function BlogManager() {
     }));
   };
 
+  const triggerBlogRevalidate = async (slug?: string) => {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session?.access_token) return;
+      await fetch('/api/revalidate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify({ slug }),
+      });
+    } catch {
+      // Non-blocking fallback: ISR still refreshes on schedule
+    }
+  };
+
   const handleSave = async () => {
     // Exclude meta_title from payload since it's not in the database schema yet
     const { meta_title, ...restForm } = editForm;
@@ -151,6 +168,7 @@ export default function BlogManager() {
     if (isCreating) {
       const { error } = await supabase.from('blog_posts').insert([dataToSave]);
       if (!error) {
+        await triggerBlogRevalidate(restForm.slug);
         setIsCreating(false);
         setEditingId(null);
         fetchPosts();
@@ -160,6 +178,7 @@ export default function BlogManager() {
     } else if (editingId) {
       const { error } = await supabase.from('blog_posts').update(dataToSave).eq('id', editingId);
       if (!error) {
+        await triggerBlogRevalidate(restForm.slug);
         setEditingId(null);
         fetchPosts();
       } else {
@@ -169,8 +188,10 @@ export default function BlogManager() {
   };
 
   const handleDelete = async (id: string) => {
+    const target = posts.find((p) => p.id === id);
     if (confirm('Are you sure you want to delete this blog post?')) {
       await supabase.from('blog_posts').delete().eq('id', id);
+      await triggerBlogRevalidate(target?.slug);
       fetchPosts();
     }
   };

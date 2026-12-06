@@ -14,9 +14,10 @@ export default function Header() {
 
   const links = [
     { name: "Home", href: "/" },
-    { name: "About Us", href: "/about" },
+    { name: "Student Work", href: "/student-work" },
     { name: "Success Stories", href: "/success-stories" },
     { name: "Pricing", href: "/pricing" },
+    { name: "About Us", href: "/about" },
     { name: "Blog", href: "/blog" },
     { name: "Contact", href: "/contact" },
   ];
@@ -49,6 +50,13 @@ export default function Header() {
       href: "/digital-marketing",
       icon: <Megaphone className="text-[#2258FF]" size={20} />,
       duration: "10 Weeks",
+    },
+    {
+      name: "Digital Marketing Training (Nigeria)",
+      desc: "Hands-on cohort training, AI workflows & mentorship by Oko David.",
+      href: "/digital-marketing-training-nigeria",
+      icon: <Award className="text-[#2258FF]" size={20} />,
+      duration: "Academy",
     },
     {
       name: "Graphic Design",
@@ -127,7 +135,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
           {/* Courses Mega Dropdown */}
           <div
             className="relative"

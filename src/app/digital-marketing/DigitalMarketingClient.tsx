@@ -68,6 +68,9 @@ export default function DigitalMarketingPage() {
               <Link href="#syllabus" className="px-8 py-4 rounded-xl bg-slate-200/60 border border-slate-355 text-slate-800 font-bold text-base hover:bg-slate-200/80 transition-all">
                 View Syllabus
               </Link>
+              <Link href="/student-work" className="px-6 py-4 rounded-xl bg-white border border-slate-300 text-[#2258FF] font-bold text-base hover:bg-slate-50 transition-all">
+                See Our Work &amp; Virtual Cohorts
+              </Link>
             </div>
 
             <div className="grid grid-cols-2 gap-4 text-xs font-semibold text-slate-600 border-t border-slate-300 pt-6 w-full">

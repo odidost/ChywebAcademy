@@ -4,9 +4,20 @@ import { useState, useRef } from "react";
 import { Search, Calendar, User, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 
+export interface BlogSummary {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt?: string | null;
+  featured_image?: string | null;
+  published_at: string;
+  content?: string | null;
+  readTimeMins?: number;
+}
+
 const POSTS_PER_PAGE = 8;
 
-export default function BlogPage({ initialPosts = [] }: { initialPosts?: any[] }) {
+export default function BlogPage({ initialPosts = [] }: { initialPosts?: BlogSummary[] }) {
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -17,9 +28,11 @@ export default function BlogPage({ initialPosts = [] }: { initialPosts?: any[] }
   const categories = ["All", "Article", "SEO", "Web Design", "AI Productivity", "Digital Marketing", "Graphic Design"];
 
   const articles = initialPosts.map(post => {
-    // Basic read time estimation (200 words per minute)
-    const wordCount = post.content ? post.content.split(/\s+/).length : 0;
-    const readTimeMins = Math.max(1, Math.ceil(wordCount / 200));
+    // Use server-computed readTimeMins when present so full post bodies aren't serialized to /blog
+    const readTimeMins =
+      typeof post.readTimeMins === "number"
+        ? post.readTimeMins
+        : Math.max(1, Math.ceil((post.content ? post.content.split(/\s+/).length : 0) / 200));
 
     // Format date
     const dateObj = new Date(post.published_at);
@@ -94,9 +107,8 @@ export default function BlogPage({ initialPosts = [] }: { initialPosts?: any[] }
               <button
                 key={cat}
                 onClick={() => handleCategoryChange(cat)}
-                className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                  activeCategory === cat ? "bg-brand-emerald text-white shadow-sm" : "bg-slate-100 text-slate-600 hover:text-brand-navy hover:bg-slate-200"
-                }`}
+                className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${activeCategory === cat ? "bg-brand-emerald text-white shadow-sm" : "bg-slate-100 text-slate-600 hover:text-brand-navy hover:bg-slate-200"
+                  }`}
               >
                 {cat}
               </button>
@@ -198,11 +210,10 @@ export default function BlogPage({ initialPosts = [] }: { initialPosts?: any[] }
                     onClick={() => handlePageChange(currentPage - 1)}
                     disabled={currentPage === 1}
                     aria-label="Previous Page"
-                    className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                      currentPage === 1
-                        ? "opacity-40 cursor-not-allowed bg-slate-100 text-slate-400"
-                        : "bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900"
-                    }`}
+                    className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${currentPage === 1
+                      ? "opacity-40 cursor-not-allowed bg-slate-100 text-slate-400"
+                      : "bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900"
+                      }`}
                   >
                     <ChevronLeft size={16} />
                     <span>Previous</span>
@@ -213,11 +224,10 @@ export default function BlogPage({ initialPosts = [] }: { initialPosts?: any[] }
                       <button
                         key={pageNum}
                         onClick={() => handlePageChange(pageNum)}
-                        className={`w-8 h-8 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                          currentPage === pageNum
-                            ? "bg-brand-emerald text-white shadow-sm"
-                            : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
-                        }`}
+                        className={`w-8 h-8 rounded-lg text-xs font-bold transition-all cursor-pointer ${currentPage === pageNum
+                          ? "bg-brand-emerald text-white shadow-sm"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
+                          }`}
                       >
                         {pageNum}
                       </button>
@@ -228,11 +238,10 @@ export default function BlogPage({ initialPosts = [] }: { initialPosts?: any[] }
                     onClick={() => handlePageChange(currentPage + 1)}
                     disabled={currentPage === totalPages}
                     aria-label="Next Page / View More"
-                    className={`inline-flex items-center gap-1 px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                      currentPage === totalPages
-                        ? "opacity-40 cursor-not-allowed bg-slate-100 text-slate-400"
-                        : "bg-brand-emerald hover:bg-brand-emerald-hover text-white shadow-sm"
-                    }`}
+                    className={`inline-flex items-center gap-1 px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${currentPage === totalPages
+                      ? "opacity-40 cursor-not-allowed bg-slate-100 text-slate-400"
+                      : "bg-brand-emerald hover:bg-brand-emerald-hover text-white shadow-sm"
+                      }`}
                   >
                     <span>View More / Next</span>
                     <ChevronRight size={16} />

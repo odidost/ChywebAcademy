@@ -50,25 +50,37 @@ export default function Footer() {
           <h4 className="text-white font-bold mb-6 text-xs uppercase tracking-wider font-sans">Programs</h4>
           <ul className="flex flex-col gap-3.5">
             <li>
-              <Link href="/seo-training" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/seo-training" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 SEO Training
               </Link>
             </li>
             <li>
-              <Link href="/web-design" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/web-design" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 Web Design
               </Link>
             </li>
             <li>
-              <Link href="/digital-marketing" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/digital-marketing" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 Digital Marketing
               </Link>
             </li>
             <li>
-              <Link href="/courses" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/digital-marketing-training-nigeria" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+                <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
+                Training Nigeria
+              </Link>
+            </li>
+            <li>
+              <Link href="/student-work" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+                <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
+                Student Work
+              </Link>
+            </li>
+            <li>
+              <Link href="/courses" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 All Courses
               </Link>
@@ -81,37 +93,37 @@ export default function Footer() {
           <h4 className="text-white font-bold mb-6 text-xs uppercase tracking-wider font-sans">Hospitality</h4>
           <ul className="flex flex-col gap-3.5">
             <li>
-              <Link href="/hospitality-digital-marketing-agency-nigeria" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/hospitality-digital-marketing-agency-nigeria" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 Hospitality Marketing
               </Link>
             </li>
             <li>
-              <Link href="/hospitality-web-designer-nigeria" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/hospitality-web-designer-nigeria" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 Hospitality Web Design
               </Link>
             </li>
             <li>
-              <Link href="/hotel-digital-marketing-agency-nigeria" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/hotel-digital-marketing-agency-nigeria" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 Hotel Digital Marketing
               </Link>
             </li>
             <li>
-              <Link href="/hotel-booking-web-designer-nigeria" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/hotel-booking-web-designer-nigeria" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 Hotel Booking Engines
               </Link>
             </li>
             <li>
-              <Link href="/hotel-seo-agency-nigeria" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/hotel-seo-agency-nigeria" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 Hotel SEO (AEO & GEO)
               </Link>
             </li>
             <li>
-              <Link href="/hospitality-audit" className="text-amber-400 text-sm hover:text-amber-300 transition-colors font-bold flex items-center gap-1 group">
+              <Link href="/hospitality-audit" prefetch={false} className="text-amber-400 text-sm hover:text-amber-300 transition-colors font-bold flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-amber-400" />
                 Property Audit
               </Link>
@@ -124,37 +136,37 @@ export default function Footer() {
           <h4 className="text-white font-bold mb-6 text-xs uppercase tracking-wider font-sans">Real Estate & Health</h4>
           <ul className="flex flex-col gap-3.5">
             <li>
-              <Link href="/seo-for-real-estate-developers-in-nigeria" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/seo-for-real-estate-developers-in-nigeria" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 Developer SEO
               </Link>
             </li>
             <li>
-              <Link href="/real-estate-web-designer-nigeria" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/real-estate-web-designer-nigeria" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 Real Estate Web Design
               </Link>
             </li>
             <li>
-              <Link href="/healthcare-digital-marketing-nigeria" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/healthcare-digital-marketing-nigeria" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 Healthcare Marketing
               </Link>
             </li>
             <li>
-              <Link href="/healthcare-web-designer-nigeria" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/healthcare-web-designer-nigeria" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 Healthcare Web Design
               </Link>
             </li>
             <li>
-              <Link href="/seo-for-healthcare-nigeria" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/seo-for-healthcare-nigeria" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 Healthcare SEO (AEO)
               </Link>
             </li>
             <li>
-              <Link href="/ecommerce-seo-agency-nigeria" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/ecommerce-seo-agency-nigeria" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 Ecommerce SEO
               </Link>
@@ -167,19 +179,19 @@ export default function Footer() {
           <h4 className="text-white font-bold mb-6 text-xs uppercase tracking-wider font-sans">Support & Resources</h4>
           <ul className="flex flex-col gap-3.5 mb-6">
             <li>
-              <Link href="/free-resources" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/free-resources" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 Free Resources
               </Link>
             </li>
             <li>
-              <Link href="/career-services" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/career-services" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 Career Services
               </Link>
             </li>
             <li>
-              <Link href="/faq" className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/faq" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 FAQ
               </Link>
@@ -205,7 +217,7 @@ export default function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500 font-sans relative z-10">
-        <p>&copy; {new Date().getFullYear()} Chyweb Academy. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} ChyWeb Digital (formerly ChyWeb Academy). All rights reserved.</p>
         <p>Empowering Digital Growth in Nigeria</p>
       </div>
     </footer>

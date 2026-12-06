@@ -1,0 +1,10 @@
+/out
+/out.zip
+/.next
+/node_modules
+*.tsbuildinfo
+.vscode
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*

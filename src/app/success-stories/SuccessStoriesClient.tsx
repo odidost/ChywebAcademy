@@ -39,9 +39,24 @@ export default function SuccessStoriesPage() {
             Student Outcomes
           </span>
           <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 font-sans">Student Success Stories</h1>
-          <p className="text-slate-600 text-base md:text-lg">
+          <p className="text-slate-600 text-base md:text-lg mb-6">
             Read real-world testimonials of students, business owners, and graduates who transformed their careers and businesses through Chyweb Academy.
           </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link
+              href="/student-work"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#2258FF] hover:bg-[#1040e6] text-white font-bold text-sm shadow-md transition-all"
+            >
+              <span>Inspect Live Work &amp; Projects</span>
+              <ArrowUpRight size={16} />
+            </Link>
+            <Link
+              href="/enroll"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-slate-900 font-bold text-sm transition-all"
+            >
+              <span>Enroll in Virtual Cohort</span>
+            </Link>
+          </div>
         </div>
 
         {/* Transition Stories Cards */}

@@ -1,12 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Compress assets with gzip/brotli
+  // Compress responses and omit unnecessary X-Powered-By header
   compress: true,
+  poweredByHeader: false,
 
-  // Modern image optimization formats
+  // Cache optimized images for 1 year to avoid repeat transformations
   images: {
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 31536000,
   },
 
   // Performance optimizations
@@ -19,11 +21,20 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/:all*(svg|jpg|png|webp|ico|woff|woff2|ttf)",
+        source: "/:all*(svg|jpg|jpeg|png|webp|avif|gif|ico|woff|woff2|ttf)",
         headers: [
           {
             key: "Cache-Control",
             value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/chyweb-digital-portfolio.pdf",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=86400",
           },
         ],
       },
