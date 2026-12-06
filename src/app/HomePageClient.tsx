@@ -34,9 +34,10 @@ import {
 import AutomatedRevenueSystems from "@/components/AutomatedRevenueSystems";
 
 const WHATSAPP_NUMBER = "2349067623555";
+const STEPHEN_WHATSAPP_NUMBER = "2348138780514";
 
-function getWhatsAppUrl(message: string) {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+function getWhatsAppUrl(message: string, phone: string = WHATSAPP_NUMBER) {
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 
 function GoogleGIcon({ size = 14 }: { size?: number }) {
@@ -679,9 +680,9 @@ export default function HomePageClient() {
   return (
     <div className="w-full min-h-screen bg-white text-black selection:bg-[#4353FF] selection:text-white pb-20 md:pb-0">
       {/* ================================================================
-          SECTION 1: HERO + WAB-STYLE 4-METRIC STRIP (EXACT #4353FF BLUE + DEPTH)
+          SECTION 1: HERO + COMPACT 4-METRIC STRIP (Matched to DM Mastery Hero Rhythm)
       ================================================================ */}
-      <section className="relative bg-[#4353FF] text-white pt-14 pb-16 md:pt-20 md:pb-20 px-4 overflow-hidden">
+      <section className="relative bg-[#4353FF] text-white pt-10 pb-12 lg:pt-14 lg:pb-16 px-4 overflow-hidden">
         {/* Soft Zenith Glow & Architectural Grid */}
         <div
           aria-hidden="true"
@@ -697,112 +698,108 @@ export default function HomePageClient() {
           }}
         />
 
-        <div className="max-w-[1140px] mx-auto relative z-10">
-          <div className="max-w-[860px] mx-auto text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 border border-white/25 mb-7 max-w-full"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#6EE7B7] animate-pulse flex-shrink-0" />
-              <span className="text-[11px] sm:text-xs font-semibold tracking-[0.06em] sm:tracking-wider uppercase text-[#BFD2FF] whitespace-nowrap">
-                Digital Marketing Agency in Lagos, Nigeria
-              </span>
-            </motion.div>
+        <div className="max-w-3xl mx-auto text-center flex flex-col items-center relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1 text-xs font-bold text-[#E0E7FF] mb-4 max-w-full"
+          >
+            <span className="w-2 h-2 rounded-full bg-[#6EE7B7] animate-pulse flex-shrink-0" />
+            <span className="whitespace-nowrap">Digital Marketing Agency in Lagos, Nigeria</span>
+          </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.05 }}
-              className="font-soro-display text-[38px] sm:text-[54px] md:text-[64px] leading-[1.12] tracking-normal !font-normal !text-[#E0E7FF] mb-6"
-            >
-              We Grow Nigerian Businesses with{" "}
-              <span className="text-white underline decoration-[#A5B4FC]/60 underline-offset-[10px] decoration-[3px]">
-                Web Design, SEO &amp; Paid Meta Ads
-              </span>
-            </motion.h1>
+          <motion.h1
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.05 }}
+            className="font-soro-display text-3xl sm:text-5xl lg:text-[54px] leading-[1.08] tracking-normal !font-normal !text-[#E0E7FF] mb-4"
+          >
+            We Grow Nigerian Businesses with{" "}
+            <span className="text-white underline decoration-[#A5B4FC]/60 decoration-4 underline-offset-8">
+              Web Design, SEO &amp; Paid Meta Ads
+            </span>
+          </motion.h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-[18px] sm:text-[22px] md:text-[24px] leading-[1.35] text-white/85 max-w-[700px] mx-auto mb-9 font-normal"
-            >
-              So that you can attract the customers you deserve — with high-converting websites, Google &amp; AI search rankings, and ROI-tracked Meta campaigns.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-              className="flex flex-wrap items-center justify-center gap-4 mb-6"
-            >
-              <a
-                href={getWhatsAppUrl(
-                  "Hello David, I'd like to book my free 30-minute strategy call with ChyWeb Digital."
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-10 sm:px-14 py-4 rounded-full bg-white hover:bg-[#F4F6FF] text-[#4353FF] font-semibold text-[17px] sm:text-[18px] leading-[24px] shadow-[0_14px_34px_rgba(11,15,25,0.22)] hover:scale-[1.02] transition-all"
-              >
-                <MessageCircle size={18} />
-                <span>Book a Free Call</span>
-                <ArrowRight size={17} />
-              </a>
-
-              <a
-                href="#services"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white border-2 border-white/80 font-semibold text-[17px] leading-[24px] transition-all"
-              >
-                <span>How Can We Help?</span>
-              </a>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.22 }}
-              className="inline-flex items-center justify-center gap-2.5 mb-12"
-            >
-              <div className="flex -space-x-2">
-                <span className="w-7 h-7 rounded-full bg-[#0F172A] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#4353FF]">
-                  P
-                </span>
-                <span className="w-7 h-7 rounded-full bg-[#059669] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#4353FF]">
-                  M
-                </span>
-                <span className="w-7 h-7 rounded-full bg-[#7C3AED] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#4353FF]">
-                  T
-                </span>
-                <span className="w-7 h-7 rounded-full bg-[#0284C7] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#4353FF]">
-                  S
-                </span>
-              </div>
-              <span className="text-sm text-white/85">
-                <strong className="text-white font-semibold">Verified client systems</strong> across Nigeria
-              </span>
-              <VerifiedBadge inverse />
-            </motion.div>
-          </div>
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="text-base sm:text-lg leading-relaxed text-white/85 max-w-2xl mb-6 font-normal"
+          >
+            Attract the customers you deserve — with high-converting websites, Google &amp; AI
+            search rankings, and ROI-tracked Meta campaigns.
+          </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.26 }}
-            className="max-w-[980px] mx-auto rounded-[20px] bg-[#5463FD]/45 border border-white/20 backdrop-blur-sm grid grid-cols-2 lg:grid-cols-4 overflow-hidden shadow-[0_12px_36px_rgba(11,15,25,0.12)]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.45, delay: 0.15 }}
+            className="flex items-center justify-center gap-2.5 mb-7"
           >
-            {HERO_STATS.map((stat, idx) => (
+            <div className="flex -space-x-2">
+              <span className="w-8 h-8 rounded-full bg-[#0F172A] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#4353FF]">
+                P
+              </span>
+              <span className="w-8 h-8 rounded-full bg-[#059669] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#4353FF]">
+                M
+              </span>
+              <span className="w-8 h-8 rounded-full bg-[#7C3AED] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#4353FF]">
+                T
+              </span>
+              <span className="w-8 h-8 rounded-full bg-[#0284C7] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#4353FF]">
+                S
+              </span>
+            </div>
+            <span className="text-xs sm:text-sm text-white/90">
+              <strong className="text-white font-semibold">Verified client systems</strong>{" "}across
+              Nigeria
+            </span>
+            <VerifiedBadge inverse />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.2 }}
+            className="flex flex-wrap items-center justify-center gap-3.5 mb-8"
+          >
+            <a
+              href={getWhatsAppUrl(
+                "Hello David, I'd like to book my free 30-minute strategy call with ChyWeb Digital."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-[#F4F6FF] text-[#4353FF] px-8 py-3.5 text-sm font-bold shadow-[0_12px_28px_rgba(11,15,25,0.22)] hover:scale-[1.02] transition-all"
+            >
+              <MessageCircle size={16} />
+              <span>Book a Free Call</span>
+              <ArrowRight size={15} />
+            </a>
+
+            <a
+              href="#services"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/50 bg-white/10 hover:bg-white/20 text-white px-7 py-3.5 text-sm font-bold transition-colors"
+            >
+              <span>How Can We Help?</span>
+            </a>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.25 }}
+            className="w-full max-w-2xl grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-6 border-t border-white/20"
+          >
+            {HERO_STATS.map((stat) => (
               <div
                 key={stat.label}
-                className={`p-5 sm:p-6 text-center hover:bg-white/5 transition-colors border-white/15 ${idx % 2 === 0 ? "border-r" : ""
-                  } ${idx < 2 ? "border-b lg:border-b-0" : ""} ${idx < 3 ? "lg:border-r" : "lg:border-r-0"
-                  }`}
+                className="rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 text-center backdrop-blur-xs hover:bg-white/15 transition-colors"
               >
-                <div className="font-soro-display text-2xl sm:text-3xl !font-normal tracking-normal mb-1.5 text-white tabular-nums">
+                <div className="text-base sm:text-lg font-extrabold tracking-tight text-white tabular-nums">
                   {stat.value}
                 </div>
-                <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-[#E0E7FF]">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[#E0E7FF] mt-0.5 leading-tight">
                   {stat.label}
                 </div>
               </div>
@@ -1009,7 +1006,7 @@ export default function HomePageClient() {
                     </span>
                     <div className="text-right">
                       <div
-                        className={`font-soro-display text-xl !font-normal leading-tight tabular-nums ${card.featured ? "text-white" : "text-black"
+                        className={`text-xl font-extrabold tracking-tight leading-tight tabular-nums ${card.featured ? "text-white" : "text-[#0F172A]"
                           }`}
                       >
                         {card.price}
@@ -1252,7 +1249,7 @@ export default function HomePageClient() {
       </section>
 
       {/* ================================================================
-          SECTION 5: FOUNDER & LEADERSHIP DUO ("Hi, I'm Oko David" + "Hi, I'm Stephen Odido")
+          SECTION 5: EXECUTIVE LEADERSHIP DUO ("Hi, I'm Oko David" + "Hi, I'm Stephen Odido")
       ================================================================ */}
       <section id="team" className="py-20 md:py-24 bg-[#fafafa] border-b border-[#ebebeb]">
         <div className="max-w-[1160px] mx-auto px-4">
@@ -1269,14 +1266,15 @@ export default function HomePageClient() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 items-stretch">
-            {/* Profile 1: Oko David */}
-            <div className="rounded-[32px] bg-white border border-[#ebebeb] p-7 sm:p-9 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.05)] flex flex-col justify-between">
+            {/* Profile 1: Oko David — Head of Marketing */}
+            <div className="rounded-[28px] bg-white border border-[#E5E7EB] p-7 sm:p-9 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.06)] flex flex-col justify-between relative overflow-hidden">
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#4353FF] to-[#5F6DFD]" />
               <div>
-                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 pb-6 mb-6 border-b border-[#ebebeb] text-center sm:text-left">
-                  <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-[22px] overflow-hidden border border-[#ebebeb] shadow-sm bg-[#F7F8FC] flex-shrink-0">
+                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 pb-6 mb-6 border-b border-[#EAEEF4] text-center sm:text-left">
+                  <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-[20px] overflow-hidden border border-[#E5E7EB] shadow-xs bg-[#F7F8FC] flex-shrink-0">
                     <Image
                       src="/images/oko-david-headshot.webp"
-                      alt="Oko David Egbodor — Founder at ChyWeb Digital"
+                      alt="Oko David Egbodor — Head of Marketing at ChyWeb Digital"
                       fill
                       unoptimized
                       sizes="(max-width: 640px) 112px, 128px"
@@ -1284,59 +1282,59 @@ export default function HomePageClient() {
                     />
                   </div>
                   <div>
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-[#EEF0FF] text-[#4353FF] mb-2">
-                      SEO, Paid Ads &amp; Strategy
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-[0.14em] px-3 py-1 rounded-full bg-[#EEF0FF] text-[#4353FF] mb-2">
+                      Marketing Head · Growth &amp; SEO
                     </span>
-                    <h3 className="font-soro-display text-[26px] sm:text-[30px] leading-[1.15] !font-normal text-black mb-1">
+                    <h3 className="font-soro-display text-[26px] sm:text-[30px] leading-[1.15] !font-normal text-[#0F172A] mb-1">
                       Hi, I&apos;m Oko David
                     </h3>
-                    <p className="text-sm font-medium text-[#4353FF] mb-1.5">
-                      Founder &amp; Lead SEO / AI Search Strategist
+                    <p className="text-sm font-semibold text-[#4353FF] mb-1.5">
+                      Head of Marketing, SEO &amp; AI Search Strategy
                     </p>
-                    <div className="text-xs text-[#777777] flex items-center justify-center sm:justify-start gap-1.5">
+                    <div className="text-xs text-[#64748B] flex items-center justify-center sm:justify-start gap-1.5">
                       <MapPin size={13} className="text-[#4353FF]" />
                       <span>Lagos, Nigeria · 7+ Years Experience</span>
                     </div>
                   </div>
                 </div>
 
-                <ul className="space-y-4 mb-8">
+                <ul className="space-y-3.5 mb-8">
                   <li className="flex items-start gap-3">
-                    <span className="w-7 h-7 rounded-full bg-[#EEF0FF] text-[#4353FF] flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Award size={14} />
+                    <span className="w-5 h-5 rounded-full bg-[#EEF0FF] text-[#4353FF] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Check size={12} strokeWidth={2.75} />
                     </span>
                     <span className="text-[14.5px] text-[#334155] leading-relaxed">
                       <strong>7+ years of hands-on experience</strong> helping businesses rank higher, cut wasted ad spend, and generate qualified enquiries.
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="w-7 h-7 rounded-full bg-[#ECFDF5] text-[#059669] flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Users size={14} />
+                    <span className="w-5 h-5 rounded-full bg-[#EEF0FF] text-[#4353FF] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Check size={12} strokeWidth={2.75} />
                     </span>
                     <span className="text-[14.5px] text-[#334155] leading-relaxed">
-                      Delivered search, web, and Meta growth campaigns across <strong>healthcare, joinery, EdTech, hospitality, and ecommerce</strong>.
+                      Directs search, web, and Meta acquisition strategies across <strong>healthcare, joinery, EdTech, hospitality, and ecommerce</strong>.
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="w-7 h-7 rounded-full bg-[#F5F3FF] text-[#7C3AED] flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Sparkles size={14} />
+                    <span className="w-5 h-5 rounded-full bg-[#EEF0FF] text-[#4353FF] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Check size={12} strokeWidth={2.75} />
                     </span>
                     <span className="text-[14.5px] text-[#334155] leading-relaxed">
-                      Founder &amp; Lead Instructor at <strong>ChyWeb Academy</strong>, training business owners and specialists in practical SEO &amp; AI workflows.
+                      <strong>Senior Marketing Instructor</strong>{" "}at ChyWeb Academy, training business owners and specialists in practical SEO &amp; AI search workflows.
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="w-7 h-7 rounded-full bg-[#F0F9FF] text-[#0284C7] flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <CheckCircle2 size={14} />
+                    <span className="w-5 h-5 rounded-full bg-[#EEF0FF] text-[#4353FF] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Check size={12} strokeWidth={2.75} />
                     </span>
                     <span className="text-[14.5px] text-[#334155] leading-relaxed">
-                      I personally lead your free strategy call and hold our team accountable to real leads and plain-language reporting.
+                      Personally leads your free strategy call and holds our growth team accountable to measurable leads and plain-language reporting.
                     </span>
                   </li>
                 </ul>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <a
                   href={getWhatsAppUrl(
                     "Hello Oko David, I saw your profile on ChyWeb Digital and would like to discuss my growth strategy."
@@ -1350,7 +1348,7 @@ export default function HomePageClient() {
                 </a>
                 <Link
                   href="/seo-agency-nigeria"
-                  className="inline-flex items-center justify-center gap-1.5 px-6 py-3.5 rounded-full bg-white hover:bg-[#F7F8FC] text-black border border-[#ebebeb] hover:border-[#4353FF] font-semibold text-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-6 py-3.5 rounded-full bg-white hover:bg-[#F7F8FC] text-[#0F172A] border border-[#E5E7EB] hover:border-[#4353FF] font-semibold text-sm transition-colors"
                 >
                   <span>SEO Results</span>
                   <ArrowUpRight size={15} />
@@ -1358,14 +1356,15 @@ export default function HomePageClient() {
               </div>
             </div>
 
-            {/* Profile 2: Stephen Odido */}
-            <div className="rounded-[32px] bg-white border border-[#ebebeb] p-7 sm:p-9 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.05)] flex flex-col justify-between">
+            {/* Profile 2: Stephen Odido — Chief Technology Officer (CTO) */}
+            <div className="rounded-[28px] bg-white border border-[#E5E7EB] p-7 sm:p-9 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.06)] flex flex-col justify-between relative overflow-hidden">
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0F172A] to-[#4353FF]" />
               <div>
-                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 pb-6 mb-6 border-b border-[#ebebeb] text-center sm:text-left">
-                  <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-[22px] overflow-hidden border border-[#ebebeb] shadow-sm bg-[#F7F8FC] flex-shrink-0">
+                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 pb-6 mb-6 border-b border-[#EAEEF4] text-center sm:text-left">
+                  <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-[20px] overflow-hidden border border-[#E5E7EB] shadow-xs bg-[#F7F8FC] flex-shrink-0">
                     <Image
                       src="/images/stephen-odido-headshot.webp"
-                      alt="Stephen Odido — Lead Web Developer & AI Systems Architect"
+                      alt="Stephen Odido — Chief Technology Officer (CTO) at ChyWeb Digital"
                       fill
                       unoptimized
                       sizes="(max-width: 640px) 112px, 128px"
@@ -1373,62 +1372,63 @@ export default function HomePageClient() {
                     />
                   </div>
                   <div>
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-[#ECFDF5] text-[#059669] mb-2">
-                      Web Engineering, UI/UX &amp; AI
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-[0.14em] px-3 py-1 rounded-full bg-[#F1F5F9] text-[#0F172A] mb-2">
+                      Chief Technology Officer · CTO
                     </span>
-                    <h3 className="font-soro-display text-[26px] sm:text-[30px] leading-[1.15] !font-normal text-black mb-1">
+                    <h3 className="font-soro-display text-[26px] sm:text-[30px] leading-[1.15] !font-normal text-[#0F172A] mb-1">
                       Hi, I&apos;m Stephen Odido
                     </h3>
-                    <p className="text-sm font-medium text-[#059669] mb-1.5">
-                      Lead Web Developer, UI/UX &amp; AI Systems Architect
+                    <p className="text-sm font-semibold text-[#4353FF] mb-1.5">
+                      Chief Technology Officer (CTO) &amp; Systems Architect
                     </p>
-                    <div className="text-xs text-[#777777] flex items-center justify-center sm:justify-start gap-1.5">
-                      <MapPin size={13} className="text-[#059669]" />
-                      <span>Lagos, Nigeria · Web &amp; Product Systems</span>
+                    <div className="text-xs text-[#64748B] flex items-center justify-center sm:justify-start gap-1.5">
+                      <MapPin size={13} className="text-[#4353FF]" />
+                      <span>Lagos, Nigeria · Web &amp; AI Engineering</span>
                     </div>
                   </div>
                 </div>
 
-                <ul className="space-y-4 mb-8">
+                <ul className="space-y-3.5 mb-8">
                   <li className="flex items-start gap-3">
-                    <span className="w-7 h-7 rounded-full bg-[#EEF0FF] text-[#4353FF] flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Monitor size={14} />
+                    <span className="w-5 h-5 rounded-full bg-[#EEF0FF] text-[#4353FF] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Check size={12} strokeWidth={2.75} />
                     </span>
                     <span className="text-[14.5px] text-[#334155] leading-relaxed">
-                      Builds <strong>fast, conversion-first websites &amp; e-commerce platforms</strong> using Next.js, WordPress, Tailwind CSS, and WooCommerce.
+                      Leads engineering for <strong>fast, conversion-first websites &amp; e-commerce platforms</strong> built on Next.js, WordPress, Tailwind CSS, and WooCommerce.
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="w-7 h-7 rounded-full bg-[#ECFDF5] text-[#059669] flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Globe size={14} />
+                    <span className="w-5 h-5 rounded-full bg-[#EEF0FF] text-[#4353FF] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Check size={12} strokeWidth={2.75} />
                     </span>
                     <span className="text-[14.5px] text-[#334155] leading-relaxed">
-                      Architect behind live web builds including <strong>AI Tools Haven, Mora Dental, Nera Spa, Carethivo &amp; ORÉVA Residences</strong>.
+                      Systems architect behind live client builds including <strong>AI Tools Haven, Mora Dental, Nera Spa, Carethivo &amp; ORÉVA Residences</strong>.
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="w-7 h-7 rounded-full bg-[#F5F3FF] text-[#7C3AED] flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Sparkles size={14} />
+                    <span className="w-5 h-5 rounded-full bg-[#EEF0FF] text-[#4353FF] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Check size={12} strokeWidth={2.75} />
                     </span>
                     <span className="text-[14.5px] text-[#334155] leading-relaxed">
-                      <strong>Web Design, Conversion Copywriting &amp; AI Coding Instructor</strong> at ChyWeb Academy — mentoring builders on live client systems.
+                      <strong>CTO &amp; Technical Engineering Lead</strong> at ChyWeb Academy — mentoring builders on modern UI systems, AI workflows &amp; conversion architecture.
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="w-7 h-7 rounded-full bg-[#F0F9FF] text-[#0284C7] flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <CheckCircle2 size={14} />
+                    <span className="w-5 h-5 rounded-full bg-[#EEF0FF] text-[#4353FF] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Check size={12} strokeWidth={2.75} />
                     </span>
                     <span className="text-[14.5px] text-[#334155] leading-relaxed">
-                      Engineers seamless <strong>Paystack/Flutterwave checkouts, WhatsApp lead flows</strong>, and technical SEO foundations from day one.
+                      Architects seamless <strong>Paystack/Flutterwave checkouts, WhatsApp lead automations</strong>, and technical SEO foundations from day one.
                     </span>
                   </li>
                 </ul>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <a
                   href={getWhatsAppUrl(
-                    "Hello Stephen & ChyWeb team, I saw Stephen Odido's profile and would like to discuss a website or AI product build."
+                    "Hello Stephen Odido, I saw your CTO profile on ChyWeb Digital and would like to discuss a website or AI product build.",
+                    STEPHEN_WHATSAPP_NUMBER
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1439,7 +1439,7 @@ export default function HomePageClient() {
                 </a>
                 <Link
                   href="/student-work"
-                  className="inline-flex items-center justify-center gap-1.5 px-6 py-3.5 rounded-full bg-white hover:bg-[#F7F8FC] text-black border border-[#ebebeb] hover:border-[#4353FF] font-semibold text-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-6 py-3.5 rounded-full bg-white hover:bg-[#F7F8FC] text-[#0F172A] border border-[#E5E7EB] hover:border-[#4353FF] font-semibold text-sm transition-colors"
                 >
                   <span>View Portfolio</span>
                   <ArrowUpRight size={15} />
@@ -2073,7 +2073,7 @@ export default function HomePageClient() {
                   Oko David
                 </div>
                 <div className="text-xs text-[#777777] font-medium">
-                  Lead SEO &amp; AI Search Strategist
+                  Head of Marketing &amp; SEO Strategy
                 </div>
               </div>
 

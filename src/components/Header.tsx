@@ -6,29 +6,12 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
-  Award,
-  BookOpen,
-  Briefcase,
-  Building2,
+  ArrowUpRight,
+  Check,
   ChevronDown,
-  Globe,
-  HeartPulse,
-  HelpCircle,
-  Hotel,
-  Layers,
-  Mail,
-  Megaphone,
   Menu,
   MessageCircle,
-  Monitor,
-  Palette,
-  Search,
-  ShoppingBag,
-  Sparkles,
-  Tag,
-  Target,
-  Trophy,
-  Users,
+  Phone,
   X,
 } from "lucide-react";
 import Image from "next/image";
@@ -56,555 +39,258 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const agencyServices = [
+  const coreServices = [
     {
       name: "Web Design & Stores",
-      desc: "Conversion websites & WooCommerce stores built for sales.",
+      desc: "Conversion websites & Paystack stores",
       href: "/#services",
-      icon: <Monitor className="text-[#4353FF]" size={17} />,
-      tag: "From ₦350k",
+      meta: "From ₦350k",
     },
     {
-      name: "SEO & AI Search Agency",
-      desc: "Rank on Google, AI Overviews & ChatGPT for consistent leads.",
+      name: "SEO & AI Search (AEO)",
+      desc: "Rank on Google, Maps & ChatGPT",
       href: "/seo-agency-nigeria",
-      icon: <Search className="text-[#059669]" size={17} />,
-      tag: "SEO + AEO",
+      meta: "Monthly",
     },
     {
-      name: "Paid Meta Ads Management",
-      desc: "Facebook & Instagram lead campaigns tracked by cost per lead.",
+      name: "Paid Meta Ads",
+      desc: "Cost-per-lead FB & IG funnels",
       href: "/#pricing",
-      icon: <Target className="text-[#7C3AED]" size={17} />,
-      tag: "Meta Ads",
+      meta: "From ₦50k",
     },
+    {
+      name: "Fixed Package Pricing",
+      desc: "Compare all 10 published packages",
+      href: "/pricing",
+      meta: "10 Plans",
+    },
+  ];
+
+  const industryServices = [
     {
       name: "Ecommerce SEO",
-      desc: "Capture high-intent category, product & comparison searches.",
+      desc: "Category & product search scale",
       href: "/ecommerce-seo-agency-nigeria",
-      icon: <ShoppingBag className="text-[#0284C7]" size={17} />,
-      tag: "Stores",
     },
     {
-      name: "Healthcare Marketing & SEO",
-      desc: "Patient acquisition, trust portals & local clinic visibility.",
+      name: "Healthcare Marketing",
+      desc: "Hospitals, clinics & patient leads",
       href: "/healthcare-digital-marketing-nigeria",
-      icon: <HeartPulse className="text-[#059669]" size={17} />,
-      tag: "Medical",
     },
     {
       name: "Real Estate Web & SEO",
-      desc: "Lead pipelines for property developers & luxury estates.",
+      desc: "Property developer sales pipelines",
       href: "/real-estate-web-designer-nigeria",
-      icon: <Building2 className="text-[#4353FF]" size={17} />,
-      tag: "Property",
     },
     {
       name: "Hospitality & Hotels",
-      desc: "Direct booking engines & Google Maps 3-Pack dominance.",
+      desc: "Direct bookings at 0% OTA commission",
       href: "/hospitality-digital-marketing-agency-nigeria",
-      icon: <Hotel className="text-[#F59E0B]" size={17} />,
-      tag: "0% OTA Fee",
-    },
-    {
-      name: "Full Packages & Pricing",
-      desc: "Transparent fixed pricing across web, SEO & ads.",
-      href: "/pricing",
-      icon: <Tag className="text-[#4353FF]" size={17} />,
-      tag: "Fixed Rates",
     },
   ];
 
   const courses = [
     {
       name: "SEO Training",
-      desc: "Rank on Google and optimize content for AI search citations.",
+      desc: "Google rankings & AI search SEO",
       href: "/seo-training",
-      icon: <Award className="text-[#4353FF]" size={18} />,
-      duration: "5 Weeks",
+      duration: "5 wks",
     },
     {
       name: "Web Design Training",
-      desc: "Build fast, modern WordPress and coded conversion websites.",
+      desc: "WordPress & conversion websites",
       href: "/web-design",
-      icon: <Monitor className="text-[#0284C7]" size={18} />,
-      duration: "6 Weeks",
+      duration: "6 wks",
     },
     {
       name: "AI & Productivity",
-      desc: "Build faster using ChatGPT, Claude, Gemini & AI workflows.",
+      desc: "ChatGPT, Claude & Cursor workflows",
       href: "/ai-productivity",
-      icon: <Sparkles className="text-[#7C3AED]" size={18} />,
-      duration: "4 Weeks",
+      duration: "4 wks",
     },
     {
       name: "Digital Marketing",
-      desc: "Master Meta Ads, Google Ads, copywriting, and lead funnels.",
+      desc: "Meta Ads, Google Ads & funnels",
       href: "/digital-marketing",
-      icon: <Megaphone className="text-[#059669]" size={18} />,
-      duration: "10 Weeks",
+      duration: "10 wks",
     },
     {
-      name: "Training Cohorts (Nigeria)",
-      desc: "Hands-on live cohorts & career mentorship with Oko David.",
+      name: "Live Nigeria Cohorts",
+      desc: "Instructor-led cohort training",
       href: "/digital-marketing-training-nigeria",
-      icon: <Globe className="text-[#4353FF]" size={18} />,
       duration: "Cohort",
     },
     {
       name: "Graphic Design",
-      desc: "Brand identity systems, Photoshop, Illustrator & Canva.",
+      desc: "Brand identity & visual systems",
       href: "/graphic-design",
-      icon: <Palette className="text-[#F59E0B]" size={18} />,
-      duration: "6 Weeks",
+      duration: "6 wks",
     },
   ];
 
   const workLinks = [
     {
       name: "Client & Student Work",
-      desc: "Live websites, Search Console results & brand campaigns.",
+      desc: "Live websites, Search Console proof & brand builds",
       href: "/student-work",
-      icon: <Briefcase className="text-[#4353FF]" size={17} />,
       badge: "Portfolio",
     },
     {
       name: "Success Stories",
-      desc: "Verified client traffic, rankings & revenue breakthroughs.",
+      desc: "Verified organic rankings, reach & client ROI",
       href: "/success-stories",
-      icon: <Trophy className="text-[#059669]" size={17} />,
       badge: "Case Studies",
     },
     {
       name: "Packages & Pricing",
-      desc: "Compare one-time website builds & monthly retainers.",
+      desc: "Transparent one-time builds & monthly retainers",
       href: "/pricing",
-      icon: <Layers className="text-[#7C3AED]" size={17} />,
-      badge: "Fixed Pricing",
+      badge: "Fixed Rates",
     },
   ];
 
   const companyLinks = [
     {
       name: "About ChyWeb",
-      desc: "Meet Oko David, Stephen Odido & how we work.",
+      desc: "Meet our Marketing Head, CTO & execution model",
       href: "/about",
-      icon: <Users className="text-[#4353FF]" size={17} />,
     },
     {
       name: "Blog & Guides",
-      desc: "Practical SEO, AI search & digital marketing insights.",
+      desc: "Practical SEO, AI search & growth playbooks",
       href: "/blog",
-      icon: <BookOpen className="text-[#059669]" size={17} />,
     },
     {
       name: "Frequently Asked Questions",
-      desc: "Answers on timelines, pricing, cohorts & audits.",
+      desc: "Clear answers on timelines, ad spend & training",
       href: "/faq",
-      icon: <HelpCircle className="text-[#0284C7]" size={17} />,
     },
     {
       name: "Contact Us",
-      desc: "Reach our Lagos team via WhatsApp, call or form.",
+      desc: "Speak directly with our Lagos strategy desk",
       href: "/contact",
-      icon: <Mail className="text-[#7C3AED]" size={17} />,
     },
   ];
 
-  const isServicesActive = agencyServices.some((s) => s.href === pathname);
+  const isServicesActive = [...coreServices, ...industryServices].some(
+    (s) => s.href === pathname
+  );
   const isAcademyActive =
     courses.some((c) => c.href === pathname) ||
     ["/courses", "/free-resources", "/career-services", "/enroll"].includes(pathname);
   const isWorkActive = ["/student-work", "/success-stories", "/pricing"].includes(pathname);
-  const isCompanyActive = ["/about", "/blog", "/faq", "/contact"].includes(pathname) || pathname.startsWith("/blog/");
+  const isCompanyActive =
+    ["/about", "/blog", "/faq", "/contact"].includes(pathname) ||
+    pathname.startsWith("/blog/");
 
   const toggleMenu = (key: MenuKey) => {
     setOpenMenu((prev) => (prev === key ? null : key));
   };
 
+  const navTriggerClass = (active: boolean) =>
+    `flex items-center gap-1.5 text-[14px] font-semibold transition-colors py-2 px-1 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4353FF]/40 cursor-pointer relative ${
+      active ? "text-[#4353FF]" : "text-[#334155] hover:text-black"
+    }`;
+
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-xl border-b border-[#ebebeb] text-black">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex justify-between items-center gap-4">
+    <header
+      onMouseLeave={() => setOpenMenu(null)}
+      className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-xl border-b border-[#ebebeb] text-black"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex justify-between items-center gap-4 relative">
         {/* Brand Lockup */}
-        <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
-          <div className="w-10 h-10 rounded-xl overflow-hidden shadow-xs border border-[#ebebeb] bg-[#041E4E] flex-shrink-0 group-hover:scale-105 transition-transform duration-200">
-            <Image
-              src="/images/chyweb-mark.webp"
-              alt="ChyWeb Digital Emblem"
-              width={40}
-              height={40}
-              unoptimized
-              priority
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div className="flex flex-col leading-none">
-            <span className="font-soro-display text-[20px] sm:text-[21px] tracking-tight text-black">
-              ChyWeb <span className="text-[#4353FF]">Digital</span>
-            </span>
-            <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#777777] mt-0.5">
-              Agency &amp; Academy
-            </span>
-          </div>
+        <Link href="/" className="flex items-center group flex-shrink-0" aria-label="ChyWeb Digital Home">
+          <Image
+            src="/images/chyweb-header-logo.webp"
+            alt="ChyWeb Digital — 7+ Years Experience"
+            width={559}
+            height={326}
+            unoptimized
+            priority
+            className="h-[52px] sm:h-[58px] w-auto object-contain group-hover:scale-[1.03] transition-transform duration-200"
+          />
         </Link>
 
-        {/* Desktop Nav: Strictly 4 Top-Level Items with Sub-Nav Dropdowns */}
+        {/* Desktop Nav: 4 Top-Level Links */}
         <nav className="hidden lg:flex items-center gap-8">
-          {/* 1. Services */}
-          <div
-            className="relative"
+          <button
+            type="button"
             onMouseEnter={() => setOpenMenu("services")}
-            onMouseLeave={() => setOpenMenu(null)}
+            onClick={() => toggleMenu("services")}
+            aria-expanded={openMenu === "services"}
+            className={navTriggerClass(isServicesActive || openMenu === "services")}
           >
-            <button
-              type="button"
-              onClick={() => toggleMenu("services")}
-              aria-expanded={openMenu === "services"}
-              className={`flex items-center gap-1.5 text-[14px] font-semibold transition-colors py-2 cursor-pointer relative ${
-                isServicesActive || openMenu === "services"
-                  ? "text-[#4353FF]"
-                  : "text-[#334155] hover:text-black"
+            <span>Services</span>
+            <ChevronDown
+              size={14}
+              className={`transition-transform duration-200 ${
+                openMenu === "services" ? "rotate-180 text-[#4353FF]" : ""
               }`}
-            >
-              <span>Services</span>
-              <ChevronDown
-                size={14}
-                className={`transition-transform duration-200 ${openMenu === "services" ? "rotate-180 text-[#4353FF]" : ""}`}
-              />
-              {isServicesActive && (
-                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#4353FF] rounded-full" />
-              )}
-            </button>
+            />
+            {isServicesActive && (
+              <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#4353FF] rounded-full" />
+            )}
+          </button>
 
-            <AnimatePresence>
-              {openMenu === "services" && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 4 }}
-                  transition={{ duration: 0.16, ease: "easeOut" }}
-                  className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[560px]"
-                >
-                  <div className="bg-white border border-[#ebebeb] rounded-[24px] p-5 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.14)]">
-                    <div className="flex justify-between items-center mb-3.5 px-1">
-                      <span className="text-[10px] font-bold text-[#777777] uppercase tracking-widest">
-                        Agency Growth Solutions
-                      </span>
-                      <span className="text-[10px] font-bold text-[#4353FF] bg-[#EEF0FF] px-2.5 py-0.5 rounded-full">
-                        Web · SEO · Meta Ads
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2">
-                      {agencyServices.map((service) => (
-                        <Link
-                          key={service.name}
-                          href={service.href}
-                          prefetch={false}
-                          onClick={() => setOpenMenu(null)}
-                          className="flex items-start gap-3 p-2.5 rounded-2xl hover:bg-[#fafafa] border border-transparent hover:border-[#ebebeb] transition-all group"
-                        >
-                          <div className="w-8 h-8 rounded-xl bg-[#fafafa] border border-[#ebebeb] flex items-center justify-center group-hover:bg-[#EEF0FF] group-hover:border-[#4353FF]/25 transition-all flex-shrink-0 mt-0.5">
-                            {service.icon}
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between gap-1.5">
-                              <strong className="text-xs font-semibold text-black group-hover:text-[#4353FF] transition-colors truncate">
-                                {service.name}
-                              </strong>
-                              <span className="text-[9.5px] font-bold text-[#777777] flex-shrink-0">
-                                {service.tag}
-                              </span>
-                            </div>
-                            <p className="text-[11px] text-[#777777] line-clamp-1 mt-0.5">
-                              {service.desc}
-                            </p>
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-
-                    <div className="mt-3.5 pt-3.5 border-t border-[#ebebeb] flex items-center justify-between gap-4 bg-[#EEF0FF]/70 rounded-2xl p-3.5">
-                      <div>
-                        <span className="text-xs font-bold text-black flex items-center gap-1.5">
-                          <Sparkles size={13} className="text-[#4353FF]" />
-                          Free 30-Minute Growth Audit
-                        </span>
-                        <span className="text-[11px] text-[#555555]">
-                          Review your website, SEO &amp; Meta Ads with Oko David
-                        </span>
-                      </div>
-                      <a
-                        href={WHATSAPP_STRATEGY_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => setOpenMenu(null)}
-                        className="px-3.5 py-2 rounded-full bg-[#4353FF] hover:bg-[#3242EE] text-white text-[11px] font-bold transition-colors flex-shrink-0"
-                      >
-                        Book Audit →
-                      </a>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* 2. Academy */}
-          <div
-            className="relative"
+          <button
+            type="button"
             onMouseEnter={() => setOpenMenu("academy")}
-            onMouseLeave={() => setOpenMenu(null)}
+            onClick={() => toggleMenu("academy")}
+            aria-expanded={openMenu === "academy"}
+            className={navTriggerClass(isAcademyActive || openMenu === "academy")}
           >
-            <button
-              type="button"
-              onClick={() => toggleMenu("academy")}
-              aria-expanded={openMenu === "academy"}
-              className={`flex items-center gap-1.5 text-[14px] font-semibold transition-colors py-2 cursor-pointer relative ${
-                isAcademyActive || openMenu === "academy"
-                  ? "text-[#4353FF]"
-                  : "text-[#334155] hover:text-black"
+            <span>Academy</span>
+            <ChevronDown
+              size={14}
+              className={`transition-transform duration-200 ${
+                openMenu === "academy" ? "rotate-180 text-[#4353FF]" : ""
               }`}
-            >
-              <span>Academy</span>
-              <ChevronDown
-                size={14}
-                className={`transition-transform duration-200 ${openMenu === "academy" ? "rotate-180 text-[#4353FF]" : ""}`}
-              />
-              {isAcademyActive && (
-                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#4353FF] rounded-full" />
-              )}
-            </button>
+            />
+            {isAcademyActive && (
+              <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#4353FF] rounded-full" />
+            )}
+          </button>
 
-            <AnimatePresence>
-              {openMenu === "academy" && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 4 }}
-                  transition={{ duration: 0.16, ease: "easeOut" }}
-                  className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[490px]"
-                >
-                  <div className="bg-white border border-[#ebebeb] rounded-[24px] p-5 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.14)]">
-                    <div className="flex justify-between items-center mb-3 px-1">
-                      <span className="text-[10px] font-bold text-[#777777] uppercase tracking-widest">
-                        ChyWeb Academy Training
-                      </span>
-                      <Link
-                        href="/courses"
-                        prefetch={false}
-                        onClick={() => setOpenMenu(null)}
-                        className="text-[11px] font-semibold text-[#4353FF] hover:underline"
-                      >
-                        All Courses →
-                      </Link>
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      {courses.map((course) => (
-                        <Link
-                          key={course.name}
-                          href={course.href}
-                          prefetch={false}
-                          onClick={() => setOpenMenu(null)}
-                          className="flex items-start gap-3.5 p-2.5 rounded-2xl hover:bg-[#fafafa] border border-transparent hover:border-[#ebebeb] transition-all group"
-                        >
-                          <div className="w-9 h-9 rounded-xl bg-[#fafafa] border border-[#ebebeb] flex items-center justify-center group-hover:bg-[#EEF0FF] group-hover:border-[#4353FF]/25 transition-all flex-shrink-0">
-                            {course.icon}
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex justify-between items-center gap-2">
-                              <strong className="text-xs font-semibold text-black group-hover:text-[#4353FF] transition-colors">
-                                {course.name}
-                              </strong>
-                              <span className="text-[10px] text-[#4353FF] bg-[#EEF0FF] py-0.5 px-2.5 rounded-full font-bold">
-                                {course.duration}
-                              </span>
-                            </div>
-                            <p className="text-[11.5px] text-[#777777] mt-0.5 leading-snug">
-                              {course.desc}
-                            </p>
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-
-                    <div className="mt-3 pt-3 border-t border-[#ebebeb] flex items-center justify-between text-xs px-1">
-                      <div className="flex items-center gap-4">
-                        <Link
-                          href="/free-resources"
-                          prefetch={false}
-                          onClick={() => setOpenMenu(null)}
-                          className="font-semibold text-[#555555] hover:text-[#4353FF]"
-                        >
-                          Free Resources
-                        </Link>
-                        <Link
-                          href="/career-services"
-                          prefetch={false}
-                          onClick={() => setOpenMenu(null)}
-                          className="font-semibold text-[#555555] hover:text-[#4353FF]"
-                        >
-                          Career Services
-                        </Link>
-                      </div>
-                      <Link
-                        href="/enroll"
-                        prefetch={false}
-                        onClick={() => setOpenMenu(null)}
-                        className="font-bold text-[#4353FF] hover:underline"
-                      >
-                        Enroll Today →
-                      </Link>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* 3. Work & Results */}
-          <div
-            className="relative"
+          <button
+            type="button"
             onMouseEnter={() => setOpenMenu("work")}
-            onMouseLeave={() => setOpenMenu(null)}
+            onClick={() => toggleMenu("work")}
+            aria-expanded={openMenu === "work"}
+            className={navTriggerClass(isWorkActive || openMenu === "work")}
           >
-            <button
-              type="button"
-              onClick={() => toggleMenu("work")}
-              aria-expanded={openMenu === "work"}
-              className={`flex items-center gap-1.5 text-[14px] font-semibold transition-colors py-2 cursor-pointer relative ${
-                isWorkActive || openMenu === "work"
-                  ? "text-[#4353FF]"
-                  : "text-[#334155] hover:text-black"
+            <span>Work &amp; Results</span>
+            <ChevronDown
+              size={14}
+              className={`transition-transform duration-200 ${
+                openMenu === "work" ? "rotate-180 text-[#4353FF]" : ""
               }`}
-            >
-              <span>Work &amp; Results</span>
-              <ChevronDown
-                size={14}
-                className={`transition-transform duration-200 ${openMenu === "work" ? "rotate-180 text-[#4353FF]" : ""}`}
-              />
-              {isWorkActive && (
-                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#4353FF] rounded-full" />
-              )}
-            </button>
+            />
+            {isWorkActive && (
+              <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#4353FF] rounded-full" />
+            )}
+          </button>
 
-            <AnimatePresence>
-              {openMenu === "work" && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 4 }}
-                  transition={{ duration: 0.16, ease: "easeOut" }}
-                  className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[360px]"
-                >
-                  <div className="bg-white border border-[#ebebeb] rounded-[24px] p-4 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.14)]">
-                    <div className="text-[10px] font-bold text-[#777777] uppercase tracking-widest px-2 mb-2.5">
-                      Proof &amp; Packages
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      {workLinks.map((item) => (
-                        <Link
-                          key={item.name}
-                          href={item.href}
-                          prefetch={false}
-                          onClick={() => setOpenMenu(null)}
-                          className="flex items-start gap-3 p-2.5 rounded-2xl hover:bg-[#fafafa] border border-transparent hover:border-[#ebebeb] transition-all group"
-                        >
-                          <div className="w-9 h-9 rounded-xl bg-[#fafafa] border border-[#ebebeb] flex items-center justify-center group-hover:bg-[#EEF0FF] group-hover:border-[#4353FF]/25 transition-all flex-shrink-0">
-                            {item.icon}
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between gap-2">
-                              <strong className="text-xs font-semibold text-black group-hover:text-[#4353FF] transition-colors">
-                                {item.name}
-                              </strong>
-                              <span className="text-[9.5px] font-bold text-[#4353FF] bg-[#EEF0FF] px-2 py-0.5 rounded-full">
-                                {item.badge}
-                              </span>
-                            </div>
-                            <p className="text-[11px] text-[#777777] mt-0.5 leading-snug">
-                              {item.desc}
-                            </p>
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* 4. Company */}
-          <div
-            className="relative"
+          <button
+            type="button"
             onMouseEnter={() => setOpenMenu("company")}
-            onMouseLeave={() => setOpenMenu(null)}
+            onClick={() => toggleMenu("company")}
+            aria-expanded={openMenu === "company"}
+            className={navTriggerClass(isCompanyActive || openMenu === "company")}
           >
-            <button
-              type="button"
-              onClick={() => toggleMenu("company")}
-              aria-expanded={openMenu === "company"}
-              className={`flex items-center gap-1.5 text-[14px] font-semibold transition-colors py-2 cursor-pointer relative ${
-                isCompanyActive || openMenu === "company"
-                  ? "text-[#4353FF]"
-                  : "text-[#334155] hover:text-black"
+            <span>Company</span>
+            <ChevronDown
+              size={14}
+              className={`transition-transform duration-200 ${
+                openMenu === "company" ? "rotate-180 text-[#4353FF]" : ""
               }`}
-            >
-              <span>Company</span>
-              <ChevronDown
-                size={14}
-                className={`transition-transform duration-200 ${openMenu === "company" ? "rotate-180 text-[#4353FF]" : ""}`}
-              />
-              {isCompanyActive && (
-                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#4353FF] rounded-full" />
-              )}
-            </button>
-
-            <AnimatePresence>
-              {openMenu === "company" && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 4 }}
-                  transition={{ duration: 0.16, ease: "easeOut" }}
-                  className="absolute right-0 top-full pt-2 w-[330px]"
-                >
-                  <div className="bg-white border border-[#ebebeb] rounded-[24px] p-4 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.14)]">
-                    <div className="text-[10px] font-bold text-[#777777] uppercase tracking-widest px-2 mb-2.5">
-                      About &amp; Support
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      {companyLinks.map((item) => (
-                        <Link
-                          key={item.name}
-                          href={item.href}
-                          prefetch={false}
-                          onClick={() => setOpenMenu(null)}
-                          className="flex items-start gap-3 p-2.5 rounded-2xl hover:bg-[#fafafa] border border-transparent hover:border-[#ebebeb] transition-all group"
-                        >
-                          <div className="w-8 h-8 rounded-xl bg-[#fafafa] border border-[#ebebeb] flex items-center justify-center group-hover:bg-[#EEF0FF] group-hover:border-[#4353FF]/25 transition-all flex-shrink-0">
-                            {item.icon}
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <strong className="text-xs font-semibold text-black group-hover:text-[#4353FF] transition-colors block">
-                              {item.name}
-                            </strong>
-                            <p className="text-[11px] text-[#777777] mt-0.5 leading-snug">
-                              {item.desc}
-                            </p>
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+            />
+            {isCompanyActive && (
+              <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#4353FF] rounded-full" />
+            )}
+          </button>
         </nav>
 
-        {/* Right Actions: Enroll Pill + Soro Glossy Strategy Call CTA */}
+        {/* Right Actions */}
         <div className="hidden lg:flex items-center gap-2.5 flex-shrink-0">
           <Link
             href="/enroll"
@@ -633,9 +319,424 @@ export default function Header() {
         >
           {isOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
+
+        {/* ============================================================
+            UNIFIED ARCHITECTURAL MEGA-MENU DRAWER (Desktop)
+        ============================================================ */}
+        <AnimatePresence>
+          {openMenu && (
+            <motion.div
+              key={openMenu}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 4 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
+              className="hidden lg:block absolute left-4 right-4 top-full pt-2.5 z-50"
+            >
+              <div className="max-w-5xl mx-auto bg-white border border-[#E5E7EB] rounded-2xl shadow-[0_24px_60px_-15px_rgba(15,23,42,0.14),0_4px_12px_-4px_rgba(15,23,42,0.05)] overflow-hidden grid grid-cols-12">
+                {/* 1. SERVICES DRAWER */}
+                {openMenu === "services" && (
+                  <>
+                    <div className="col-span-8 flex flex-col justify-between">
+                      <div className="p-6 grid grid-cols-2 gap-8">
+                        <div>
+                          <div className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#64748B] pb-2.5 mb-2.5 border-b border-[#F1F5F9]">
+                            Core Growth Systems
+                          </div>
+                          <div className="space-y-1">
+                            {coreServices.map((item) => (
+                              <Link
+                                key={item.name}
+                                href={item.href}
+                                prefetch={false}
+                                onClick={() => setOpenMenu(null)}
+                                className="group block px-3 py-2.5 rounded-xl hover:bg-[#F5F7FF] transition-colors"
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="text-[13.5px] font-semibold text-[#0F172A] group-hover:text-[#4353FF] transition-colors whitespace-nowrap">
+                                    {item.name}
+                                  </span>
+                                  <span className="text-[11px] font-bold text-[#4353FF] bg-[#EEF0FF] px-2 py-0.5 rounded-md tabular-nums whitespace-nowrap flex-shrink-0">
+                                    {item.meta}
+                                  </span>
+                                </div>
+                                <div className="text-[12px] text-[#64748B] mt-0.5 leading-snug">
+                                  {item.desc}
+                                </div>
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="border-l border-[#F1F5F9] pl-6">
+                          <div className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#64748B] pb-2.5 mb-2.5 border-b border-[#F1F5F9]">
+                            Sector Practices
+                          </div>
+                          <div className="space-y-1">
+                            {industryServices.map((item) => (
+                              <Link
+                                key={item.name}
+                                href={item.href}
+                                prefetch={false}
+                                onClick={() => setOpenMenu(null)}
+                                className="group block px-3 py-2.5 rounded-xl hover:bg-[#F8FAFC] transition-colors"
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="text-[13.5px] font-semibold text-[#0F172A] group-hover:text-[#4353FF] transition-colors whitespace-nowrap">
+                                    {item.name}
+                                  </span>
+                                  <ArrowUpRight
+                                    size={14}
+                                    className="text-[#94A3B8] group-hover:text-[#4353FF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0"
+                                  />
+                                </div>
+                                <div className="text-[12px] text-[#64748B] mt-0.5 leading-snug">
+                                  {item.desc}
+                                </div>
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="px-6 py-3 bg-[#F8FAFC] border-t border-[#F1F5F9] flex items-center justify-between text-xs">
+                        <span className="text-[#64748B]">
+                          Transparent retainers &amp; one-time builds — zero hidden lock-in.
+                        </span>
+                        <Link
+                          href="/pricing"
+                          prefetch={false}
+                          onClick={() => setOpenMenu(null)}
+                          className="font-bold text-[#4353FF] hover:underline inline-flex items-center gap-1 whitespace-nowrap"
+                        >
+                          <span>Compare all 10 packages</span>
+                          <ArrowRight size={12} />
+                        </Link>
+                      </div>
+                    </div>
+
+                    {/* Unified Right Conversion Rail */}
+                    <div className="col-span-4 bg-[#F7F9FF] border-l border-[#E8ECF4] p-6 flex flex-col justify-between">
+                      <div>
+                        <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#4353FF] mb-3">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
+                          <span>Free 30-Min Growth Audit</span>
+                        </div>
+                        <div className="font-soro-display text-[19px] leading-[1.25] text-[#0F172A] mb-2">
+                          Unsure which lever brings leads fastest?
+                        </div>
+                        <p className="text-[12.5px] text-[#555555] leading-relaxed mb-4">
+                          Get a senior teardown of your website, Google &amp; AI rankings, and Meta funnel.
+                        </p>
+                        <ul className="space-y-1.5 text-[12px] text-[#334155]">
+                          <li className="flex items-center gap-2">
+                            <Check size={13} className="text-[#4353FF] flex-shrink-0" />
+                            <span>Website conversion &amp; speed audit</span>
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <Check size={13} className="text-[#4353FF] flex-shrink-0" />
+                            <span>Live competitor search gap check</span>
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div className="pt-5 space-y-2.5">
+                        <a
+                          href={WHATSAPP_STRATEGY_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setOpenMenu(null)}
+                          className="w-full py-2.5 px-4 rounded-xl bg-[#4353FF] hover:bg-[#3242EE] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+                        >
+                          <span>Book Free Call</span>
+                          <ArrowRight size={13} />
+                        </a>
+                        <div className="text-[11px] text-[#64748B] flex items-center justify-center gap-1.5 font-medium">
+                          <Phone size={11} className="text-[#4353FF]" />
+                          <span>Direct Line: 0906 762 3555</span>
+                        </div>
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {/* 2. ACADEMY DRAWER */}
+                {openMenu === "academy" && (
+                  <>
+                    <div className="col-span-8 flex flex-col justify-between">
+                      <div className="p-6">
+                        <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#F1F5F9]">
+                          <span className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#64748B]">
+                            Hands-On Training Programs
+                          </span>
+                          <Link
+                            href="/courses"
+                            prefetch={false}
+                            onClick={() => setOpenMenu(null)}
+                            className="text-[11.5px] font-bold text-[#4353FF] hover:underline"
+                          >
+                            View Full Curriculum →
+                          </Link>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-x-6 gap-y-1.5">
+                          {courses.map((course) => (
+                            <Link
+                              key={course.name}
+                              href={course.href}
+                              prefetch={false}
+                              onClick={() => setOpenMenu(null)}
+                              className="group block px-3 py-2.5 rounded-xl hover:bg-[#F5F7FF] transition-colors"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-[13.5px] font-semibold text-[#0F172A] group-hover:text-[#4353FF] transition-colors whitespace-nowrap">
+                                  {course.name}
+                                </span>
+                                <span className="text-[11px] font-semibold text-[#475569] bg-[#F1F5F9] group-hover:bg-[#EEF0FF] group-hover:text-[#4353FF] px-2 py-0.5 rounded-md tabular-nums whitespace-nowrap flex-shrink-0 transition-colors">
+                                  {course.duration}
+                                </span>
+                              </div>
+                              <div className="text-[12px] text-[#64748B] mt-0.5 leading-snug">
+                                {course.desc}
+                              </div>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="px-6 py-3 bg-[#F8FAFC] border-t border-[#F1F5F9] flex items-center justify-between text-xs">
+                        <div className="flex items-center gap-5">
+                          <Link
+                            href="/free-resources"
+                            prefetch={false}
+                            onClick={() => setOpenMenu(null)}
+                            className="font-semibold text-[#334155] hover:text-[#4353FF] transition-colors"
+                          >
+                            Free Resources
+                          </Link>
+                          <Link
+                            href="/career-services"
+                            prefetch={false}
+                            onClick={() => setOpenMenu(null)}
+                            className="font-semibold text-[#334155] hover:text-[#4353FF] transition-colors"
+                          >
+                            Career Services
+                          </Link>
+                          <Link
+                            href="/student-work"
+                            prefetch={false}
+                            onClick={() => setOpenMenu(null)}
+                            className="font-semibold text-[#334155] hover:text-[#4353FF] transition-colors"
+                          >
+                            Student Portfolio
+                          </Link>
+                        </div>
+                        <Link
+                          href="/courses"
+                          prefetch={false}
+                          onClick={() => setOpenMenu(null)}
+                          className="font-bold text-[#4353FF] hover:underline inline-flex items-center gap-1"
+                        >
+                          <span>All 6 Tracks</span>
+                          <ArrowRight size={12} />
+                        </Link>
+                      </div>
+                    </div>
+
+                    {/* Unified Right Conversion Rail */}
+                    <div className="col-span-4 bg-[#F7F9FF] border-l border-[#E8ECF4] p-6 flex flex-col justify-between">
+                      <div>
+                        <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#059669] mb-3">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
+                          <span>Next Cohort Open</span>
+                        </div>
+                        <div className="font-soro-display text-[19px] leading-[1.25] text-[#0F172A] mb-2">
+                          Learn the exact agency playbook.
+                        </div>
+                        <p className="text-[12.5px] text-[#555555] leading-relaxed mb-4">
+                          Build real client websites, run live SEO audits, and launch ad campaigns mentored by senior practitioners.
+                        </p>
+                        <ul className="space-y-1.5 text-[12px] text-[#334155]">
+                          <li className="flex items-center gap-2">
+                            <Check size={13} className="text-[#4353FF] flex-shrink-0" />
+                            <span>Lagos in-person &amp; live online tracks</span>
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <Check size={13} className="text-[#4353FF] flex-shrink-0" />
+                            <span>Portfolio projects &amp; job placement</span>
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div className="pt-5">
+                        <Link
+                          href="/enroll"
+                          prefetch={false}
+                          onClick={() => setOpenMenu(null)}
+                          className="w-full py-2.5 px-4 rounded-xl bg-[#4353FF] hover:bg-[#3242EE] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+                        >
+                          <span>Enroll Today</span>
+                          <ArrowRight size={13} />
+                        </Link>
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {/* 3. WORK & RESULTS DRAWER */}
+                {openMenu === "work" && (
+                  <>
+                    <div className="col-span-8 flex flex-col justify-between">
+                      <div className="p-6">
+                        <div className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#64748B] pb-2.5 mb-3 border-b border-[#F1F5F9]">
+                          Verified Proof &amp; Scope
+                        </div>
+                        <div className="grid grid-cols-3 gap-4">
+                          {workLinks.map((item) => (
+                            <Link
+                              key={item.name}
+                              href={item.href}
+                              prefetch={false}
+                              onClick={() => setOpenMenu(null)}
+                              className="group p-4 rounded-xl border border-[#EAEEF4] hover:border-[#4353FF]/40 hover:bg-[#F7F9FF] transition-all flex flex-col justify-between"
+                            >
+                              <div>
+                                <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#4353FF] bg-[#EEF0FF] px-2 py-0.5 rounded-md mb-2.5">
+                                  {item.badge}
+                                </span>
+                                <div className="text-[14px] font-semibold text-[#0F172A] group-hover:text-[#4353FF] transition-colors mb-1">
+                                  {item.name}
+                                </div>
+                                <p className="text-[12px] text-[#64748B] leading-relaxed">
+                                  {item.desc}
+                                </p>
+                              </div>
+                              <div className="mt-4 inline-flex items-center gap-1 text-[11.5px] font-bold text-[#4353FF]">
+                                <span>Explore</span>
+                                <ArrowUpRight
+                                  size={13}
+                                  className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                                />
+                              </div>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="px-6 py-3 bg-[#F8FAFC] border-t border-[#F1F5F9] flex items-center justify-between text-xs text-[#64748B]">
+                        <span>Selected Partners: Marsan Joinery · Pine Crest · Topmart · Success Mobility · AI Tools Haven</span>
+                      </div>
+                    </div>
+
+                    <div className="col-span-4 bg-[#F7F9FF] border-l border-[#E8ECF4] p-6 flex flex-col justify-between">
+                      <div>
+                        <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#4353FF] mb-3">
+                          Tracked Agency Impact
+                        </div>
+                        <div className="text-3xl font-extrabold tracking-tight text-[#0F172A] tabular-nums mb-1">
+                          1.88M+
+                        </div>
+                        <p className="text-[12.5px] text-[#555555] leading-relaxed mb-4">
+                          Verified Google Search impressions &amp; 220K+ Meta reach delivered for Nigerian growth brands.
+                        </p>
+                      </div>
+
+                      <Link
+                        href="/student-work"
+                        prefetch={false}
+                        onClick={() => setOpenMenu(null)}
+                        className="w-full py-2.5 px-4 rounded-xl bg-[#4353FF] hover:bg-[#3242EE] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+                      >
+                        <span>Inspect Portfolio</span>
+                        <ArrowUpRight size={13} />
+                      </Link>
+                    </div>
+                  </>
+                )}
+
+                {/* 4. COMPANY DRAWER */}
+                {openMenu === "company" && (
+                  <>
+                    <div className="col-span-8 flex flex-col justify-between">
+                      <div className="p-6">
+                        <div className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#64748B] pb-2.5 mb-3 border-b border-[#F1F5F9]">
+                          About &amp; Support
+                        </div>
+                        <div className="grid grid-cols-2 gap-3">
+                          {companyLinks.map((item) => (
+                            <Link
+                              key={item.name}
+                              href={item.href}
+                              prefetch={false}
+                              onClick={() => setOpenMenu(null)}
+                              className="group p-3.5 rounded-xl border border-[#EAEEF4] hover:border-[#4353FF]/40 hover:bg-[#F7F9FF] transition-all flex items-start justify-between gap-2"
+                            >
+                              <div>
+                                <div className="text-[13.5px] font-semibold text-[#0F172A] group-hover:text-[#4353FF] transition-colors">
+                                  {item.name}
+                                </div>
+                                <p className="text-[12px] text-[#64748B] mt-0.5 leading-snug">
+                                  {item.desc}
+                                </p>
+                              </div>
+                              <ArrowUpRight
+                                size={14}
+                                className="text-[#94A3B8] group-hover:text-[#4353FF] flex-shrink-0 mt-0.5 transition-colors"
+                              />
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="px-6 py-3 bg-[#F8FAFC] border-t border-[#F1F5F9] flex items-center justify-between text-xs text-[#64748B]">
+                        <span>Lagos, Nigeria · Serving brands locally &amp; globally</span>
+                        <Link
+                          href="/about"
+                          prefetch={false}
+                          onClick={() => setOpenMenu(null)}
+                          className="font-bold text-[#4353FF] hover:underline"
+                        >
+                          Meet the Leadership →
+                        </Link>
+                      </div>
+                    </div>
+
+                    <div className="col-span-4 bg-[#F7F9FF] border-l border-[#E8ECF4] p-6 flex flex-col justify-between">
+                      <div>
+                        <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#4353FF] mb-3">
+                          Lagos Strategy Desk
+                        </div>
+                        <div className="font-soro-display text-[19px] leading-[1.25] text-[#0F172A] mb-2">
+                          Direct Senior Access
+                        </div>
+                        <p className="text-[12.5px] text-[#555555] leading-relaxed mb-3">
+                          Speak directly with our Marketing Head &amp; CTO — zero hand-offs after onboarding.
+                        </p>
+                        <div className="text-xs font-bold text-[#0F172A]">
+                          0906 762 3555
+                        </div>
+                      </div>
+
+                      <a
+                        href={WHATSAPP_STRATEGY_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setOpenMenu(null)}
+                        className="mt-4 w-full py-2.5 px-4 rounded-xl bg-[#4353FF] hover:bg-[#3242EE] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+                      >
+                        <span>Start WhatsApp Chat</span>
+                        <ArrowRight size={13} />
+                      </a>
+                    </div>
+                  </>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
-      {/* Mobile Drawer — Mirrors the Same 4 Categories + Sub-Links */}
+      {/* Mobile Drawer */}
       {isOpen && (
         <div className="lg:hidden w-full bg-white border-b border-[#ebebeb] overflow-y-auto max-h-[calc(100vh-80px)] text-black shadow-xl">
           <div className="px-5 py-5 flex flex-col gap-3">
@@ -649,12 +750,14 @@ export default function Header() {
                 <span>Services</span>
                 <ChevronDown
                   size={16}
-                  className={`transition-transform ${mobileGroup === "services" ? "rotate-180 text-[#4353FF]" : ""}`}
+                  className={`transition-transform ${
+                    mobileGroup === "services" ? "rotate-180 text-[#4353FF]" : ""
+                  }`}
                 />
               </button>
               {mobileGroup === "services" && (
                 <div className="p-3 grid grid-cols-1 gap-1.5 bg-white">
-                  {agencyServices.map((s) => (
+                  {coreServices.map((s) => (
                     <Link
                       key={s.name}
                       href={s.href}
@@ -664,8 +767,20 @@ export default function Header() {
                     >
                       <span>{s.name}</span>
                       <span className="text-[10px] text-[#4353FF] bg-[#EEF0FF] py-0.5 px-2 rounded-full font-bold">
-                        {s.tag}
+                        {s.meta}
                       </span>
+                    </Link>
+                  ))}
+                  {industryServices.map((s) => (
+                    <Link
+                      key={s.name}
+                      href={s.href}
+                      prefetch={false}
+                      onClick={() => setIsOpen(false)}
+                      className="flex justify-between items-center py-2 px-3 rounded-xl hover:bg-[#fafafa] text-xs font-semibold text-black"
+                    >
+                      <span>{s.name}</span>
+                      <span className="text-[10px] text-[#64748B] font-semibold">Sector</span>
                     </Link>
                   ))}
                 </div>
@@ -682,7 +797,9 @@ export default function Header() {
                 <span>Academy</span>
                 <ChevronDown
                   size={16}
-                  className={`transition-transform ${mobileGroup === "academy" ? "rotate-180 text-[#4353FF]" : ""}`}
+                  className={`transition-transform ${
+                    mobileGroup === "academy" ? "rotate-180 text-[#4353FF]" : ""
+                  }`}
                 />
               </button>
               {mobileGroup === "academy" && (
@@ -741,7 +858,9 @@ export default function Header() {
                 <span>Work &amp; Results</span>
                 <ChevronDown
                   size={16}
-                  className={`transition-transform ${mobileGroup === "work" ? "rotate-180 text-[#4353FF]" : ""}`}
+                  className={`transition-transform ${
+                    mobileGroup === "work" ? "rotate-180 text-[#4353FF]" : ""
+                  }`}
                 />
               </button>
               {mobileGroup === "work" && (
@@ -774,7 +893,9 @@ export default function Header() {
                 <span>Company</span>
                 <ChevronDown
                   size={16}
-                  className={`transition-transform ${mobileGroup === "company" ? "rotate-180 text-[#4353FF]" : ""}`}
+                  className={`transition-transform ${
+                    mobileGroup === "company" ? "rotate-180 text-[#4353FF]" : ""
+                  }`}
                 />
               </button>
               {mobileGroup === "company" && (

@@ -1,1113 +1,1129 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Star, Monitor, Shield, Award, Users, BookOpen, Clock, ShieldCheck, ChevronRight, Activity, Cpu, Calendar, Zap, Layout, Play, BarChart2, Briefcase, Globe, Sparkles, Code, CheckCircle, Mail, MessageSquare, TrendingUp, HelpCircle } from "lucide-react";
-import DecorativeIcon from "@/components/DecorativeIcon";
-import FaqSection from "@/components/FaqSection";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  Briefcase,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  CreditCard,
+  Layers,
+  MessageCircle,
+  Play,
+  Rocket,
+  Send,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  TrendingUp,
+  Users,
+  X,
+} from "lucide-react";
 
-export default function HomePage() {
-  const [activeFaqTab, setActiveFaqTab] = useState<"general" | "curriculum">("general");
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+type TrackFilter = "all" | "seo" | "ads";
 
-  // States for interactive workspace selectors (Step 1)
-  const [selectedCourse, setSelectedCourse] = useState("Digital Marketing Masterclass");
-  const [selectedMode, setSelectedMode] = useState("Online Cohort");
-  
-  // States for live analytics counter (Step 2)
-  const [conversionClicks, setConversionClicks] = useState(2410);
-  const [conversionLeads, setConversionLeads] = useState(412);
-  const [roiFactor, setRoiFactor] = useState(4.2);
+interface CurriculumTopic {
+  title: string;
+  badge?: string;
+  preview?: string;
+}
 
-  // Real-time student counter state matching Kobble's layout
-  const [liveStudentsCount, setLiveStudentsCount] = useState(10224);
+interface CurriculumModule {
+  num: string;
+  label: string;
+  title: string;
+  desc: string;
+  tracks: TrackFilter[];
+  topics: CurriculumTopic[];
+  project: string;
+}
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setLiveStudentsCount((prev) => prev + (Math.random() > 0.6 ? 1 : 0));
-    }, 4500);
-    return () => clearInterval(timer);
-  }, []);
-
-  // Update live campaign stats simulation (Step 2)
-  useEffect(() => {
-    const statsTimer = setInterval(() => {
-      setConversionClicks((prev) => prev + Math.floor(Math.random() * 3) + 1);
-      if (Math.random() > 0.7) {
-        setConversionLeads((prev) => prev + 1);
-      }
-      if (Math.random() > 0.85) {
-        setRoiFactor((prev) => parseFloat((prev + (Math.random() > 0.5 ? 0.1 : -0.1)).toFixed(1)));
-      }
-    }, 3000);
-    return () => clearInterval(statsTimer);
-  }, []);
-
-  const categoriesRow1 = [
-    "🔍 SEO Auditing",
-    "💬 Paid Meta Advertising",
-    "📊 Google Ads Optimization",
-    "🌐 WordPress Web Design",
-    "✍️ Conversion Copywriting",
-    "🤖 Generative AI Workflow",
-    "🎨 Brand Identity Design",
-    "✉️ Email Automation",
-    "📈 Marketing Analytics",
-    "🚀 GEO/AI Engine Prep",
-    "🏢 Local Business Audits"
-  ];
-
-  const categoriesRow2 = [
-    "📈 Search Engine Optimization",
-    "📢 Facebook & Instagram Ads",
-    "⚡ Sales Funnel Construction",
-    "🛠️ Technical SEO Audits",
-    "🎯 PPC Bidding Strategy",
-    "🧠 AI Prompt Automation",
-    "🛍️ E-commerce Web Building",
-    "📊 Google Analytics 4 (GA4)",
-    "📂 Content Cluster Planning",
-    "🤝 LinkedIn Lead Generation",
-    "🔄 Conversion Rate Optimization"
-  ];
-
-  const pillStyles = [
-    { bg: "#2258FF", text: "#FFFFFF", border: "#2258FF" }, // Vibrant Blue
-    { bg: "#6CAA42", text: "#FFFFFF", border: "#6CAA42" }, // Warm Green
-    { bg: "#FC4444", text: "#FFFFFF", border: "#FC4444" }, // Coral Red
-    { bg: "#8B5CF6", text: "#FFFFFF", border: "#8B5CF6" }, // Purple
-    { bg: "#F59E0B", text: "#FFFFFF", border: "#F59E0B" }, // Amber
-    { bg: "#06B6D4", text: "#FFFFFF", border: "#06B6D4" }, // Cyan
-    { bg: "#EC4899", text: "#FFFFFF", border: "#EC4899" }  // Pink
-  ];
-
-  const philosophy = [
-    {
-      title: "Our Mission",
-      desc: "We equip our learners with practical, in-demand digital marketing skills that are easy to learn, profitable, and relevant in today’s AI-driven economy.",
-      icon: <Award className="text-[#2258FF]" size={20} />
-    },
-    {
-      title: "Our Approach",
-      desc: "Hands-on learning with AI integration, real-world application, and step-by-step guidance to attract local and international clients.",
-      icon: <Activity className="text-[#2258FF]" size={20} />
-    },
-    {
-      title: "Course Design & Support",
-      desc: "Each course is designed for skill mastery, career growth, and business success with mentorship, real projects, toolkits, and community support.",
-      icon: <Shield className="text-[#2258FF]" size={20} />
-    }
-  ];
-
-  const modules = [
-    {
-      num: "Module 1",
-      title: "Introduction to Digital Marketing",
-      desc: "Understand the foundations of digital marketing and how businesses attract, engage, and convert customers online.",
-      topics: [
-        "Introduction to digital marketing",
-        "Digital marketing channels",
-        "Customer journey and funnels",
-        "Understanding audience behavior",
-        "Digital marketing strategy fundamentals",
-        "Marketing trends and opportunities"
-      ]
-    },
-    {
-      num: "Module 2",
-      title: "Search Engine Optimization (SEO)",
-      desc: "Learn how websites rank on Google and how to increase visibility using modern SEO techniques.",
-      topics: [
-        "Keyword research",
-        "Search intent analysis",
-        "On-page SEO",
-        "Technical SEO fundamentals",
-        "Local SEO",
-        "Content optimization",
-        "SEO tools and reporting",
-        "AI-powered SEO workflows"
-      ]
-    },
-    {
-      num: "Module 3",
-      title: "Content Marketing & Copywriting",
-      desc: "Create content that attracts visitors and converts audiences into customers.",
-      topics: [
-        "Content strategy",
-        "Blog writing",
-        "Conversion copywriting",
-        "Landing page optimization",
-        "Storytelling for marketing",
-        "AI-assisted content creation",
-        "Content planning"
-      ]
-    },
-    {
-      num: "Module 4",
-      title: "Social Media Marketing",
-      desc: "Build and manage effective social media campaigns across major platforms.",
-      topics: [
-        "Social media strategy",
-        "Content creation",
-        "Audience growth",
-        "Engagement tactics",
-        "Campaign management",
-        "Social media analytics",
-        "Community building"
-      ]
-    },
-    {
-      num: "Module 5",
-      title: "Paid Advertising (Google Ads & Meta Ads)",
-      desc: "Learn how to create and optimize paid campaigns that generate leads and sales.",
-      topics: [
-        "Google Ads setup",
-        "Search advertising",
-        "Display advertising",
-        "Meta Ads (Facebook & Instagram)",
-        "Audience targeting",
-        "Campaign optimization",
-        "Budget management",
-        "Conversion tracking"
-      ]
-    },
-    {
-      num: "Module 6",
-      title: "Email Marketing & Automation",
-      desc: "Build customer relationships and increase conversions through email campaigns.",
-      topics: [
-        "Email strategy",
-        "List building",
-        "Campaign creation",
-        "Email automation",
-        "Segmentation",
-        "Conversion optimization",
-        "Customer retention"
-      ]
-    },
-    {
-      num: "Module 7",
-      title: "AI Marketing Tools & Productivity",
-      desc: "Learn how to improve marketing performance using AI-powered tools.",
-      topics: [
-        "AI for content creation",
-        "AI for campaign planning",
-        "Marketing automation",
-        "Prompt development",
-        "Workflow optimization",
-        "AI-assisted research"
-      ]
-    },
-    {
-      num: "Module 8",
-      title: "WordPress Website Design",
-      desc: "Learn how to build and manage websites that support digital marketing goals.",
-      topics: [
-        "WordPress setup",
-        "Website structure",
-        "Landing pages",
-        "SEO-friendly design",
-        "Forms and lead capture",
-        "Basic website management"
-      ]
-    },
-    {
-      num: "Module 9",
-      title: "Analytics & Performance Tracking",
-      desc: "Measure campaign performance and make data-driven decisions.",
-      topics: [
-        "Marketing KPIs",
-        "Website analytics",
-        "Traffic measurement",
-        "Conversion tracking",
-        "Campaign reporting",
-        "Performance improvement"
-      ]
-    },
-    {
-      num: "Module 10",
-      title: "Practical Projects & Certification",
-      desc: "Apply your skills through practical implementation and project-based learning.",
-      topics: [
-        "Real-world exercises",
-        "Campaign execution",
-        "Portfolio projects",
-        "Performance review",
-        "Final assessment",
-        "Certification"
-      ]
-    }
-  ];
-
-  const pricingPlans = [
-    {
-      title: "Digital Marketing Masterclass",
-      desc: "SEO, Social Media, Google & Meta Ads, Copywriting, Email Marketing, AI tools and Performance Analytics.",
-      duration: "10 Weeks",
-      mode: "Online / Cohort",
-      price: "₦150,000",
-      isFeatured: true,
-      features: [
-        "All 10 course modules",
-        "Live campaign allocations",
-        "Personal portfolio project",
-        "Direct Oko David mentorship",
-        "Verified certificate"
-      ]
-    },
-    {
-      title: "SEO Training Programme",
-      desc: "Keyword research, technical audits, ranking funnels, GEO engine prep, search metrics.",
-      duration: "5 Weeks",
-      mode: "Online",
-      price: "₦100,000",
-      isFeatured: false,
-      features: [
-        "Focus keyword research",
-        "On-page & Technical parameters",
-        "SEO reporting dashboards",
-        "AI optimization tools",
-        "Verified certificate"
-      ]
-    },
-    {
-      title: "Paid Advertising Training",
-      desc: "Google Ads, Meta campaigns (Facebook & Instagram), ROI targeting, budget control.",
-      duration: "4 Weeks",
-      mode: "Online / Hybrid",
-      price: "₦80,000",
-      isFeatured: false,
-      features: [
-        "Google search campaigns",
-        "Meta pixel & conversions",
-        "A/B split testing options",
-        "Budget scaling rules",
-        "Verified certificate"
-      ]
-    }
-  ];
-
-  const faqs = {
-    general: [
+const MODULES: CurriculumModule[] = [
+  {
+    num: "01",
+    label: "Module 01",
+    title: "Introduction to Digital Marketing",
+    desc: "Understand how Nigerian and global businesses attract, nurture, and convert buyers online.",
+    tracks: ["all"],
+    topics: [
+      { title: "Introduction to digital marketing & customer acquisition" },
       {
-        q: "What is digital marketing training?",
-        a: "Digital marketing training is a practical learning programme that teaches how to promote businesses online using channels such as SEO, Social Media Marketing, Google Ads, Content Marketing, Email Marketing, and analytics tools."
+        title: "Core digital marketing channels & buyer journeys",
+        badge: "Core Lab",
+        preview: "Map a buyer awareness-to-purchase journey across Search, Social, and WhatsApp for a live brand.",
       },
+      { title: "Customer funnel architecture (awareness to sale)" },
+      { title: "Audience behaviour & Nigerian buyer psychology" },
       {
-        q: "Who can join your digital marketing training in Nigeria?",
-        a: "Our training is designed for students, entrepreneurs, freelancers, professionals, business owners, graduates, and anyone looking to build practical digital skills and career opportunities."
+        title: "Digital marketing strategy fundamentals",
+        badge: "Framework",
+        preview: "Audit competitor positioning and define measurable CPA & lead benchmarks.",
       },
-      {
-        q: "Do I need previous experience to learn digital marketing?",
-        a: "No. Our digital marketing courses are beginner-friendly and structured to help learners start from foundational concepts and progress into practical implementation."
-      },
-      {
-        q: "Is certification included after completing the training?",
-        a: "Yes. Learners receive a certificate after completing the programme requirements."
-      },
-      {
-        q: "Is your digital marketing training available online?",
-        a: "Yes. We offer both online and physical classes, allowing students across Nigeria to participate from any location."
-      },
-      {
-        q: "How long does digital marketing training take?",
-        a: "Training duration depends on the selected programme. Courses typically range from several weeks to more comprehensive multi-week training tracks."
-      },
-      {
-        q: "Will I work on practical projects during training?",
-        a: "Yes. Our training focuses on hands-on learning through assignments, practical exercises, and project-based application to build real-world experience."
-      },
-      {
-        q: "Can I earn money after learning digital marketing?",
-        a: "Digital marketing skills can create opportunities in freelancing, employment, consulting, agency work, business growth, and online services. Outcomes depend on skill development, implementation, and market demand."
-      },
-      {
-        q: "Why choose Chyweb Academy for digital marketing training in Nigeria?",
-        a: "Chyweb Academy focuses on practical learning, AI-powered tools, mentorship, real-world projects, flexible learning options, and industry-relevant digital marketing skills."
-      }
+      { title: "Emerging marketing trends & high-income opportunities" },
     ],
-    curriculum: [
+    project:
+      "Map a complete end-to-end customer acquisition funnel and channel roadmap for a target brand or client niche.",
+  },
+  {
+    num: "02",
+    label: "Module 02",
+    title: "Search Engine Optimization (SEO) & AI Search",
+    desc: "Learn how websites rank on Google Search, Google Maps, and AI answer engines like ChatGPT.",
+    tracks: ["all", "seo"],
+    topics: [
       {
-        q: "What courses are included in your digital marketing training programme?",
-        a: "The training may include Search Engine Optimization (SEO), Social Media Marketing, Google Ads, Meta Advertising, Content Marketing, Email Marketing, AI Marketing Tools, WordPress Website Design, and Analytics and Reporting."
-      }
-    ]
+        title: "Commercial vs informational keyword research",
+        badge: "Live Lab",
+        preview: "Build a high-intent Nigerian keyword spreadsheet with search volume, difficulty & buyer intent.",
+      },
+      { title: "Search intent & SERP competitor mapping" },
+      { title: "On-page SEO: titles, headers, internal links & schema" },
+      { title: "Technical SEO fundamentals (Core Web Vitals & indexing)" },
+      { title: "Local SEO & Google Business Profile ranking" },
+      {
+        title: "Content optimization for AI Overviews & ChatGPT (GEO)",
+        badge: "AI Workflow",
+        preview: "Structure entity-rich FAQ & comparison sections cited directly by ChatGPT & Google AI Overviews.",
+      },
+      { title: "SEO tools, Search Console & monthly client reporting" },
+      { title: "AI-powered SEO research & briefing pipelines" },
+    ],
+    project:
+      "Execute a full technical & keyword SEO audit in Google Search Console and publish a search-ready page brief.",
+  },
+  {
+    num: "03",
+    label: "Module 03",
+    title: "Content Marketing & Conversion Copywriting",
+    desc: "Create persuasive copy and authority articles that rank in search and convert visitors into enquiries.",
+    tracks: ["all", "seo"],
+    topics: [
+      { title: "Topic cluster & editorial content strategy" },
+      { title: "High-retention SEO blog & pillar article writing" },
+      {
+        title: "Direct-response conversion copywriting frameworks",
+        badge: "Core Lab",
+        preview: "Draft headlines, objection-crushing blocks & CTA hooks tested on real Nigerian landing pages.",
+      },
+      { title: "Landing page wireframe & headline optimization" },
+      { title: "Brand storytelling that builds buyer trust" },
+      {
+        title: "AI-assisted content drafting without generic fluff",
+        badge: "AI Workflow",
+        preview: "Use structured brand-voice prompts with human editing workflows that pass client quality checks.",
+      },
+      { title: "Editorial calendar & distribution workflows" },
+    ],
+    project:
+      "Write a complete conversion-ready landing page plus a 1,500-word SEO pillar article backed by real keyword data.",
+  },
+  {
+    num: "04",
+    label: "Module 04",
+    title: "Social Media Marketing & Community Growth",
+    desc: "Build high-engagement social channels that feed directly into WhatsApp and website leads.",
+    tracks: ["all"],
+    topics: [
+      { title: "Platform-specific social media strategy (IG, LinkedIn, TikTok, X)" },
+      { title: "Short-form video & carousel content production" },
+      {
+        title: "Organic audience growth & hook engineering",
+        badge: "Core Lab",
+        preview: "Create a 14-day short-form & carousel hook bank calibrated for follower-to-DM enquiries.",
+      },
+      { title: "Engagement tactics & DM-to-WhatsApp lead handoff" },
+      { title: "Multi-channel campaign scheduling & management" },
+      { title: "Social analytics & retention optimization" },
+      { title: "Community building around high-ticket offers" },
+    ],
+    project:
+      "Build a 30-day multi-platform content and DM conversion playbook engineered for consistent inbound enquiries.",
+  },
+  {
+    num: "05",
+    label: "Module 05",
+    title: "Paid Advertising (Google Ads & Meta Ads)",
+    desc: "Launch, track, and optimize paid ad campaigns focused on cost per qualified lead and ROAS.",
+    tracks: ["all", "ads"],
+    topics: [
+      { title: "Google Ads account & keyword match-type setup" },
+      {
+        title: "High-intent Google Search advertising",
+        badge: "Live Lab",
+        preview: "Structure exact/phrase ad groups, negative keyword lists & conversion-focused extensions.",
+      },
+      { title: "Display & YouTube remarketing fundamentals" },
+      {
+        title: "Meta Ads (Facebook & Instagram) campaign architecture",
+        badge: "Live Lab",
+        preview: "Configure Lead & Click-to-WhatsApp campaigns inside Ads Manager with split-tested hooks.",
+      },
+      { title: "Audience targeting, lookalikes & creative testing" },
+      { title: "Bid strategy, ROAS & weekly campaign optimization" },
+      { title: "Nigerian Naira ad budgeting, billing & scaling rules" },
+      { title: "Meta Pixel, Conversions API & click-to-WhatsApp tracking" },
+    ],
+    project:
+      "Configure a live Meta Ads & Google Search campaign inside Ads Manager with pixel events and CPA guardrails.",
+  },
+  {
+    num: "06",
+    label: "Module 06",
+    title: "Email Marketing & Lead Automation",
+    desc: "Capture leads, nurture prospects automatically, and maximize customer lifetime value.",
+    tracks: ["all"],
+    topics: [
+      { title: "Lifecycle email marketing & offer strategy" },
+      { title: "High-converting lead magnets & list building" },
+      {
+        title: "Broadcast & launch campaign creation",
+        badge: "Core Lab",
+        preview: "Build a segmented email broadcast + subject line A/B test ready for launch week.",
+      },
+      { title: "Automated welcome, cart & follow-up sequences" },
+      { title: "Audience tagging & behavioural segmentation" },
+      { title: "Deliverability, open-rate & CTR optimization" },
+      { title: "Customer retention & repeat purchase flows" },
+    ],
+    project:
+      "Design and launch a 5-part automated onboarding and sales sequence connected to a website lead-capture form.",
+  },
+  {
+    num: "07",
+    label: "Module 07",
+    title: "AI Marketing Tools & Prompt Engineering",
+    desc: "Multiply execution speed using ChatGPT, Claude, and modern AI marketing automation.",
+    tracks: ["all"],
+    topics: [
+      {
+        title: "Structured prompt engineering for marketers",
+        badge: "AI Workflow",
+        preview: "Turn repeatable campaign tasks (ad variations, content briefs, audit summaries) into 1-click prompts.",
+      },
+      { title: "AI workflows for ad copy, briefs & research" },
+      { title: "AI-driven competitor & persona intelligence" },
+      { title: "Automated reporting summaries & SOP creation" },
+      {
+        title: "Brand voice calibration across AI assistants",
+        badge: "AI Workflow",
+        preview: "Build custom voice instructions so AI drafts sound indistinguishable from senior agency copy.",
+      },
+      { title: "Ethical QA, fact-checking & editorial polish" },
+    ],
+    project:
+      "Create a reusable prompt library and automated campaign planning toolkit you can deploy for any agency client.",
+  },
+  {
+    num: "08",
+    label: "Module 08",
+    title: "WordPress Website & Landing Page Design",
+    desc: "Build fast, mobile-first business websites and sales landing pages that convert paid and organic traffic.",
+    tracks: ["all", "ads"],
+    topics: [
+      { title: "Domain, hosting & clean WordPress installation" },
+      { title: "High-converting site & navigation architecture" },
+      {
+        title: "Landing page building for ad campaigns",
+        badge: "Live Lab",
+        preview: "Build a mobile-first campaign landing page wired to WhatsApp & GA4 conversion events.",
+      },
+      { title: "Mobile speed, UX hierarchy & SEO-friendly design" },
+      { title: "WhatsApp buttons, forms & analytics embeds" },
+      { title: "Backups, security & routine site maintenance" },
+    ],
+    project:
+      "Build and publish a responsive multi-section business website complete with lead forms and SEO metadata.",
+  },
+  {
+    num: "09",
+    label: "Module 09",
+    title: "Analytics, GA4 & Performance Tracking",
+    desc: "Measure what actually generates revenue and deliver clear, data-backed client reports.",
+    tracks: ["all", "seo", "ads"],
+    topics: [
+      { title: "Setting revenue & enquiry KPIs that matter" },
+      {
+        title: "Google Analytics 4 (GA4) setup & event tracking",
+        badge: "Core Lab",
+        preview: "Configure custom form submission & WhatsApp button click conversion events in GA4.",
+      },
+      { title: "Traffic source attribution & UTM tagging" },
+      { title: "Form submit, call & WhatsApp click tracking" },
+      { title: "Building executive-ready client dashboards" },
+      { title: "Data-driven CRO & weekly campaign iteration" },
+    ],
+    project:
+      "Instrument GA4 + Search Console telemetry on a live site and produce a clean 1-page client performance report.",
+  },
+  {
+    num: "10",
+    label: "Module 10",
+    title: "Capstone Projects, Freelancing & Certification",
+    desc: "Ship portfolio proof, price your digital marketing services confidently, and earn verified certification.",
+    tracks: ["all"],
+    topics: [
+      {
+        title: "End-to-end client campaign capstone sprint",
+        badge: "Capstone",
+        preview: "Assemble your finished website, SEO audit, and ad funnel into an agency-grade portfolio case study.",
+      },
+      { title: "Live campaign launch & David + Stephen strategy review" },
+      { title: "Packaging services, retainers & pricing in NGN/USD" },
+      { title: "Client acquisition, proposals & portfolio presentation" },
+      { title: "Final practical assessment & feedback" },
+      {
+        title: "Verified ChyWeb Academy Certification",
+        badge: "Graduate",
+        preview: "Earn your verifiable graduate credential upon capstone approval by our senior instructors.",
+      },
+    ],
+    project:
+      "Present your completed capstone portfolio — live site, SEO audit, and ad plan — to earn verified certification.",
+  },
+];
+
+const HOW_STEPS = [
+  {
+    num: "01",
+    title: "Pick Your Track & Reserve Seat",
+    desc: "Choose the 10-week Masterclass, 5-week SEO track, or 4-week Paid Ads sprint and register online.",
+    icon: MousePointerIcon,
+    bg: "bg-[#F8FAFF]",
+    iconClass: "bg-[#EEF0FF] text-[#4353FF]",
+  },
+  {
+    num: "02",
+    title: "Confirm Tuition & Unlock Toolkits",
+    desc: "Flexible bank transfer or online payment starting from ₦80k — onboarding and checklists arrive immediately.",
+    icon: CreditCard,
+    bg: "bg-[#ECFDF5]/60",
+    iconClass: "bg-[#ECFDF5] text-[#059669]",
+  },
+  {
+    num: "03",
+    title: "Join Live Classes & Mentorship",
+    desc: "Attend online cohorts from anywhere or Lagos hybrid sessions with direct Q&A from David & Stephen.",
+    icon: Send,
+    bg: "bg-[#F8FAFF]",
+    iconClass: "bg-[#EEF0FF] text-[#4353FF]",
+  },
+  {
+    num: "04",
+    title: "Ship Real Campaigns & Graduate",
+    desc: "Publish a live site, Google Search audit, and tracked Meta funnel ready for clients and employers.",
+    icon: Rocket,
+    bg: "bg-[#FAFAFA]",
+    iconClass: "bg-[#0B0F19] text-white",
+  },
+];
+
+function MousePointerIcon() {
+  return <ArrowRight size={15} className="-rotate-45" />;
+}
+
+const STEP_ICON_MOTION = [
+  { x: [0, 2, 0], y: [0, -2, 0] },
+  { rotate: [0, -6, 6, 0] },
+  { x: [0, 3, 0], y: [0, -2, 0] },
+  { y: [0, -3, 0], rotate: [-4, 4, -4] },
+];
+
+const WHY_ICON_MOTION = [
+  { rotate: [0, 18, 0] },
+  { y: [0, -2.5, 0] },
+  { x: [0, 1.5, 0], y: [0, -2.5, 0] },
+  { scale: [1, 1.16, 1], rotate: [0, 12, 0] },
+  { scale: [1, 1.08, 1] },
+  { rotate: [-4, 4, -4] },
+];
+
+const TOOLS_MASTERED = [
+  { badge: "G", name: "Google Search Console", color: "bg-[#4353FF]" },
+  { badge: "GA", name: "Google Analytics 4", color: "bg-[#F59E0B]" },
+  { badge: "M", name: "Meta Ads Manager", color: "bg-[#0284C7]" },
+  { badge: "Ad", name: "Google Ads", color: "bg-[#059669]" },
+  { badge: "AI", name: "ChatGPT & Claude", color: "bg-[#7C3AED]" },
+  { badge: "S", name: "SEMrush & Ahrefs", color: "bg-[#EA580C]" },
+  { badge: "W", name: "WordPress", color: "bg-[#0B0F19]" },
+  { badge: "PX", name: "Meta Pixel & CAPI", color: "bg-[#4353FF]" },
+  { badge: "EM", name: "Email Automation", color: "bg-[#059669]" },
+  { badge: "WA", name: "WhatsApp Funnels", color: "bg-[#10B981]" },
+];
+
+const WHY_REASONS = [
+  {
+    title: "100% Practical Execution",
+    desc: "No dry slide theory — every week centers on hands-on labs inside real ad accounts, websites, and SEO consoles.",
+    icon: <Clock size={17} />,
+  },
+  {
+    title: "Build Real Campaign Proof",
+    desc: "Graduate with a published WordPress conversion site, a technical SEO audit, an AI content workflow, and a live Meta funnel.",
+    icon: <Layers size={17} />,
+  },
+  {
+    title: "Client & Agency Monetization",
+    desc: "Module 10 trains you on pricing retainers in NGN & USD, writing winning proposals, and landing your first paying clients.",
+    icon: <TrendingUp size={17} />,
+  },
+  {
+    title: "Google + AI Search (GEO)",
+    desc: "Go beyond old keywords — master how Nigerian businesses rank across Google Search, Maps, AI Overviews, and ChatGPT.",
+    icon: <Sparkles size={17} />,
+  },
+  {
+    title: "Online & Lagos Hybrid Access",
+    desc: "Join live interactive sessions online from anywhere in Nigeria or attend in-person cohort guidance in Lagos.",
+    icon: <Users size={17} />,
+  },
+  {
+    title: "Senior Co-Instructor Feedback",
+    desc: "Oko David and Stephen Odido personally review your keyword audits, landing pages, and ad setups every week.",
+    icon: <Briefcase size={17} />,
+  },
+];
+
+const REVIEWS = [
+  {
+    quote:
+      "The AI tools integration completely changed how I write conversion copy and run keyword research. I secured my first freelance retainer before even completing the 10-week Masterclass.",
+    name: "Tunde Olanrewaju",
+    role: "Digital Marketing Graduate",
+    outcome: "Landed First Paid Retainer",
+    initials: "TO",
+  },
+  {
+    quote:
+      "The step-by-step live labs turned confusing SEO metrics and funnel setup into a repeatable system I immediately applied to generate steady leads for my own business.",
+    name: "Chioma Nkem",
+    role: "Business Owner & Designer",
+    outcome: "Scaled Organic Search Leads",
+    initials: "CN",
+  },
+  {
+    quote:
+      "Launching live Meta Ads and Google Search campaigns during class gave me real confidence. Today I manage paid lead funnels cleanly for both local and international clients.",
+    name: "Ibrahim Audu",
+    role: "Freelance Growth Consultant",
+    outcome: "Managing International Ad Accounts",
+    initials: "IA",
+  },
+];
+
+const FAQS = [
+  {
+    q: "Who can join this digital marketing training in Nigeria?",
+    a: "Anyone ready to build a practical high-income skill — beginners, graduates, freelancers, business owners, and marketing professionals across Nigeria or remotely online.",
+  },
+  {
+    q: "Do I need prior marketing or tech experience?",
+    a: "Zero prior experience required. Module 01 walks step by step through core marketing fundamentals before ramping up into live SEO audits, WordPress builds, and paid ad setups.",
+  },
+  {
+    q: "How are classes delivered — online or physical?",
+    a: "You can join our live instructor-led online cohorts from any state in Nigeria or opt into our Lagos hybrid sessions with direct mentorship, project feedback, and downloadable toolkits.",
+  },
+  {
+    q: "How long does the training take?",
+    a: "Choose the track that fits your goals: 4 weeks for Paid Advertising (₦80,000), 5 weeks for SEO Training (₦100,000), or 10 weeks for the complete Digital Marketing Masterclass (₦150,000).",
+  },
+  {
+    q: "Will I work on real projects and get a certificate?",
+    a: "Yes. Every module includes an end-of-module practical deliverable — and finishing your final capstone campaign earns your verified ChyWeb Academy certificate.",
+  },
+  {
+    q: "Can I split tuition or pitch this for my company team?",
+    a: "Yes. Learners can pay in full or across 2 flexible installments, and organizations can request custom group upskilling rates directly via WhatsApp admissions.",
+  },
+];
+
+const TUITION_TRACKS = [
+  {
+    id: "masterclass",
+    name: "Full Digital Marketing Masterclass",
+    tag: "Best Value · 10 Weeks",
+    valueAnchor: "₦180k+ value separate · Save ₦30,000+",
+    price: "₦150,000",
+    sub: "Our complete flagship curriculum covering SEO, Paid Ads, WordPress websites, AI workflows, and client monetization.",
+    included: [
+      "All 10 modules (67 lessons + 10 practical labs)",
+      "Live Google Ads, Meta Pixel & Search Console setup",
+      "Finished WordPress & portfolio capstone project",
+      "Co-mentorship by Oko David & Stephen Odido",
+    ],
+  },
+  {
+    id: "seo",
+    name: "SEO & AI Search (GEO) Track",
+    tag: "5 Weeks · Online",
+    valueAnchor: "Specialist Search Track",
+    price: "₦100,000",
+    sub: "Focused mastery of keyword research, technical audits, local rankings, conversion copywriting, and AI Overviews.",
+    included: [
+      "Core Search modules (Modules 02, 03 & 09)",
+      "Technical SEO & Search Console audit templates",
+      "ChatGPT & AI Overview GEO content playbooks",
+      "GA4 ranking telemetry & verified certificate",
+    ],
+  },
+  {
+    id: "ads",
+    name: "Paid Advertising (Google & Meta)",
+    tag: "4 Weeks · Online / Hybrid",
+    valueAnchor: "Fast Lead-Generation Sprint",
+    price: "₦80,000",
+    sub: "Execution-first sprint covering Search Ads, Meta Ads Manager, landing page funnels, Pixel/CAPI, and CPA control.",
+    included: [
+      "Paid Growth modules (Modules 05, 08 & 09)",
+      "Meta Pixel, CAPI & Click-to-WhatsApp setup",
+      "High-converting WordPress landing page lab",
+      "Nigerian Naira budgeting rules & certificate",
+    ],
+  },
+];
+
+export default function DigitalMarketingTrainingClient() {
+  const [trackFilter, setTrackFilter] = useState<TrackFilter>("all");
+  const [openModuleIdx, setOpenModuleIdx] = useState<number | null>(0);
+  const [expandAllModules, setExpandAllModules] = useState(false);
+  const [openPreviewKey, setOpenPreviewKey] = useState<string | null>(null);
+
+  const [reviewIdx, setReviewIdx] = useState(0);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+  const [selectedTrackId, setSelectedTrackId] = useState("masterclass");
+
+  const [showStickyBar, setShowStickyBar] = useState(false);
+  const [dismissSticky, setDismissSticky] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowStickyBar(window.scrollY > 520);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const visibleModules =
+    trackFilter === "all"
+      ? MODULES
+      : MODULES.filter((m) => m.tracks.includes(trackFilter));
+
+  const activeTrack =
+    TUITION_TRACKS.find((t) => t.id === selectedTrackId) ?? TUITION_TRACKS[0];
+
+  const totalTopicsCount = MODULES.reduce((acc, m) => acc + m.topics.length, 0);
+
+  const toggleModule = (idx: number) => {
+    if (expandAllModules) {
+      setExpandAllModules(false);
+      setOpenModuleIdx(idx);
+      return;
+    }
+    setOpenModuleIdx((prev) => (prev === idx ? null : idx));
   };
 
+  const handleTrackFilterChange = (nextFilter: TrackFilter) => {
+    setTrackFilter(nextFilter);
+    setOpenModuleIdx(0);
+    setExpandAllModules(false);
+  };
+
+  const nextReview = () => setReviewIdx((i) => (i + 1) % REVIEWS.length);
+  const prevReview = () => setReviewIdx((i) => (i - 1 + REVIEWS.length) % REVIEWS.length);
+
+  const whatsappEnrollUrl = `https://wa.me/2349067623555?text=${encodeURIComponent(
+    `Hello David & Stephen, I want to enroll in the ${activeTrack.name} (${activeTrack.price}) at ChyWeb Academy.`
+  )}`;
+
+  const syllabusWhatsAppUrl = `https://wa.me/2349067623555?text=${encodeURIComponent(
+    "Hello ChyWeb Academy team, I have a question about the Digital Marketing Training syllabus."
+  )}`;
+
+  const activeReview = REVIEWS[reviewIdx];
+
   return (
-    <div className="relative overflow-hidden bg-line-grid bg-dot-grid bg-noise min-h-screen text-slate-800">
-      
-      {/* Background Decorative Glow Orbs */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-[#2258FF]/5 to-transparent blur-[120px] pointer-events-none z-0"></div>
-      <div className="absolute top-1/3 left-0 w-[450px] h-[450px] bg-gradient-to-br from-[#4f46e5]/4 to-transparent blur-[100px] pointer-events-none z-0"></div>
+    <div className="min-h-screen bg-[#F7F9FF] text-[#0B0F19]">
+      {/* ================================================================
+          SECTION 1: CENTERED HERO + QUICK-FACT DECISION STRIP (#4353FF Cobalt Match)
+      ================================================================ */}
+      <section className="relative pt-10 pb-12 lg:pt-14 lg:pb-16 bg-[#4353FF] text-white overflow-hidden">
+        {/* Soft Zenith Glow & Architectural Grid (Matches Homepage Hero) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(255,255,255,0.16),transparent_65%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.045]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
+        />
 
-      {/* Hero Section (Kobble Layout: Background #EAEBE0) */}
-      <section className="relative pt-32 pb-28 overflow-hidden z-10 bg-[#EAEBE0] border-b border-slate-300/40 rounded-b-[40px]">
-        {/* Subtle dot-grid */}
-        <div className="absolute inset-0 bg-dot-grid opacity-60 pointer-events-none z-0"></div>
-        {/* Large framed Sparkles watermark framing the content offset to the right */}
-        <DecorativeIcon Icon={Sparkles} size="w-[36rem] h-[36rem]" position="absolute -right-24 -top-20" opacity="opacity-[0.03]" rotation="rotate-12" />
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center relative z-10">
+          <motion.span
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1 text-xs font-bold text-[#E0E7FF] mb-4"
+          >
+            <span className="w-2 h-2 rounded-full bg-[#6EE7B7] animate-pulse" />
+            <span>Cohort Enrolling Now · Online &amp; Lagos Hybrid</span>
+          </motion.span>
 
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative z-10">
-          
-          {/* Left Column: Heading & Copy */}
-          <div className="flex flex-col items-start text-left lg:col-span-7 z-10">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2258FF]/10 border border-[#2258FF]/20 text-[#2258FF] font-bold text-xs uppercase tracking-wider mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#2258FF] animate-pulse"></span>
-              Digital Marketing Courses in Nigeria
+          <motion.h1
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.05 }}
+            className="font-soro-display text-4xl sm:text-5xl lg:text-[62px] leading-[1.06] tracking-normal !font-normal !text-[#E0E7FF] mb-4"
+          >
+            Digital Marketing{" "}
+            <span className="text-white underline decoration-[#A5B4FC]/60 decoration-4 underline-offset-8">
+              Mastery
             </span>
-            
-            <h1 className="text-4xl sm:text-5xl lg:text-[52px] xl:text-[56px] font-extrabold tracking-tight leading-[1.15] mb-6 text-slate-900 font-sans">
-              Digital Marketing <br/>
-              <span className="text-[#2258FF]">
-                Training in Nigeria
-              </span>
-            </h1>
-            
-            <p className="text-slate-655 text-base md:text-lg leading-relaxed mb-8 max-w-xl font-sans">
-              Join Our Digital Marketing Courses in Nigeria and Gain practical, job-ready digital skills through hands-on digital marketing training designed to help you build a career, grow a business, or work with clients confidently.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mb-10">
-              <Link
-                href="/enroll"
-                className="inline-flex justify-center items-center gap-2.5 px-8 py-4 rounded-xl bg-[#2258FF] hover:bg-[#1040e6] text-white font-bold text-base shadow-[0_10px_30px_rgba(34,88,255,0.2)] transition-all hover:-translate-y-0.5 group"
-              >
-                ENROLL NOW
-                <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
+          </motion.h1>
 
-            {/* Avatar Stack Proof Group */}
-            <div className="flex items-center gap-4 border-t border-slate-300 pt-6 w-full">
-              <div className="flex -space-x-3">
-                <span className="w-9 h-9 rounded-full bg-slate-300 border-2 border-[#EAEBE0] flex items-center justify-center font-bold text-[10px] text-slate-800">T.O</span>
-                <span className="w-9 h-9 rounded-full bg-slate-300 border-2 border-[#EAEBE0] flex items-center justify-center font-bold text-[10px] text-slate-800">C.N</span>
-                <span className="w-9 h-9 rounded-full bg-slate-300 border-2 border-[#EAEBE0] flex items-center justify-center font-bold text-[10px] text-slate-800">I.A</span>
-                <span className="w-9 h-9 rounded-full bg-[#2258FF]/10 text-[#2258FF] border-2 border-[#EAEBE0] flex items-center justify-center font-bold text-[9px]">+10K</span>
-              </div>
-              <p className="text-xs text-slate-600 font-medium font-sans">
-                Join <strong className="text-slate-900 font-bold">10,000+ active students</strong> acquiring high-value digital marketing skills.
-              </p>
-            </div>
-          </div>
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="text-base sm:text-lg text-white/85 leading-relaxed mb-6 max-w-2xl"
+          >
+            Nigerian businesses and global brands need marketers who actually deliver leads.
+            Master practical SEO, AI Search (GEO), Paid Meta &amp; Google Ads, and WordPress
+            conversion funnels in 10 hands-on weeks.
+          </motion.p>
 
-          {/* Right Column: Interactive Widgets Layout */}
-          <div className="hidden lg:block lg:col-span-5 relative h-[480px]">
-            
-            {/* Widget 1: Active Academy Cohorts Card */}
-            <div className="absolute top-10 left-4 w-72 bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xl z-10 text-slate-900">
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-[10px] text-slate-400 font-mono uppercase tracking-widest">Live Academy Status</span>
-                <span className="flex h-2 w-2 relative">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-                </span>
-              </div>
-              <div className="flex flex-col gap-2">
-                <div className="text-3xl font-black text-slate-900 font-sans tracking-tight">
-                  {liveStudentsCount.toLocaleString()}
-                </div>
-                <div className="text-xs text-slate-500 font-medium">Active enrolled learners currently tracking courses.</div>
-              </div>
-            </div>
-
-            {/* Widget 2: Floating Student Review Badge */}
-            <div className="absolute -top-4 right-2 w-64 bg-[#0a1e64] border border-slate-800 rounded-2xl p-5 shadow-2xl z-20 text-white animate-float-1">
-              <div className="flex items-center gap-1 text-yellow-500 mb-2">
-                <Star size={11} fill="currentColor" />
-                <Star size={11} fill="currentColor" />
-                <Star size={11} fill="currentColor" />
-                <Star size={11} fill="currentColor" />
-                <Star size={11} fill="currentColor" />
-              </div>
-              <p className="text-[11px] text-slate-350 leading-relaxed mb-3">
-                "The AI tools integration completely changed how I write copy and do keyword research. I secured my first freelance gig before ending the Masterclass!"
-              </p>
-              <div className="flex justify-between items-center border-t border-slate-800/80 pt-2 text-[10px]">
-                <strong className="text-white">Tunde Olanrewaju</strong>
-                <span className="text-slate-400">Graduate</span>
-              </div>
-            </div>
-
-            {/* Widget 3: Practical Tools Connected */}
-            <div className="absolute top-1/2 -left-8 w-60 bg-white border border-slate-200/80 rounded-2xl p-4.5 shadow-xl z-30 flex flex-col gap-3 animate-float-2">
-              <div className="flex justify-between items-center text-[9px] text-slate-400 uppercase tracking-widest font-mono">
-                <span>Tools Config</span>
-                <span>Active</span>
-              </div>
-              <div className="flex items-center gap-3 justify-center py-2 bg-slate-50 rounded-xl border border-slate-200/60">
-                <Globe size={15} className="text-[#2258FF]" />
-                <span className="w-6 h-0.5 bg-slate-200 relative">
-                  <span className="absolute inset-0 bg-[#2258FF] w-2/3 animate-pulse"></span>
-                </span>
-                <Cpu size={15} className="text-[#2258FF]" />
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* Scrolling Categories Marquee (Background #F5F4F0) */}
-      <section className="py-12 bg-[#F5F4F0] overflow-hidden border-b border-slate-200/60 relative z-10">
-        <div className="max-w-7xl mx-auto px-6 mb-6 text-center">
-          <span className="text-xs font-semibold text-slate-500 uppercase tracking-widest font-mono">
-            Explore our Digital Marketing Course Specializations
-          </span>
-        </div>
-        
-        {/* Row 1: Scrolling Left */}
-        <div className="flex overflow-hidden select-none w-full gap-4">
-          <div className="animate-marquee flex gap-4">
-            {categoriesRow1.map((c, i) => {
-              const style = pillStyles[i % pillStyles.length];
-              return (
+          {/* Student Proof Stack */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.45, delay: 0.16 }}
+            className="flex items-center justify-center gap-3 mb-7"
+          >
+            <div className="flex -space-x-2">
+              {["TO", "CN", "IA", "+10K"].map((initials, i) => (
                 <span
-                  key={i}
-                  style={{ backgroundColor: style.bg, color: style.text, borderColor: style.border }}
-                  className="px-5 py-2.5 border rounded-full font-bold text-xs transition-all hover:scale-105 cursor-default shadow-sm flex-shrink-0 whitespace-nowrap w-max"
-                >
-                  {c}
-                </span>
-              );
-            })}
-          </div>
-          <div className="animate-marquee flex gap-4" aria-hidden="true">
-            {categoriesRow1.map((c, i) => {
-              const style = pillStyles[i % pillStyles.length];
-              return (
-                <span
-                  key={`dup-${i}`}
-                  style={{ backgroundColor: style.bg, color: style.text, borderColor: style.border }}
-                  className="px-5 py-2.5 border rounded-full font-bold text-xs transition-all hover:scale-105 cursor-default shadow-sm flex-shrink-0 whitespace-nowrap w-max"
-                >
-                  {c}
-                </span>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Row 2: Scrolling Right (Opposite Direction) */}
-        <div className="flex overflow-hidden select-none w-full gap-4 mt-6">
-          <div className="animate-marquee-reverse flex gap-4">
-            {categoriesRow2.map((c, i) => {
-              const style = pillStyles[i % pillStyles.length];
-              return (
-                <span
-                  key={i}
-                  style={{ backgroundColor: style.bg, color: style.text, borderColor: style.border }}
-                  className="px-5 py-2.5 border rounded-full font-bold text-xs transition-all hover:scale-105 cursor-default shadow-sm flex-shrink-0 whitespace-nowrap w-max"
-                >
-                  {c}
-                </span>
-              );
-            })}
-          </div>
-          <div className="animate-marquee-reverse flex gap-4" aria-hidden="true">
-            {categoriesRow2.map((c, i) => {
-              const style = pillStyles[i % pillStyles.length];
-              return (
-                <span
-                  key={`dup2-${i}`}
-                  style={{ backgroundColor: style.bg, color: style.text, borderColor: style.border }}
-                  className="px-5 py-2.5 border rounded-full font-bold text-xs transition-all hover:scale-105 cursor-default shadow-sm flex-shrink-0 whitespace-nowrap w-max"
-                >
-                  {c}
-                </span>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Core Philosophy Section (Background #F5F4F0) */}
-      <section className="py-24 bg-[#F5F4F0] relative overflow-hidden z-10">
-        {/* Subtle grid line */}
-        <div className="absolute inset-0 bg-line-grid opacity-25 pointer-events-none z-0"></div>
-        {/* Diagonally placed Activity watermark cropped out */}
-        <DecorativeIcon Icon={Activity} size="w-[28rem] h-[28rem]" position="absolute -left-20 -bottom-20" opacity="opacity-[0.03]" rotation="-rotate-12" />
-
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="text-center mb-16 max-w-xl mx-auto">
-            <span className="text-xs font-bold text-[#2258FF] uppercase tracking-widest block mb-3 font-mono">
-              Our Methodology
-            </span>
-            <h2 className="text-3xl font-extrabold text-slate-900 mb-4 tracking-tight leading-tight font-sans">
-              Syllabus Design & Support Framework
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {philosophy.map((p, i) => (
-              <div
-                key={i}
-                className="premium-bento-card p-8 rounded-[24px] flex flex-col justify-between bg-white/80 animate-float-1"
-                style={{ animationDelay: `${i * 0.5}s` }}
-              >
-                <div>
-                  <div className="w-10 h-10 rounded-xl bg-[#2258FF]/10 flex items-center justify-center mb-6">
-                    {p.icon}
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900 mb-3">{p.title}</h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">{p.desc}</p>
-                </div>
-                <span className="text-xs text-[#2258FF] font-bold mt-6 inline-flex items-center gap-1 cursor-pointer font-mono">
-                  Explore Mode
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Editorial Student Review Spotlight (Background #F5F4F0) */}
-      <section className="py-24 bg-[#F5F4F0] relative overflow-hidden z-10 border-y border-slate-200/60">
-        {/* Subtle dot-grid */}
-        <div className="absolute inset-0 bg-dot-grid opacity-40 pointer-events-none z-0"></div>
-        {/* Floating MessageSquare icon partially visible behind layout */}
-        <DecorativeIcon Icon={MessageSquare} size="w-[32rem] h-[32rem]" position="absolute right-10 top-1/2 -translate-y-1/2" opacity="opacity-[0.03]" rotation="rotate-6" />
-
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            
-            {/* Left Side Quote Card */}
-            <div className="lg:col-span-5 flex flex-col items-start">
-              <span className="px-4 py-1.5 rounded-full bg-[#2258FF]/10 border border-[#2258FF]/20 text-[#2258FF] font-bold text-xs uppercase tracking-wider mb-6 inline-block font-mono">
-                STUDENTS REVIEWS / TESTIMONIALS
-              </span>
-              <h2 className="text-3xl font-extrabold text-slate-900 leading-tight mb-6 font-sans">
-                Real Outcomes. <br/>
-                Real Transformations.
-              </h2>
-              <p className="text-slate-600 text-sm leading-relaxed mb-8 max-w-md font-sans">
-                Hear directly from our graduates who have launched careers, grown businesses, and secured international remote contracts.
-              </p>
-              <div className="flex items-center gap-3 bg-white border border-slate-200 p-4 rounded-2xl shadow-sm w-full">
-                <MessageSquare className="text-[#2258FF]" size={24} />
-                <div>
-                  <strong className="text-slate-900 text-sm block">4.9 / 5.0 Rating</strong>
-                  <span className="text-xs text-slate-500 font-sans">Based on 300+ graduate submissions</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Side Testimonials Grid */}
-            <div className="lg:col-span-7 flex flex-col gap-6">
-              <div className="premium-bento-card rounded-2xl p-6.5 bg-white/90">
-                <div className="flex gap-1 text-yellow-500 mb-3">
-                  <Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" />
-                </div>
-                <blockquote className="text-slate-700 text-sm leading-relaxed mb-4">
-                  "The AI tools integration completely changed how I write copy and do keyword research. I secured my first freelance gig before ending the Masterclass!"
-                </blockquote>
-                <div className="flex justify-between items-center border-t border-slate-100 pt-3 text-xs">
-                  <strong className="text-slate-900">Tunde Olanrewaju</strong>
-                  <span className="text-slate-500 font-medium">Digital Marketing Graduate</span>
-                </div>
-              </div>
-
-              <div className="premium-bento-card rounded-2xl p-6.5 bg-white/90">
-                <div className="flex gap-1 text-yellow-500 mb-3">
-                  <Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" />
-                </div>
-                <blockquote className="text-slate-700 text-sm leading-relaxed mb-4">
-                  "Oko David is a brilliant mentor. The hands-on sessions made building SEO funnels easy. Highly recommend Chyweb Academy!"
-                </blockquote>
-                <div className="flex justify-between items-center border-t border-slate-100 pt-3 text-xs">
-                  <strong className="text-slate-900">Chioma Nkem</strong>
-                  <span className="text-slate-500 font-medium">Business Owner & Designer</span>
-                </div>
-              </div>
-
-              <div className="premium-bento-card rounded-2xl p-6.5 bg-white/90">
-                <div className="flex gap-1 text-yellow-555 mb-3">
-                  <Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" /><Star size={12} fill="currentColor" />
-                </div>
-                <blockquote className="text-slate-700 text-sm leading-relaxed mb-4">
-                  "Excellent training structure. Setting up live Meta Ads and Google Ads campaigns during classes gave me the confidence to work with international clients."
-                </blockquote>
-                <div className="flex justify-between items-center border-t border-slate-100 pt-3 text-xs">
-                  <strong className="text-slate-900">Ibrahim Audu</strong>
-                  <span className="text-slate-500 font-medium">Freelance Consultant</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* Modules (Curriculum Grid - Background #F5F4F0) */}
-      <section id="modules" className="py-24 bg-[#F5F4F0] relative overflow-hidden z-10">
-        {/* Subtle grid line */}
-        <div className="absolute inset-0 bg-line-grid opacity-20 pointer-events-none z-0"></div>
-        {/* Large BookOpen watermark behind the title, offset for readability */}
-        <DecorativeIcon Icon={BookOpen} size="w-[24rem] h-[24rem]" position="absolute top-12 left-1/2 -translate-x-[60%]" opacity="opacity-[0.025]" />
-
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <span className="text-xs font-bold text-[#2258FF] uppercase tracking-widest text-center block mb-3 font-mono">
-            Syllabus Grid
-          </span>
-          <h2 className="text-3xl font-extrabold text-center text-slate-900 mb-16 tracking-tight leading-tight font-sans">
-            Explore our Digital Marketing Course Modules
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {modules.map((m, idx) => (
-              <div
-                key={idx}
-                className="premium-bento-card rounded-[20px] p-8 hover:border-[#2258FF]/30 transition-all bg-white/80"
-              >
-                <div className="flex justify-between items-center mb-4">
-                  <span className="text-xs font-bold text-[#2258FF] uppercase tracking-widest font-mono">{m.num}</span>
-                  <span className="text-[10px] bg-slate-100 text-slate-600 font-bold px-2.5 py-0.5 rounded-full border border-slate-200">
-                    You will learn:
-                  </span>
-                </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-3">{m.title}</h3>
-                <p className="text-slate-600 text-xs leading-relaxed mb-6">{m.desc}</p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-500">
-                  {m.topics.map((t, i) => (
-                    <li key={i} className="flex items-center gap-2">
-                      <span className="text-[#2258FF]">✓</span>
-                      <span>{t}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Built for Speed Step Flow (Recreated Actionable Workspace: Background #1A202C) */}
-      <section className="py-24 bg-[#1A202C] relative overflow-hidden z-10 text-white rounded-[32px] my-16 mx-6 shadow-2xl border border-slate-800">
-        {/* Subtle grid line and dot overlay */}
-        <div className="absolute inset-0 bg-line-grid opacity-10 pointer-events-none z-0"></div>
-        <div className="absolute inset-0 bg-dot-grid opacity-20 pointer-events-none z-0"></div>
-        {/* Dual glowing blur orbs */}
-        <div className="absolute -top-20 -left-20 w-80 h-80 bg-[#2258FF]/15 rounded-full blur-[70px] pointer-events-none z-0"></div>
-        <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-indigo-500/10 rounded-full blur-[70px] pointer-events-none z-0"></div>
-        {/* Giant Cpu watermark offset in the background */}
-        <DecorativeIcon Icon={Cpu} size="w-[30rem] h-[30rem]" position="absolute top-1/2 -right-24 -translate-y-1/2" opacity="opacity-[0.02]" color="text-white" />
-
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="text-center mb-20 max-w-xl mx-auto">
-            <span className="text-xs font-bold text-[#2258FF] uppercase tracking-widest block mb-3 font-mono">
-              Actionable Workspaces
-            </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight">
-              Interactive Execution Panels
-            </h2>
-            <p className="text-slate-400 text-sm md:text-base mt-2">
-              Test out our learning workspace environment by adjusting settings below in real time.
-            </p>
-          </div>
-
-          {/* Step 1: Interactive Program Selector */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center mb-24">
-            
-            {/* Step Panel Visual (Left) */}
-            <div className="lg:col-span-6 bg-slate-900/90 border border-slate-800 rounded-[24px] p-8 shadow-2xl text-white">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
-                <h4 className="text-sm font-bold text-slate-200">Interactive Workspace Configuration</h4>
-                <span className="text-[10px] font-mono text-[#2258FF] animate-pulse">● Simulator Live</span>
-              </div>
-              <div className="flex flex-col gap-5">
-                <div>
-                  <label className="block text-[10px] font-bold text-slate-400 uppercase mb-2 font-mono">1. Choose Specialization Track</label>
-                  <select
-                    value={selectedCourse}
-                    onChange={(e) => setSelectedCourse(e.target.value)}
-                    className="w-full bg-[#0a1e64] border border-slate-800 text-slate-200 py-3 px-4 rounded-xl text-xs font-bold focus:outline-none focus:border-[#2258FF]"
-                  >
-                    <option value="Digital Marketing Masterclass">Digital Marketing Masterclass (₦150k)</option>
-                    <option value="SEO Training Programme">SEO Training Programme (₦100k)</option>
-                    <option value="Paid Advertising Training">Paid Advertising Training (₦80k)</option>
-                  </select>
-                </div>
-                
-                <div>
-                  <label className="block text-[10px] font-bold text-slate-400 uppercase mb-2 font-mono">2. Choose Delivery Method</label>
-                  <div className="grid grid-cols-2 gap-3">
-                    {["Online Cohort", "Hybrid Mode"].map((mode) => (
-                      <button
-                        key={mode}
-                        onClick={() => setSelectedMode(mode)}
-                        className={`py-2.5 px-4 rounded-xl text-xs font-bold border transition-all ${
-                          selectedMode === mode
-                            ? "bg-[#2258FF]/15 border-[#2258FF] text-[#2258FF]"
-                            : "bg-[#0a1e64] border-slate-800 text-slate-400"
-                        }`}
-                      >
-                        {mode}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="bg-[#0a1e64]/70 border border-slate-800 rounded-xl p-4 flex justify-between items-center">
-                  <div>
-                    <span className="text-[9px] text-slate-500 block uppercase font-mono">Calculated Price</span>
-                    <strong className="text-white text-base">
-                      {selectedCourse === "Digital Marketing Masterclass" ? "₦150,000" : selectedCourse === "SEO Training Programme" ? "₦100,000" : "₦80,000"}
-                    </strong>
-                  </div>
-                  <div>
-                    <span className="text-[9px] text-slate-500 block uppercase font-mono">Access Mode</span>
-                    <strong className="text-[#2258FF] text-xs font-bold">{selectedMode}</strong>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Step Content (Right) */}
-            <div className="lg:col-span-6">
-              <span className="text-xs font-bold text-[#2258FF] font-mono block mb-2 text-transparent bg-clip-text bg-gradient-to-r from-[#2258FF] to-indigo-400">STEP 01 / CHOOSE YOUR PROGRAM</span>
-              <h3 className="text-2xl md:text-3xl font-extrabold text-white mb-4">Choose Your Program in Minutes</h3>
-              <p className="text-slate-400 text-sm md:text-base leading-relaxed mb-6">
-                Select your preferred specialization track, set your timeline goals, and join the active learning space. Your workspace is configured automatically with direct references to live domains.
-              </p>
-              <ul className="flex flex-col gap-3 text-sm text-slate-400 font-medium">
-                <li className="flex items-center gap-2">
-                  <Check size={16} className="text-[#2258FF]" />
-                  <span>Choose from 5 high-income tracks</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check size={16} className="text-[#2258FF]" />
-                  <span>Access all workspace syllabus documents</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Step 2: Animated SVG Campaign Chart Panel */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            
-            {/* Step Content (Left) */}
-            <div className="lg:col-span-6 order-2 lg:order-1">
-              <span className="text-xs font-bold text-[#2258FF] font-mono block mb-2 text-transparent bg-clip-text bg-gradient-to-r from-[#2258FF] to-indigo-400">STEP 02 / LAUNCH CAMPAIGNS</span>
-              <h3 className="text-2xl md:text-3xl font-extrabold text-white mb-4">Launch & Review Actual Ad Channels</h3>
-              <p className="text-slate-400 text-sm md:text-base leading-relaxed mb-6">
-                Every marketing strategy is executed live. Configure Meta Ads budgets, design landing pages, and analyze click statistics. Oko David reviews your submissions directly to approve or provide recommendations.
-              </p>
-              <div className="grid grid-cols-3 gap-4 bg-slate-900/60 border border-slate-800 rounded-xl p-4 text-center">
-                <div>
-                  <span className="text-[9px] text-slate-500 block uppercase font-mono">Live Clicks</span>
-                  <strong className="text-white text-sm font-black">{conversionClicks.toLocaleString()}</strong>
-                </div>
-                <div>
-                  <span className="text-[9px] text-slate-500 block uppercase font-mono">Leads Secured</span>
-                  <strong className="text-green-400 text-sm font-black">+{conversionLeads}</strong>
-                </div>
-                <div>
-                  <span className="text-[9px] text-slate-500 block uppercase font-mono">Return (ROI)</span>
-                  <strong className="text-[#2258FF] text-sm font-black">{roiFactor}x</strong>
-                </div>
-              </div>
-            </div>
-
-            {/* Step Panel Visual (Right) */}
-            <div className="lg:col-span-6 order-1 lg:order-2 bg-[#0a1e64] border border-slate-800 rounded-[24px] p-8 shadow-2xl text-white relative overflow-hidden">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
-                <span className="text-xs font-bold text-slate-300">Live Campaign Optimizer</span>
-                <span className="text-[9px] bg-green-500/10 text-green-400 py-0.5 px-2.5 rounded font-mono border border-green-500/20">Active Ads</span>
-              </div>
-              
-              {/* Animated SVG Sparkline Chart */}
-              <div className="h-32 w-full relative mb-4">
-                <svg className="w-full h-full" viewBox="0 0 100 30" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#2258FF" stopOpacity="0.3"/>
-                      <stop offset="100%" stopColor="#2258FF" stopOpacity="0"/>
-                    </linearGradient>
-                  </defs>
-                  
-                  {/* Fill Area */}
-                  <path
-                    d="M0,30 L0,22 Q15,8 30,18 T60,5 T90,12 T100,6 L100,30 Z"
-                    fill="url(#chartGradient)"
-                  />
-                  
-                  {/* Stroke line */}
-                  <path
-                    d="M0,22 Q15,8 30,18 T60,5 T90,12 T100,6"
-                    fill="none"
-                    stroke="#2258FF"
-                    strokeWidth="1.2"
-                  />
-                  
-                  {/* Pulsing indicator dot */}
-                  <circle cx="100" cy="6" r="1.5" fill="#2258FF">
-                    <animate attributeName="r" values="1.5;2.5;1.5" dur="1.5s" repeatCount="indefinite" />
-                  </circle>
-                </svg>
-              </div>
-
-              <div className="flex justify-between items-center border-t border-slate-800/80 pt-4 text-xs">
-                <span className="text-slate-500 font-medium font-mono">CTR: +5.2% Avg.</span>
-                <span className="text-slate-350 font-bold flex items-center gap-1"><TrendingUp size={12} className="text-green-400" /> Outperforming Benchmark</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* Why Students Choose Chyweb Academy (Background #F5F4F0) */}
-      <section className="py-24 bg-[#F5F4F0] relative overflow-hidden z-10 border-t border-slate-200/60">
-        {/* Subtle grid line */}
-        <div className="absolute inset-0 bg-dot-grid opacity-30 pointer-events-none z-0"></div>
-        {/* ShieldCheck watermark centered vertically and offset to the right */}
-        <DecorativeIcon Icon={ShieldCheck} size="w-[30rem] h-[30rem]" position="absolute -right-24 top-1/4" opacity="opacity-[0.03]" rotation="-rotate-12" />
-
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            
-            <div className="lg:col-span-7">
-              <span className="text-xs font-bold text-[#2258FF] uppercase tracking-widest block mb-2 font-mono">
-                Why Students Choose Chyweb Academy
-              </span>
-              <h2 className="text-3xl font-extrabold text-slate-900 mb-6 tracking-tight leading-tight font-sans">
-                Industry-Focused Digital Marketing Training in Nigeria
-              </h2>
-              <p className="text-slate-650 text-sm md:text-base leading-relaxed mb-4 font-sans">
-                Chyweb Academy provides industry-focused digital marketing training in Nigeria designed to help learners gain practical experience and develop in-demand digital skills.
-              </p>
-              <p className="text-slate-650 text-sm md:text-base leading-relaxed mb-6 font-sans">
-                Our training programme combines practical learning, real business projects, mentorship, and modern AI tools to prepare students for employment, freelancing, entrepreneurship, and business growth.
-              </p>
-              <p className="text-slate-655 text-sm md:text-base leading-relaxed font-sans">
-                Whether you are starting from scratch or improving existing skills, our digital marketing course equips you with practical knowledge to succeed.
-              </p>
-            </div>
-
-            <div className="lg:col-span-5 bg-white/70 border border-slate-200 p-10 flex flex-col gap-6 shadow-xl rounded-[28px]">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#2258FF]/10 flex items-center justify-center text-[#2258FF]">
-                  <Check size={18} />
-                </div>
-                <div>
-                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider font-mono">100% Practical</h4>
-                  <span className="text-[11px] text-slate-500">Launch actual campaigns</span>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#2258FF]/10 flex items-center justify-center text-[#2258FF]">
-                  <Check size={18} />
-                </div>
-                <div>
-                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider font-mono">AI Integrations</h4>
-                  <span className="text-[11px] text-slate-500">Supercharge your workflows</span>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#2258FF]/10 flex items-center justify-center text-[#2258FF]">
-                  <Check size={18} />
-                </div>
-                <div>
-                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider font-mono">Cohort Mentorship</h4>
-                  <span className="text-[11px] text-slate-500">Feedback from Oko David</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* Trainer Section (Background #F5F4F0) */}
-      <section className="py-24 bg-[#F5F4F0] relative overflow-hidden z-10 border-t border-slate-200/60">
-        {/* Subtle grid line */}
-        <div className="absolute inset-0 bg-dot-grid opacity-30 pointer-events-none z-0"></div>
-        {/* Briefcase watermark behind the bio text */}
-        <DecorativeIcon Icon={Briefcase} size="w-80 h-80" position="absolute left-1/4 top-1/4" opacity="opacity-[0.025]" rotation="rotate-12" />
-
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <h2 className="text-3xl font-extrabold text-center text-slate-900 mb-16 tracking-tight leading-tight font-sans">
-            Meet Your Trainer
-          </h2>
-
-          <div className="premium-bento-card rounded-3xl p-8 md:p-12 flex flex-col md:flex-row gap-10 items-center bg-white/70">
-            <div className="w-48 h-48 rounded-full border-4 border-[#2258FF]/30 flex-shrink-0 overflow-hidden shadow-md">
-              <img src="/oko-david.jpg" alt="Oko David" className="w-full h-full object-cover" />
-            </div>
-            <div>
-              <span className="text-xs font-bold text-[#2258FF] uppercase tracking-widest block mb-2 font-mono">Lead Instructor</span>
-              <h3 className="text-2xl font-bold text-slate-900 mb-4">Oko David</h3>
-              <p className="text-slate-655 text-sm md:text-base leading-relaxed mb-4">
-                Hi, I'm Oko David, a Digital marketing & SEO expert, with over 7 years of hands-on experience helping businesses improve their online visibility, generate qualified leads, and achieve sustainable growth through proven digital marketing strategies.
-              </p>
-              <p className="text-slate-655 text-sm md:text-base leading-relaxed mb-4">
-                Over the years, I have trained students, entrepreneurs, business owners, freelancers, and professionals across Nigeria, equipping them with practical, job-ready skills in SEO, Google Ads, Social Media Marketing, Content Marketing, AI-powered marketing, and other essential digital marketing disciplines. My training combines hands-on projects, real-world case studies, and modern AI tools to ensure learners gain practical experience they can apply immediately.
-              </p>
-              <p className="text-slate-655 text-sm md:text-base leading-relaxed">
-                Whether your goal is to start a career in digital marketing, grow your business, secure remote opportunities, or become a successful freelancer, I am committed to helping you succeed through practical mentorship, industry best practices, and continuous support. My mission at Chyweb Academy is to empower Nigerians with in-demand digital skills that create lasting career and business opportunities.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Pricing Bento Cards Tracks (Background #F5F4F0) */}
-      <section id="pricing" className="py-24 bg-[#F5F4F0] relative overflow-hidden z-10 border-t border-slate-200/60">
-        {/* Subtle grid line */}
-        <div className="absolute inset-0 bg-line-grid opacity-25 pointer-events-none z-0"></div>
-        {/* Large BarChart2 watermark centered behind pricing cards */}
-        <DecorativeIcon Icon={BarChart2} size="w-[38rem] h-[38rem]" position="absolute left-1/2 -translate-x-1/2 top-[40%]" opacity="opacity-[0.025]" />
-
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <h2 className="text-3xl font-extrabold text-center text-slate-900 mb-16 tracking-tight leading-tight font-sans">
-            Our Digital Marketing Training Pricing
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {pricingPlans.map((pkg, idx) => (
-              <div
-                key={idx}
-                className={`premium-bento-card p-8 flex flex-col justify-between bg-white relative ${
-                  pkg.isFeatured ? "border-[#2258FF] border-2 shadow-xl" : ""
-                }`}
-              >
-                {pkg.isFeatured && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#2258FF] text-[10px] font-bold uppercase text-white tracking-widest font-mono">
-                    Recommended
-                  </span>
-                )}
-                <div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">{pkg.title}</h3>
-                  <div className="text-slate-500 text-[11px] mb-6 font-mono">{pkg.duration} • {pkg.mode}</div>
-                  
-                  <p className="text-slate-600 text-xs leading-relaxed mb-6">{pkg.desc}</p>
-                  
-                  <div className="text-3xl font-black text-slate-900 mb-6">
-                    {pkg.price}
-                  </div>
-                  
-                  <ul className="flex flex-col gap-3 text-xs text-slate-500 mb-8 border-t border-slate-200 pt-6">
-                    {pkg.features.map((f, i) => (
-                      <li key={i} className="flex items-center gap-2">
-                        <Check size={12} className="text-[#2258FF] flex-shrink-0" />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <Link
-                  href="/enroll"
-                  className={`w-full text-center py-3 rounded-xl font-bold text-xs transition-all ${
-                    pkg.isFeatured
-                      ? "bg-[#2258FF] hover:bg-[#1040e6] text-white shadow-md"
-                      : "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200"
+                  key={initials}
+                  className={`w-8 h-8 rounded-full ring-2 ring-[#4353FF] flex items-center justify-center font-bold text-[10px] ${
+                    i === 3
+                      ? "bg-[#0B0F19] text-white"
+                      : "bg-white text-[#4353FF]"
                   }`}
                 >
-                  Enroll Now
-                </Link>
-              </div>
+                  {initials}
+                </span>
+              ))}
+            </div>
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-white/90">
+              <span className="w-2 h-2 rounded-full bg-[#6EE7B7] animate-pulse" />
+              <span>10,000+ learners trained</span>
+            </div>
+          </motion.div>
+
+          {/* Primary & Secondary CTA Row */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.2 }}
+            className="flex flex-wrap items-center justify-center gap-3.5 mb-8"
+          >
+            <Link
+              href="/enroll"
+              prefetch={false}
+              className="group inline-flex items-center gap-2 rounded-full bg-white hover:bg-[#F4F6FF] text-[#4353FF] px-8 py-3.5 text-sm font-bold shadow-[0_12px_28px_rgba(11,15,25,0.22)] hover:scale-[1.02] transition-all"
+            >
+              <span>Enroll Now · From ₦80k</span>
+              <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
+
+            <a
+              href="#curriculum"
+              className="inline-flex items-center gap-2 rounded-full border border-white/50 bg-white/10 hover:bg-white/20 text-white px-7 py-3.5 text-sm font-bold transition-colors"
+            >
+              <span>Course Curriculum</span>
+            </a>
+          </motion.div>
+
+          {/* 4-Item Quick-Fact Decision Strip */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.25 }}
+            className="w-full max-w-2xl grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-6 border-t border-white/20"
+          >
+            {[
+              { label: "Format", value: "Online & Lagos" },
+              { label: "Duration", value: "4–10 Weeks" },
+              { label: "Practice", value: "10 Real Labs" },
+              { label: "Outcome", value: "Verified Certificate" },
+            ].map((spec) => (
+              <motion.div
+                key={spec.label}
+                whileHover={{ y: -3 }}
+                transition={{ duration: 0.18 }}
+                className="rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 text-center backdrop-blur-xs hover:bg-white/15 transition-colors"
+              >
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[#E0E7FF]">
+                  {spec.label}
+                </div>
+                <div className="text-xs sm:text-[13px] font-extrabold text-white mt-0.5">
+                  {spec.value}
+                </div>
+              </motion.div>
             ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          SECTION 2: HOW IT WORKS (Architectural Elevated Cards)
+      ================================================================ */}
+      <section id="how" className="py-14 md:py-20 bg-white border-b border-[#E2E8F0]">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6">
+          <div className="mb-10 max-w-xl">
+            <h2 className="font-soro-display text-3xl sm:text-[42px] leading-[1.08] !font-normal text-[#0B0F19]">
+              How It{" "}
+              <span className="underline decoration-[#4353FF]/50 decoration-4 underline-offset-8">
+                Works.
+              </span>
+            </h2>
+            <p className="mt-2.5 text-base font-medium text-[#4353FF]">
+              Start executing real marketing campaigns from week one
+            </p>
           </div>
 
-          {/* Pricing Table Detail Matrix */}
-          <div className="mt-16 overflow-x-auto rounded-2xl border border-slate-250 shadow-lg backdrop-blur-md bg-white/70">
-            <table className="w-full text-left border-collapse min-w-[800px]">
-              <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/80">
-                  <th className="p-6 text-slate-600 font-bold text-xs uppercase tracking-wider font-mono">Programme</th>
-                  <th className="p-6 text-slate-600 font-bold text-xs uppercase tracking-wider font-mono">Course Syllabus</th>
-                  <th className="p-6 text-slate-600 font-bold text-xs uppercase tracking-wider font-mono">Duration</th>
-                  <th className="p-6 text-slate-600 font-bold text-xs uppercase tracking-wider font-mono">Learning Mode</th>
-                  <th className="p-6 text-slate-600 font-bold text-xs uppercase tracking-wider font-mono">Certification</th>
-                  <th className="p-6 text-slate-600 font-bold text-xs uppercase tracking-wider font-mono">Price (NGN)</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                <tr className="hover:bg-slate-50/50 transition-colors">
-                  <td className="p-6 text-slate-900 font-bold">Digital Marketing Masterclass</td>
-                  <td className="p-6 text-slate-600 text-sm">SEO, Social Media Marketing, Google Ads, Content Marketing, Email Marketing, AI Marketing, Analytics</td>
-                  <td className="p-6 text-slate-655 text-sm">10 Weeks</td>
-                  <td className="p-6 text-slate-655 text-sm">Online</td>
-                  <td className="p-6 text-slate-655 text-sm">Included</td>
-                  <td className="p-6 text-[#2258FF] font-extrabold text-lg">₦150,000</td>
-                </tr>
-                <tr className="hover:bg-slate-50/50 transition-colors">
-                  <td className="p-6 text-slate-900 font-bold">SEO Training Programme</td>
-                  <td className="p-6 text-slate-600 text-sm">Keyword Research, On-Page SEO, Technical SEO, Local SEO, Content SEO, AI SEO Tools</td>
-                  <td className="p-6 text-slate-655 text-sm">5 Weeks</td>
-                  <td className="p-6 text-slate-655 text-sm">Online</td>
-                  <td className="p-6 text-slate-655 text-sm">Included</td>
-                  <td className="p-6 text-[#2258FF] font-extrabold text-lg">₦100,000</td>
-                </tr>
-                <tr className="hover:bg-slate-50/50 transition-colors">
-                  <td className="p-6 text-slate-900 font-bold">Paid Advertising Training (Google & Meta Ads)</td>
-                  <td className="p-6 text-slate-600 text-sm">Google Ads, Facebook Ads, Campaign Setup, Conversion Tracking, Optimization</td>
-                  <td className="p-6 text-slate-655 text-sm">4 Weeks</td>
-                  <td className="p-6 text-slate-655 text-sm">Online / Hybrid</td>
-                  <td className="p-6 text-slate-655 text-sm">Included</td>
-                  <td className="p-6 text-[#2258FF] font-extrabold text-lg">₦80,000</td>
-                </tr>
-              </tbody>
-            </table>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {HOW_STEPS.map((step, idx) => {
+              const Icon = step.icon;
+              return (
+                <motion.div
+                  key={step.num}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.4, delay: idx * 0.07 }}
+                  whileHover={{ y: -4 }}
+                  className={`group rounded-2xl border border-[#E2E8F0] p-6 shadow-[0_14px_34px_-16px_rgba(11,15,25,0.1)] hover:border-[#4353FF]/45 transition-all flex flex-col justify-between ${step.bg}`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <span className="text-sm font-extrabold text-[#4353FF] tabular-nums">
+                        {step.num}
+                      </span>
+                      <span
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform ${step.iconClass}`}
+                      >
+                        <motion.span
+                          className="inline-flex"
+                          animate={STEP_ICON_MOTION[idx % STEP_ICON_MOTION.length]}
+                          transition={{
+                            duration: 2.6,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                            delay: idx * 0.35,
+                          }}
+                        >
+                          <Icon size={16} />
+                        </motion.span>
+                      </span>
+                    </div>
+                    <h3 className="text-[17px] font-extrabold text-[#0B0F19] leading-snug mb-2">
+                      {step.title}
+                    </h3>
+                    <p className="text-sm text-[#475569] leading-relaxed">
+                      {step.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Accordion FAQs (Background #F5F4F0) */}
-      <section className="py-24 bg-[#F5F4F0] relative overflow-hidden z-10 border-t border-slate-200/60">
-        {/* Subtle grid line */}
-        <div className="absolute inset-0 bg-dot-grid opacity-40 pointer-events-none z-0"></div>
-        {/* HelpCircle watermark subtly behind the accordion area */}
-        <DecorativeIcon Icon={HelpCircle} size="w-[26rem] h-[26rem]" position="absolute left-10 bottom-10" opacity="opacity-[0.03]" rotation="-rotate-12" />
-
-        <div className="max-w-4xl mx-auto px-6 relative z-10">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-extrabold text-slate-900 mb-4 tracking-tight leading-tight font-sans">
-              Frequently Asked Questions About Digital Marketing Training in Nigeria
-            </h2>
-            
-            {/* Tab switch wrapper */}
-            <div className="inline-flex bg-slate-200 border border-slate-300 p-1.5 rounded-full mt-4">
-              <button
-                onClick={() => { setActiveFaqTab("general"); setOpenFaqIndex(null); }}
-                className={`px-6 py-2 rounded-full text-xs font-bold transition-all ${
-                  activeFaqTab === "general" ? "bg-[#2258FF] text-white shadow-sm" : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                General FAQs
-              </button>
-              <button
-                onClick={() => { setActiveFaqTab("curriculum"); setOpenFaqIndex(null); }}
-                className={`px-6 py-2 rounded-full text-xs font-bold transition-all ${
-                  activeFaqTab === "curriculum" ? "bg-[#2258FF] text-white shadow-sm" : "text-slate-400 hover:text-white"
-                }`}
-              >
-                Curriculum
-              </button>
-            </div>
+      {/* ================================================================
+          SECTION 3: TOOLS YOU'LL MASTER MARQUEE STRIP
+      ================================================================ */}
+      <section className="py-4 bg-[#EEF0FF]/70 border-b border-[#E2E8F0] overflow-hidden">
+        <div className="flex items-center gap-4">
+          <div className="hidden sm:flex shrink-0 pl-6">
+            <span className="rounded-full border border-[#4353FF]/25 bg-white px-4 py-1.5 text-xs font-extrabold text-[#0B0F19] shadow-2xs whitespace-nowrap">
+              tools you&apos;ll master ↓
+            </span>
           </div>
 
-          {/* Accordion Questions */}
-          <div className="flex flex-col gap-4">
-            {faqs[activeFaqTab].map((faq, idx) => {
-              const isOpen = openFaqIndex === idx;
-              return (
-                <div key={idx} className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-md">
-                  <button
-                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="w-full flex justify-between items-center p-6 text-left font-bold text-slate-800 text-sm sm:text-base hover:bg-slate-50 transition-colors"
+          <div className="flex overflow-hidden select-none w-full gap-3">
+            <div className="animate-marquee flex gap-3">
+              {TOOLS_MASTERED.map((tool) => (
+                <span
+                  key={tool.name}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-4 py-1.5 text-xs font-bold text-[#0B0F19] shadow-2xs whitespace-nowrap"
+                >
+                  <span
+                    className={`w-5 h-5 rounded-full ${tool.color} text-white text-[9px] font-extrabold flex items-center justify-center`}
                   >
-                    <span>{faq.q}</span>
-                    <span className="text-[#2258FF] text-lg font-bold">{isOpen ? "−" : "+"}</span>
-                  </button>
-                  {isOpen && (
-                    <div className="overflow-hidden">
-                      <div className="p-6 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-200">
-                        {faq.a}
+                    {tool.badge}
+                  </span>
+                  <span>{tool.name}</span>
+                </span>
+              ))}
+            </div>
+            <div className="animate-marquee flex gap-3" aria-hidden="true">
+              {TOOLS_MASTERED.map((tool) => (
+                <span
+                  key={`dup-${tool.name}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-4 py-1.5 text-xs font-bold text-[#0B0F19] shadow-2xs whitespace-nowrap"
+                >
+                  <span
+                    className={`w-5 h-5 rounded-full ${tool.color} text-white text-[9px] font-extrabold flex items-center justify-center`}
+                  >
+                    {tool.badge}
+                  </span>
+                  <span>{tool.name}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          SECTION 4: WHY ENROLL? (Cobalt #4353FF Showcase + Clean Elevated Cards)
+      ================================================================ */}
+      <section className="py-16 md:py-22 bg-[#4353FF]">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6">
+          <div className="mb-10">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#E0E7FF] block mb-2">
+              Why ChyWeb Academy
+            </span>
+            <h2 className="font-soro-display text-3xl sm:text-[44px] leading-[1.08] !font-normal text-white">
+              Why Enroll?
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {WHY_REASONS.map((reason, idx) => (
+              <motion.div
+                key={reason.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                whileHover={{ y: -5 }}
+                className="group rounded-2xl border border-white/15 bg-white p-7 shadow-[0_18px_38px_-12px_rgba(11,15,25,0.22)] flex flex-col items-start transition-shadow"
+              >
+                <div className="w-10 h-10 rounded-xl bg-[#EEF0FF] group-hover:bg-[#4353FF] text-[#4353FF] group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+                  <motion.span
+                    className="inline-flex"
+                    animate={WHY_ICON_MOTION[idx % WHY_ICON_MOTION.length]}
+                    transition={{
+                      duration: 2.8,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: idx * 0.3,
+                    }}
+                  >
+                    {reason.icon}
+                  </motion.span>
+                </div>
+                <h3 className="text-lg font-extrabold text-[#0B0F19] mb-2">
+                  {reason.title}
+                </h3>
+                <p className="text-sm text-[#475569] leading-relaxed">
+                  {reason.desc}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          SECTION 5: INTERACTIVE COURSE CURRICULUM + TRACK FILTERING & LAB PREVIEWS
+      ================================================================ */}
+      <section id="curriculum" className="py-16 md:py-22 bg-[#F7F9FF] border-b border-[#E2E8F0]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <div className="mb-7">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#4353FF]/25 bg-[#EEF0FF] px-3.5 py-1 text-xs font-bold text-[#4353FF]">
+              10 Core Modules · AI-Integrated
+            </span>
+
+            <h2 className="mt-3.5 font-soro-display text-[34px] sm:text-[44px] leading-[1.08] tracking-normal !font-normal text-[#0B0F19]">
+              Course{" "}
+              <span className="underline decoration-[#4353FF]/50 decoration-4 underline-offset-8">
+                Curriculum
+              </span>
+            </h2>
+
+            <p className="mt-2.5 text-base text-[#475569]">
+              Filter by learning track or inspect any module and click a lab badge to preview what
+              you build.
+            </p>
+          </div>
+
+          {/* Track Filter Bar + Metrics + Expand All */}
+          <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-white border border-[#E2E8F0] shadow-2xs w-fit">
+              {[
+                { key: "all" as const, label: "Masterclass (All 10)" },
+                { key: "seo" as const, label: "SEO Focus (Mod 02, 03, 09)" },
+                { key: "ads" as const, label: "Paid Ads Focus (Mod 05, 08, 09)" },
+              ].map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => handleTrackFilterChange(tab.key)}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                    trackFilter === tab.key
+                      ? "bg-[#4353FF] text-white"
+                      : "text-[#475569] hover:text-[#0B0F19] hover:bg-[#F8FAFC]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setExpandAllModules((prev) => !prev)}
+              className="text-xs font-extrabold text-[#4353FF] hover:underline cursor-pointer w-fit"
+            >
+              {expandAllModules
+                ? "Collapse modules"
+                : `Expand all ${visibleModules.length} visible modules`}
+            </button>
+          </div>
+
+          <div className="mb-7 flex flex-wrap gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1 text-xs font-bold text-[#0B0F19]">
+              <BookOpen size={13} className="text-[#4353FF]" />
+              <span>{totalTopicsCount} lessons total</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1 text-xs font-bold text-[#0B0F19]">
+              <Rocket size={13} className="text-[#4353FF]" />
+              <span>10 practical labs</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1 text-xs font-bold text-[#0B0F19]">
+              <Sparkles size={13} className="text-[#4353FF]" />
+              <span>Click any Play Lab for deliverables</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1 text-xs font-bold text-[#0B0F19]">
+              <Award size={13} className="text-[#059669]" />
+              <span>Verified certificate</span>
+            </span>
+          </div>
+
+          <div id="modules" className="space-y-3">
+            {visibleModules.map((mod, idx) => {
+              const isOpen = expandAllModules || openModuleIdx === idx;
+              return (
+                <div
+                  key={mod.num}
+                  className={`overflow-hidden rounded-2xl border bg-white transition-all ${
+                    isOpen
+                      ? "border-[#0B0F19] shadow-[0_18px_38px_-14px_rgba(11,15,25,0.18)]"
+                      : "border-[#E2E8F0] shadow-2xs hover:border-[#4353FF]/45"
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleModule(idx)}
+                    aria-expanded={isOpen}
+                    className={`group flex w-full items-center gap-4 px-5 py-4 text-left transition-colors duration-200 cursor-pointer ${
+                      isOpen
+                        ? "bg-[#0B0F19] text-white"
+                        : "bg-white text-[#0B0F19] hover:bg-[#F8FAFF]"
+                    }`}
+                  >
+                    <span
+                      className={`shrink-0 grid h-10 w-10 place-items-center rounded-full text-sm font-extrabold tabular-nums transition-colors ${
+                        isOpen
+                          ? "bg-[#4353FF] text-white"
+                          : "bg-[#EEF0FF] text-[#4353FF] group-hover:bg-[#4353FF] group-hover:text-white"
+                      }`}
+                    >
+                      {mod.num}
+                    </span>
+
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-wrap items-baseline gap-x-2.5">
+                        <span
+                          className={`text-xs font-bold uppercase tracking-wider ${
+                            isOpen ? "text-[#93A4FF]" : "text-[#4353FF]"
+                          }`}
+                        >
+                          {mod.label}
+                        </span>
+                        <span
+                          className={`font-soro-display text-lg sm:text-[19px] leading-tight !font-normal ${
+                            isOpen ? "text-white" : "text-[#0B0F19]"
+                          }`}
+                        >
+                          {mod.title}
+                        </span>
                       </div>
+                      <p
+                        className={`mt-1 text-xs sm:text-[13.5px] truncate ${
+                          isOpen ? "text-slate-300" : "text-[#64748B]"
+                        }`}
+                      >
+                        {mod.desc}
+                      </p>
                     </div>
-                  )}
+
+                    <div className="flex shrink-0 items-center gap-2.5">
+                      <span
+                        className={`hidden sm:block text-xs font-semibold tabular-nums ${
+                          isOpen ? "text-slate-400" : "text-[#64748B]"
+                        }`}
+                      >
+                        {mod.topics.length} lessons
+                      </span>
+                      <span
+                        className={`grid h-8 w-8 place-items-center rounded-full border transition-colors ${
+                          isOpen
+                            ? "border-white/20 bg-white/10 text-white"
+                            : "border-[#E2E8F0] bg-[#F8FAFC] text-[#0B0F19]"
+                        }`}
+                      >
+                        <ChevronDown
+                          size={16}
+                          className={`transition-transform duration-300 ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </span>
+                    </div>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.24, ease: "easeOut" }}
+                        className="bg-white overflow-hidden"
+                      >
+                        <ul className="divide-y divide-[#F1F5F9] border-t border-[#E2E8F0]">
+                          {mod.topics.map((topic, tIdx) => {
+                            const hasPreview = Boolean(topic.preview);
+                            const previewKey = `${mod.num}-${tIdx}`;
+                            const previewOpen = openPreviewKey === previewKey;
+                            const topicNum = String(tIdx + 1).padStart(2, "0");
+
+                            return (
+                              <li
+                                key={topic.title}
+                                className={`transition-colors ${
+                                  topic.badge ? "bg-[#F8FAFF]" : "bg-white hover:bg-[#F8FAFC]"
+                                }`}
+                              >
+                                <div className="flex items-center gap-3 px-5 py-3">
+                                  <span
+                                    className={`shrink-0 grid h-8 w-8 place-items-center rounded-full border text-xs transition-transform ${
+                                      topic.badge
+                                        ? "bg-[#4353FF] border-[#4353FF] text-white hover:scale-110"
+                                        : "bg-[#F8FAFC] border-[#E2E8F0] text-[#64748B]"
+                                    }`}
+                                  >
+                                    {topic.badge ? (
+                                      <Play size={12} fill="currentColor" className="ml-0.5" />
+                                    ) : (
+                                      <Check size={14} strokeWidth={2.5} />
+                                    )}
+                                  </span>
+
+                                  <span className="shrink-0 text-xs font-extrabold text-[#4353FF] w-5 text-right tabular-nums">
+                                    {topicNum}
+                                  </span>
+
+                                  <span
+                                    className={`flex-1 min-w-0 text-sm leading-snug ${
+                                      topic.badge
+                                        ? "font-semibold text-[#0B0F19]"
+                                        : "font-medium text-[#334155]"
+                                    }`}
+                                  >
+                                    {topic.title}
+                                  </span>
+
+                                  {topic.badge && (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        hasPreview &&
+                                        setOpenPreviewKey((prev) =>
+                                          prev === previewKey ? null : previewKey
+                                        )
+                                      }
+                                      className={`shrink-0 rounded-full border border-[#4353FF]/30 bg-[#EEF0FF] hover:bg-[#4353FF] hover:text-white px-2.5 py-0.5 text-[11px] font-bold text-[#4353FF] whitespace-nowrap transition-colors ${
+                                        hasPreview ? "cursor-pointer" : "cursor-default"
+                                      }`}
+                                    >
+                                      {topic.badge}
+                                      {hasPreview ? (previewOpen ? " −" : " +") : ""}
+                                    </button>
+                                  )}
+                                </div>
+
+                                <AnimatePresence initial={false}>
+                                  {hasPreview && previewOpen && (
+                                    <motion.div
+                                      initial={{ height: 0, opacity: 0 }}
+                                      animate={{ height: "auto", opacity: 1 }}
+                                      exit={{ height: 0, opacity: 0 }}
+                                      transition={{ duration: 0.18 }}
+                                      className="overflow-hidden"
+                                    >
+                                      <div className="px-5 pb-3 pl-20 text-xs text-[#475569] bg-[#EEF0FF]/40 border-t border-[#E2E8F0]/60 pt-2">
+                                        <strong className="text-[#4353FF]">Lab Outcome:</strong>{" "}
+                                        {topic.preview}
+                                      </div>
+                                    </motion.div>
+                                  )}
+                                </AnimatePresence>
+                              </li>
+                            );
+                          })}
+
+                          <li className="flex items-start gap-3 bg-[#EEF0FF]/60 px-5 py-3.5 border-t border-[#E2E8F0]">
+                            <motion.span
+                              animate={{ y: [0, -2, 0], rotate: [-4, 4, -4] }}
+                              transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+                              className="shrink-0 grid h-8 w-8 place-items-center rounded-full bg-[#4353FF] text-white mt-0.5"
+                            >
+                              <Rocket size={14} />
+                            </motion.span>
+                            <span className="shrink-0 text-xs font-bold text-[#4353FF] w-5 text-right mt-1">
+                              ★
+                            </span>
+                            <div className="flex-1 min-w-0">
+                              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#4353FF] block mb-0.5">
+                                End-of-module practical deliverable
+                              </span>
+                              <span className="text-sm font-semibold text-[#0B0F19] leading-snug block">
+                                {mod.project}
+                              </span>
+                            </div>
+                          </li>
+                        </ul>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}
@@ -1115,71 +1131,494 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* WhatsApp CTA (Background #F5F4F0) */}
-      <section id="enroll" className="py-24 bg-[#F5F4F0] relative overflow-hidden z-10 border-t border-slate-200/60">
-        {/* Subtle grid line */}
-        <div className="absolute inset-0 bg-line-grid opacity-20 pointer-events-none z-0"></div>
-        {/* Large Zap watermark in the bottom corner */}
-        <DecorativeIcon Icon={Zap} size="w-96 h-96" position="absolute -right-16 -bottom-16" opacity="opacity-[0.03]" rotation="rotate-45" />
+      {/* ================================================================
+          SECTION 6: COMPACT ALTERNATING INSTRUCTORS (David Left + Stephen Right)
+      ================================================================ */}
+      <section id="instructors" className="py-10 md:py-14 bg-[#ECFDF5]/65 border-b border-[#E2E8F0]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
+          {/* Instructor 1: Oko David (Image LEFT) */}
+          <motion.div
+            initial={{ opacity: 0, x: -18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45 }}
+            className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-center"
+          >
+            <div className="md:col-span-4 flex flex-col items-center">
+              <div className="relative group">
+                <span className="-top-2.5 left-3 absolute z-20 rounded-full border border-[#4353FF]/30 bg-[#4353FF] px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-sm">
+                  Lead Instructor
+                </span>
+                <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-[22px] overflow-hidden border border-[#CBD5E1] bg-white shadow-[0_14px_32px_-12px_rgba(11,15,25,0.18)] group-hover:scale-[1.02] transition-transform duration-300">
+                  <Image
+                    src="/images/oko-david-headshot.webp"
+                    alt="Oko David — Lead Digital Marketing, SEO & Paid Ads Instructor"
+                    fill
+                    unoptimized
+                    sizes="208px"
+                    className="object-cover object-top"
+                  />
+                </div>
+              </div>
+            </div>
 
-        <div className="max-w-4xl mx-auto px-6 relative z-10">
-          <div className="rounded-[32px] border border-slate-250 bg-white/90 backdrop-blur-md p-12 md:p-16 shadow-2xl relative overflow-hidden text-center">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-[#2258FF]/10 to-transparent blur-[50px] pointer-events-none"></div>
-            <h2 className="text-3xl font-extrabold text-slate-900 mb-6 relative z-10 font-sans">Ready to Start Your Digital Marketing Journey?</h2>
-            <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-8 max-w-xl mx-auto relative z-10 font-sans">
-              Join Chyweb Academy and build practical skills in Digital Marketing, SEO, and Paid Advertising through hands-on learning and real-world projects.
+            <div className="md:col-span-8">
+              <h2 className="font-soro-display text-2xl sm:text-[34px] leading-[1.1] !font-normal text-[#0B0F19]">
+                Hi, I&apos;m <span className="text-[#4353FF]">Oko David.</span>
+              </h2>
+              <p className="mt-1 text-sm font-bold text-[#059669]">
+                Lead Digital Marketing, SEO &amp; Paid Ads Instructor
+              </p>
+              <p className="mt-2.5 text-sm text-[#334155] leading-relaxed">
+                With over 7+ years helping Nigerian and international brands grow organic traffic,
+                lower cost per lead, and scale profitable ad accounts, I lead Modules 01–06 &amp;
+                09–10 — teaching practical SEO, Google &amp; AI Search (GEO), Copywriting, Meta
+                Ads, and client retainer pitching.
+              </p>
+
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {[
+                  "Leads: SEO, Paid Ads & Strategy",
+                  "Copywriting & Funnels",
+                  "1.88M+ Search Impressions",
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-[#CBD5E1] bg-white px-3 py-0.5 text-[11px] font-bold text-[#0B0F19]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Instructor 2: Stephen Odido (Text LEFT, Image RIGHT) */}
+          <motion.div
+            initial={{ opacity: 0, x: 18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45 }}
+            className="pt-8 border-t border-[#0B0F19]/10 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-center"
+          >
+            <div className="md:col-span-8 order-2 md:order-1">
+              <h2 className="font-soro-display text-2xl sm:text-[34px] leading-[1.1] !font-normal text-[#0B0F19]">
+                Hi, I&apos;m <span className="text-[#4353FF]">Stephen Odido.</span>
+              </h2>
+              <p className="mt-1 text-sm font-bold text-[#059669]">
+                Web Design, Conversion Funnels &amp; AI Marketing Instructor
+              </p>
+              <p className="mt-2.5 text-sm text-[#334155] leading-relaxed">
+                As lead web &amp; product architect behind live Nigerian client systems, I teach
+                how high-converting digital campaigns come together technically — covering WordPress
+                website &amp; landing page builds (Module 08), AI marketing workflows (Module 07),
+                WhatsApp automation, and conversion tracking.
+              </p>
+
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {[
+                  "Leads: WordPress, AI & Tracking",
+                  "Conversion Funnel Builds",
+                  "Pixel & Lead Automation",
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-[#CBD5E1] bg-white px-3 py-0.5 text-[11px] font-bold text-[#0B0F19]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/enroll"
+                  prefetch={false}
+                  className="soro-primary-pill inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs sm:text-sm font-bold text-white"
+                >
+                  <span>Enroll Now</span>
+                  <ArrowRight size={14} />
+                </Link>
+                <a
+                  href={syllabusWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white hover:border-[#4353FF] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#0B0F19] transition-colors"
+                >
+                  <MessageCircle size={14} className="text-[#4353FF]" />
+                  <span>Ask about syllabus</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="md:col-span-4 order-1 md:order-2 flex flex-col items-center">
+              <div className="relative group">
+                <span className="-top-2.5 right-3 absolute z-20 rounded-full border border-[#0B0F19]/20 bg-[#0B0F19] px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-sm">
+                  Co-Instructor
+                </span>
+                <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-[22px] overflow-hidden border border-[#CBD5E1] bg-white shadow-[0_14px_32px_-12px_rgba(11,15,25,0.18)] group-hover:scale-[1.02] transition-transform duration-300">
+                  <Image
+                    src="/images/stephen-odido-headshot.webp"
+                    alt="Stephen Odido — Web Design, Conversion Funnels & AI Marketing Instructor"
+                    fill
+                    unoptimized
+                    sizes="208px"
+                    className="object-cover object-[50%_15%] scale-[1.12]"
+                  />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          SECTION 7: OUTCOME-DRIVEN GRADUATE REVIEWS CAROUSEL
+      ================================================================ */}
+      <section id="reviews" className="py-14 md:py-20 bg-white border-b border-[#E2E8F0]">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+          <span className="inline-block rounded-full border border-[#4353FF]/25 bg-[#EEF0FF] px-3.5 py-1 text-xs font-extrabold text-[#4353FF] mb-3.5">
+            Verified Outcomes · 4.9 / 5 Rating
+          </span>
+          <h2 className="font-soro-display text-3xl sm:text-[42px] leading-[1.1] !font-normal text-[#0B0F19]">
+            Don&apos;t take our{" "}
+            <span className="underline decoration-[#4353FF]/50 decoration-4 underline-offset-8">
+              word
+            </span>{" "}
+            for it.
+          </h2>
+          <p className="mt-2.5 text-base font-medium text-[#475569]">
+            10,000+ trained · Real graduates applying ChyWeb workflows cleanly
+          </p>
+
+          {/* Elevated Animated Review Card */}
+          <div className="mt-9 relative max-w-xl mx-auto">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeReview.name}
+                initial={{ opacity: 0, x: 18 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -18 }}
+                transition={{ duration: 0.22, ease: "easeOut" }}
+                className="rounded-3xl border border-[#E2E8F0] bg-[#F8FAFF] p-7 sm:p-9 text-left shadow-[0_20px_45px_-16px_rgba(11,15,25,0.12)]"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div className="flex items-center gap-1 text-[#F59E0B]">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <motion.span
+                        key={i}
+                        initial={{ scale: 0.85, opacity: 0.6 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ delay: i * 0.05 }}
+                        className="inline-flex"
+                      >
+                        <Star size={15} fill="currentColor" />
+                      </motion.span>
+                    ))}
+                  </div>
+                  <span className="rounded-full bg-[#ECFDF5] border border-[#10B981]/30 px-3 py-0.5 text-[11px] font-bold text-[#059669]">
+                    {activeReview.outcome}
+                  </span>
+                </div>
+
+                <p className="text-base sm:text-[17px] font-medium text-[#0B0F19] leading-relaxed mb-6">
+                  &ldquo;{activeReview.quote}&rdquo;
+                </p>
+
+                <div className="flex items-center gap-3 pt-4 border-t border-[#E2E8F0]">
+                  <span className="w-10 h-10 rounded-full bg-[#4353FF] text-white text-xs font-extrabold flex items-center justify-center">
+                    {activeReview.initials}
+                  </span>
+                  <div>
+                    <div className="text-sm font-extrabold text-[#0B0F19]">
+                      {activeReview.name}
+                    </div>
+                    <div className="text-xs text-[#64748B] font-medium">
+                      {activeReview.role}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            <button
+              type="button"
+              onClick={prevReview}
+              aria-label="Previous review"
+              className="hidden sm:flex absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-[#E2E8F0] bg-white hover:border-[#4353FF] hover:text-[#4353FF] items-center justify-center shadow-sm cursor-pointer transition-colors"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={nextReview}
+              aria-label="Next review"
+              className="hidden sm:flex absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-[#E2E8F0] bg-white hover:border-[#4353FF] hover:text-[#4353FF] items-center justify-center shadow-sm cursor-pointer transition-colors"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
+
+          <div className="mt-6 flex items-center justify-center gap-2">
+            {REVIEWS.map((r, i) => (
+              <button
+                key={r.name}
+                type="button"
+                onClick={() => setReviewIdx(i)}
+                aria-label={`View review ${i + 1}`}
+                className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                  reviewIdx === i ? "w-6 bg-[#4353FF]" : "w-2.5 bg-[#CBD5E1]"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          SECTION 8: NUMBERED ACCORDION FAQ ("Questions? Answers.")
+      ================================================================ */}
+      <section id="faq" className="py-14 md:py-20 bg-[#F7F9FF] border-b border-[#E2E8F0]">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-10">
+            <span className="inline-block rounded-full border border-[#4353FF]/25 bg-white px-3.5 py-1 text-xs font-extrabold text-[#4353FF] mb-3.5">
+              FAQ
+            </span>
+            <h2 className="font-soro-display text-3xl sm:text-[42px] leading-[1.1] !font-normal text-[#0B0F19]">
+              Questions?{" "}
+              <span className="underline decoration-[#4353FF]/50 decoration-4 underline-offset-8">
+                Answers.
+              </span>
+            </h2>
+            <p className="mt-2.5 text-base text-[#475569]">
+              Everything you need to know before joining the next cohort
             </p>
-            <a
-              href="https://wa.me/2349067623555"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[#2258FF] hover:bg-[#1040e6] text-white font-bold shadow-[0_8px_24px_rgba(34,88,255,0.3)] hover:-translate-y-0.5 transition-all relative z-10"
-            >
-              Chat on WhatsApp to Enroll Now
-            </a>
+          </div>
+
+          <div className="space-y-3">
+            {FAQS.map((faq, idx) => {
+              const isOpen = openFaqIdx === idx;
+              const numLabel = String(idx + 1).padStart(2, "0");
+              return (
+                <div
+                  key={faq.q}
+                  className="rounded-2xl border border-[#E2E8F0] bg-white shadow-2xs overflow-hidden hover:border-[#4353FF]/35 transition-colors"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                    className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-[#F8FAFC] transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <span className="text-xs font-extrabold text-[#4353FF] tabular-nums shrink-0">
+                        {numLabel}
+                      </span>
+                      <span className="text-sm sm:text-base font-bold text-[#0B0F19]">
+                        {faq.q}
+                      </span>
+                    </div>
+                    <span className="w-7 h-7 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-center text-sm font-bold text-[#4353FF] shrink-0">
+                      {isOpen ? "−" : "+"}
+                    </span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2, ease: "easeOut" }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-5 pb-5 pt-3 border-t border-[#F1F5F9] text-sm text-[#475569] leading-relaxed bg-[#FAFBFF]">
+                          {faq.a}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Recreated Lower Split Screen Layouts */}
-      <section className="py-24 bg-[#F5F4F0] relative z-10 border-t border-slate-200/60">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
-          
-          <div className="bg-[#1A202C] border border-slate-800 rounded-[28px] p-10 md:p-12 text-white relative overflow-hidden flex flex-col justify-between min-h-[300px]">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#2258FF]/15 to-transparent blur-[50px] pointer-events-none"></div>
-            <div>
-              <h3 className="text-2xl font-extrabold mb-4 font-sans text-white">Become a Certified Digital Marketing Professional</h3>
-              <p className="text-slate-400 text-sm leading-relaxed mb-8 max-w-sm">
-                Chyweb Academy provides industry-focused digital marketing training in Nigeria designed to help learners gain practical experience and develop in-demand digital skills.
-              </p>
-            </div>
-            <Link
-              href="/enroll"
-              className="px-6 py-3.5 rounded-xl bg-[#2258FF] hover:bg-[#1040e6] text-white font-bold text-sm text-center shadow-md w-fit transition-all hover:-translate-y-0.5"
-            >
-              Enroll Now
-            </Link>
+      {/* ================================================================
+          SECTION 9: HIGH-TRUST TUITION & CHECKOUT SECTION (#0B0F19 Obsidian)
+      ================================================================ */}
+      <section id="enroll" className="py-18 md:py-24 bg-[#0B0F19] text-white">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3.5 py-1 text-xs font-bold text-[#93A4FF] mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
+            <span>Cohort Registration Live</span>
+          </span>
+
+          <h2 className="font-soro-display text-3xl sm:text-5xl leading-[1.1] !font-normal text-white">
+            Ready to learn{" "}
+            <span className="underline decoration-[#4353FF] decoration-4 underline-offset-8">
+              digital marketing?
+            </span>
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-slate-300">
+            Select your track below — lock in your seat online or start directly via WhatsApp
+          </p>
+
+          {/* Compact Track Switcher */}
+          <div className="mt-7 inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-2xl bg-white/10 border border-white/15">
+            {TUITION_TRACKS.map((track) => (
+              <button
+                key={track.id}
+                type="button"
+                onClick={() => setSelectedTrackId(track.id)}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  selectedTrackId === track.id
+                    ? "bg-[#4353FF] text-white shadow-sm"
+                    : "text-slate-300 hover:text-white"
+                }`}
+              >
+                {track.id === "masterclass"
+                  ? "Masterclass (10 Wks)"
+                  : track.id === "seo"
+                    ? "SEO Track (5 Wks)"
+                    : "Paid Ads (4 Wks)"}
+              </button>
+            ))}
           </div>
 
-          <div className="bg-[#EAEBE0] border border-slate-300 rounded-[28px] p-10 md:p-12 text-slate-900 relative overflow-hidden flex flex-col justify-between min-h-[300px]">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#ff882a]/15 to-transparent blur-[50px] pointer-events-none"></div>
-            <div>
-              <h3 className="text-2xl font-extrabold mb-4 font-sans text-slate-900">Need custom team training?</h3>
-              <p className="text-slate-655 text-sm leading-relaxed mb-8 max-w-sm">
-                Prepare your employees or client services group with custom enterprise courses, prompt modules, and SEO audits.
-              </p>
-            </div>
-            <Link
-              href="/contact"
-              className="px-6 py-3.5 rounded-xl bg-[#FF882A] hover:bg-[#e07722] text-white font-bold text-sm text-center shadow-md w-fit transition-all hover:-translate-y-0.5"
+          {/* Upgraded Animated Checkout Card with Checklist + Price Anchor */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTrack.id}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="mt-6 rounded-3xl border border-white/15 bg-white/5 p-6 sm:p-9 backdrop-blur-xs text-left"
             >
-              Inquire Corporate Plan
-            </Link>
-          </div>
+              <div className="flex flex-wrap items-start justify-between gap-3 pb-5 mb-5 border-b border-white/15">
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#93A4FF]">
+                    {activeTrack.tag}
+                  </div>
+                  <h3 className="text-xl font-extrabold text-white mt-0.5">
+                    {activeTrack.name}
+                  </h3>
+                  <span className="inline-block mt-2 rounded-md bg-[#10B981]/15 border border-[#10B981]/30 px-2.5 py-0.5 text-[11px] font-bold text-[#6EE7B7]">
+                    {activeTrack.valueAnchor}
+                  </span>
+                </div>
+                <div className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white tabular-nums">
+                  {activeTrack.price}
+                </div>
+              </div>
 
+              <p className="text-xs sm:text-sm text-slate-300 mb-5">
+                {activeTrack.sub}
+              </p>
+
+              {/* 4-Bullet Track Deliverables Checklist */}
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-7">
+                {activeTrack.included.map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-xs sm:text-[13px] text-slate-200">
+                    <Check size={15} className="text-[#10B981] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link
+                  href="/enroll"
+                  prefetch={false}
+                  className="group flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#4353FF] hover:bg-[#3242EE] px-7 py-3.5 text-sm font-extrabold text-white shadow-lg transition-colors"
+                >
+                  <span>Claim my seat — {activeTrack.price}</span>
+                  <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <a
+                  href={whatsappEnrollUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 px-6 py-3.5 text-sm font-bold text-white transition-colors"
+                >
+                  <MessageCircle size={15} />
+                  <span>WhatsApp Admissions</span>
+                </a>
+              </div>
+
+              {/* Trust & Installment Reassurance */}
+              <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-[11px] text-slate-400">
+                <span className="inline-flex items-center gap-1.5">
+                  <motion.span
+                    animate={{ scale: [1, 1.15, 1] }}
+                    transition={{ duration: 2.4, repeat: Infinity }}
+                    className="inline-flex"
+                  >
+                    <ShieldCheck size={13} className="text-[#10B981]" />
+                  </motion.span>
+                  <span>Pay in full or 2 flexible installments</span>
+                </span>
+                <span>Admissions Desk: 0906 762 3555 · Corporate team rates</span>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </section>
 
+      {/* ================================================================
+          SCROLL-TRIGGERED STICKY ENROLLMENT BAR
+      ================================================================ */}
+      <AnimatePresence>
+        {showStickyBar && !dismissSticky && (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="fixed bottom-4 left-4 right-4 z-40 max-w-2xl mx-auto"
+          >
+            <div className="rounded-2xl bg-[#0B0F19]/95 backdrop-blur-md border border-white/15 px-4 py-3 shadow-[0_16px_40px_rgba(11,15,25,0.35)] flex items-center justify-between gap-3 text-white">
+              <div className="min-w-0">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[#93A4FF] truncate">
+                  Cohort Open · Online &amp; Lagos
+                </div>
+                <div className="text-xs sm:text-sm font-extrabold text-white truncate">
+                  Digital Marketing Mastery · From ₦80k
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <Link
+                  href="/enroll"
+                  prefetch={false}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#4353FF] hover:bg-[#3242EE] px-4 py-2 text-xs font-bold text-white transition-colors"
+                >
+                  <span>Enroll Now</span>
+                  <ArrowRight size={13} />
+                </Link>
+                <a
+                  href={whatsappEnrollUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat on WhatsApp"
+                  className="hidden sm:inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 px-3.5 py-2 text-xs font-bold text-white transition-colors"
+                >
+                  <MessageCircle size={13} />
+                  <span>WhatsApp</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setDismissSticky(true)}
+                  aria-label="Dismiss enrollment bar"
+                  className="p-1.5 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                >
+                  <X size={14} />
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
