@@ -5,11 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
+  Award,
   Calendar,
   Check,
+  CheckCircle2,
   Clock,
   Globe,
-  Layers,
+  MapPin,
   Megaphone,
   MessageCircle,
   Monitor,
@@ -18,11 +21,12 @@ import {
   Search,
   ShieldCheck,
   Sparkles,
-  Target,
+  Users,
 } from "lucide-react";
 import {
   AnimatePresence,
   motion,
+  useMotionValueEvent,
   useScroll,
   useTransform,
   type MotionValue,
@@ -66,13 +70,13 @@ function ChatGPTIcon({ size = 18 }: { size?: number }) {
   );
 }
 
-function VerifiedBadge() {
+function VerifiedBadge({ inverse = false }: { inverse?: boolean }) {
   return (
     <svg width="16" height="16" viewBox="0 0 20 20" fill="none" className="flex-shrink-0" aria-hidden="true">
-      <circle cx="10" cy="10" r="10" fill="#3080ff" />
+      <circle cx="10" cy="10" r="10" fill={inverse ? "#FFFFFF" : "#4353FF"} />
       <path
         d="M6.2 10.3L8.7 12.8L14 7.5"
-        stroke="white"
+        stroke={inverse ? "#4353FF" : "white"}
         strokeWidth="2.1"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -144,12 +148,12 @@ function GrowthScrollStatement() {
   let cursor = 0;
 
   return (
-    <section ref={containerRef} className="py-20 md:py-28 bg-white border-b border-[#ebebeb]">
-      <div className="max-w-[820px] mx-auto px-4 space-y-8 md:space-y-12 text-center">
+    <section ref={containerRef} className="py-20 md:py-24 bg-white border-b border-[#ebebeb]">
+      <div className="max-w-[820px] mx-auto px-4 space-y-8 md:space-y-11 text-center">
         {lines.map((line, lineIdx) => (
           <h2
             key={lineIdx}
-            className="text-[24px] sm:text-[32px] md:text-[42px] leading-[1.28] font-bold tracking-[-0.03em] text-black flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5"
+            className="font-soro-display text-[26px] sm:text-[34px] md:text-[44px] leading-[1.27] tracking-normal !font-normal text-black flex flex-wrap items-center justify-center gap-x-3 gap-y-2"
           >
             {line.map((token, tokIdx) => {
               const start = cursor / totalTokens;
@@ -159,8 +163,8 @@ function GrowthScrollStatement() {
               if (token.type === "web-icon") {
                 return (
                   <ScrollWord key={tokIdx} progress={scrollYProgress} range={[start, end]}>
-                    <span className="inline-flex items-center justify-center w-9 h-9 md:w-11 md:h-11 rounded-2xl bg-[#2258FF]/12 text-[#2258FF] border border-[#2258FF]/30 shadow-xs align-middle">
-                      <Monitor size={20} />
+                    <span className="inline-flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-[#EEF0FF] text-[#4353FF] border border-[#4353FF]/25 shadow-xs align-middle">
+                      <Monitor size={21} />
                     </span>
                   </ScrollWord>
                 );
@@ -168,8 +172,8 @@ function GrowthScrollStatement() {
               if (token.type === "google-icon") {
                 return (
                   <ScrollWord key={tokIdx} progress={scrollYProgress} range={[start, end]}>
-                    <span className="inline-flex items-center justify-center w-9 h-9 md:w-11 md:h-11 rounded-2xl bg-[#F4F6FF] border border-[#2258FF]/20 shadow-xs align-middle">
-                      <GoogleGIcon size={21} />
+                    <span className="inline-flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-[#fafafa] border border-[#ebebeb] shadow-xs align-middle">
+                      <GoogleGIcon size={22} />
                     </span>
                   </ScrollWord>
                 );
@@ -177,8 +181,8 @@ function GrowthScrollStatement() {
               if (token.type === "chatgpt-icon") {
                 return (
                   <ScrollWord key={tokIdx} progress={scrollYProgress} range={[start, end]}>
-                    <span className="inline-flex items-center justify-center w-9 h-9 md:w-11 md:h-11 rounded-2xl bg-[#06D6A0]/15 text-[#059669] border border-[#06D6A0]/35 shadow-xs align-middle">
-                      <ChatGPTIcon size={21} />
+                    <span className="inline-flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-[#ECFDF5] text-[#059669] border border-[#10B981]/30 shadow-xs align-middle">
+                      <ChatGPTIcon size={22} />
                     </span>
                   </ScrollWord>
                 );
@@ -186,8 +190,8 @@ function GrowthScrollStatement() {
               if (token.type === "meta-icon") {
                 return (
                   <ScrollWord key={tokIdx} progress={scrollYProgress} range={[start, end]}>
-                    <span className="inline-flex items-center justify-center w-9 h-9 md:w-11 md:h-11 rounded-2xl bg-[#312E60] text-[#D9FF3F] border border-[#4338CA]/40 shadow-xs align-middle">
-                      <Megaphone size={19} />
+                    <span className="inline-flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-[#F5F3FF] text-[#7C3AED] border border-[#7C3AED]/25 shadow-xs align-middle">
+                      <Megaphone size={20} />
                     </span>
                   </ScrollWord>
                 );
@@ -207,53 +211,106 @@ function GrowthScrollStatement() {
 }
 
 const HERO_STATS = [
-  { value: "30 mins", label: "FREE STRATEGY CALL", valueColor: "text-[#D9FF3F]", barColor: "bg-[#D9FF3F]" },
-  { value: "3", label: "CORE SERVICES", valueColor: "text-[#06D6A0]", barColor: "bg-[#06D6A0]" },
-  { value: "SEO + AEO", label: "SEARCH COVERAGE", valueColor: "text-[#7DD3FC]", barColor: "bg-[#38BDF8]" },
-  { value: "Free", label: "AUDIT INCLUDED", valueColor: "text-[#D9FF3F]", barColor: "bg-[#06D6A0]" },
+  { value: "7+ Years", label: "AGENCY & SEO EXPERIENCE" },
+  { value: "1.88M+", label: "VERIFIED SEARCH IMPRESSIONS" },
+  { value: "220K+", label: "META ADS CLIENT REACH" },
+  { value: "30 Mins", label: "FREE STRATEGY CALL" },
 ];
 
-const WHAT_WE_DO_CARDS = [
-  {
-    title: "Web Design",
-    desc: "Fast, mobile-first websites built to turn visitors into enquiries, bookings, and sales. Lead forms and trust signals designed in from day one.",
-    tag: "99 Speed • Mobile-First",
-    icon: Monitor,
-    dark: false,
-    iconBoxClass: "bg-[#2258FF]/12 text-[#2258FF]",
-    tagClass: "bg-[#2258FF]/10 text-[#2258FF]",
-    borderHoverClass: "border-[#2258FF]/20 hover:border-[#2258FF]/50 hover:shadow-[0_12px_30px_rgba(34,88,255,0.12)]",
-  },
-  {
-    title: "SEO, AEO & AI Search",
-    desc: "Ranked on Google and cited when customers ask ChatGPT, Gemini, and Google's AI Overview. Aimed at enquiries, not vanity traffic.",
-    tag: "Google + AI Overview",
-    icon: Search,
-    dark: false,
-    iconBoxClass: "bg-[#06D6A0]/15 text-[#059669]",
-    tagClass: "bg-[#06D6A0]/15 text-[#047857]",
-    borderHoverClass: "border-[#06D6A0]/25 hover:border-[#06D6A0]/60 hover:shadow-[0_12px_30px_rgba(6,214,160,0.14)]",
-  },
-  {
-    title: "Paid Meta Ads",
-    desc: "Facebook and Instagram campaigns built around one number: cost per qualified lead. Clear tracking and weekly optimization.",
-    tag: "Cost Per Lead Focus",
-    icon: Target,
-    dark: false,
-    iconBoxClass: "bg-[#4338CA]/12 text-[#4338CA]",
-    tagClass: "bg-[#4338CA]/10 text-[#4338CA]",
-    borderHoverClass: "border-[#4338CA]/20 hover:border-[#4338CA]/50 hover:shadow-[0_12px_30px_rgba(67,56,202,0.12)]",
-  },
-  {
-    title: "Built to work together",
-    desc: "Most agencies sell these separately. We run them as one growth system with one team and one report.",
-    tag: "1 Team • 1 Report",
-    icon: Layers,
-    dark: true,
-    iconBoxClass: "bg-white/15 text-[#D9FF3F]",
-    tagClass: "bg-[#D9FF3F]/20 text-[#D9FF3F]",
-    borderHoverClass: "border-[#4338CA]/60 shadow-[0_18px_42px_rgba(49,46,96,0.28)]",
-  },
+const INTENT_OFFER_CARDS: {
+  category: string;
+  intent: string;
+  desc: string;
+  price: string;
+  billing: string;
+  cta: string;
+  accent: string;
+  featured: boolean;
+  badge?: string;
+  pricingTab: "web" | "seo" | "meta";
+}[] = [
+    {
+      category: "CORPORATE / BUSINESS WEBSITE",
+      intent: "I want you to build a website that converts visitors FOR me",
+      desc: "Fast, mobile-first 5 to 15 page site built around lead capture forms, clear messaging, and analytics — not a static digital brochure.",
+      price: "₦350,000",
+      billing: "One-time payment",
+      cta: "Book This Build",
+      accent: "text-[#4353FF] bg-[#EEF0FF]",
+      featured: false,
+      pricingTab: "web",
+    },
+    {
+      category: "WEBSITE REDESIGN",
+      intent: "I want you to modernize my site WITHOUT losing rankings",
+      desc: "Complete UX audit, content migration, proper URL redirects, and fresh search foundations so your redesign accelerates enquiries immediately.",
+      price: "₦500,000",
+      billing: "One-time payment",
+      cta: "Book Redesign Audit",
+      accent: "text-[#0284C7] bg-[#F0F9FF]",
+      featured: false,
+      pricingTab: "web",
+    },
+    {
+      category: "ECOMMERCE STORE (WOOCOMMERCE)",
+      intent: "I want an online store built that takes orders 24/7 FOR me",
+      desc: "Custom storefront integrated with Paystack, Flutterwave & bank transfer, inventory rules, shipping zones, and automated email follow-up.",
+      price: "₦600,000",
+      billing: "One-time payment",
+      cta: "Launch My Store",
+      accent: "text-[#7C3AED] bg-[#F5F3FF]",
+      featured: false,
+      pricingTab: "web",
+    },
+    {
+      category: "WEB DESIGN + 6 MONTHS FREE SEO",
+      intent: "I want a full site built AND 6 months of SEO growth included",
+      desc: "Our highest-value bundle: your business or ecommerce website plus 6 free months of keyword research, AI search SEO, and 5 blog posts monthly.",
+      price: "₦700k / ₦900k",
+      billing: "Business / Ecommerce (+₦350k/mo after 6 mos)",
+      cta: "Claim Best Value",
+      accent: "text-white bg-white/15",
+      featured: true,
+      badge: "BEST VALUE",
+      pricingTab: "web",
+    },
+    {
+      category: "SEO & AI SEARCH RETAINER",
+      intent: "I want to attract buyers on Google & ChatGPT FOR me monthly",
+      desc: "Technical cleanup, local Google Business optimization, 5 monthly articles, link building, and AI Overview / ChatGPT visibility without paying per click.",
+      price: "₦350,000/mo",
+      billing: "Starter audit from ₦200k • E-com ₦450k/mo",
+      cta: "Rank on Google & AI",
+      accent: "text-[#059669] bg-[#ECFDF5]",
+      featured: false,
+      pricingTab: "seo",
+    },
+    {
+      category: "PAID META ADS MANAGEMENT",
+      intent: "I want you to run my Facebook & Instagram ads FOR leads monthly",
+      desc: "Campaign architecture, pixel & conversion tracking, creative testing, and weekly optimization built around one number: cost per qualified enquiry.",
+      price: "₦200,000/mo",
+      billing: "Audit ₦50k • Setup ₦100k • Excludes ad spend",
+      cta: "Scale Meta Leads",
+      accent: "text-[#4353FF] bg-[#EEF0FF]",
+      featured: false,
+      pricingTab: "meta",
+    },
+  ];
+
+const WORK_TOGETHER_ACTIVITIES = [
+  "Conversion Website Design",
+  "WooCommerce & Paystack Stores",
+  "Technical & On-Page SEO",
+  "Google Business Profile (Maps)",
+  "ChatGPT & AI Overview GEO",
+  "Keyword & Competitor Mapping",
+  "Meta Ads (FB + IG) Funnels",
+  "Pixel & Conversion Telemetry",
+  "Click-to-WhatsApp Lead Flows",
+  "Direct-Response Copywriting",
+  "Brand & Social Management",
+  "Practical SEO & Ads Training",
 ];
 
 const MILESTONES = [
@@ -473,6 +530,45 @@ const WHY_CHOOSE_US = [
   },
 ];
 
+const TECH_STACK = [
+  {
+    category: "Websites & Stores",
+    categoryKey: "web",
+    name: "Next.js + WordPress + WooCommerce",
+    badgeClass: "bg-[#EEF0FF] text-[#4353FF]",
+  },
+  {
+    category: "Analytics & SEO",
+    categoryKey: "seo",
+    name: "Google Analytics + Search Console",
+    badgeClass: "bg-[#ECFDF5] text-[#059669]",
+  },
+  {
+    category: "Paid Traffic",
+    categoryKey: "ads",
+    name: "Meta Ads + Pixel + Conversions API",
+    badgeClass: "bg-[#F5F3FF] text-[#7C3AED]",
+  },
+  {
+    category: "AI Search & GEO",
+    categoryKey: "seo",
+    name: "ChatGPT + AI Overviews + Perplexity",
+    badgeClass: "bg-[#ECFDF5] text-[#059669]",
+  },
+  {
+    category: "SEO Research",
+    categoryKey: "seo",
+    name: "Ahrefs + SEMrush + Schema Markup",
+    badgeClass: "bg-[#F0F9FF] text-[#0284C7]",
+  },
+  {
+    category: "Payments & Leads",
+    categoryKey: "web",
+    name: "Paystack + Flutterwave + WhatsApp",
+    badgeClass: "bg-[#FEF3C7] text-[#B45309]",
+  },
+];
+
 const REVIEWS = [
   {
     name: "Tunde Adeyemi",
@@ -489,7 +585,7 @@ const REVIEWS = [
     company: "VoltGrid Energy Nigeria",
     role: "Managing Director • B2B Solar",
     initials: "CO",
-    avatarBg: "bg-[#5855ff]",
+    avatarBg: "bg-[#4353FF]",
     quote:
       "Our B2B buyers now find us on Google and mention discovering us via ChatGPT for commercial solar vendors in Lagos. Clear weekly reporting and real leads.",
     date: "Verified Client • Abuja",
@@ -499,7 +595,7 @@ const REVIEWS = [
     company: "Zuri Botanicals",
     role: "Co-Founder • Ecommerce",
     initials: "AN",
-    avatarBg: "bg-[#1d153e]",
+    avatarBg: "bg-[#0F172A]",
     quote:
       "Combining our WooCommerce store upgrade with their SEO & Meta Ads brought 1.88M impressions and 7.51K organic clicks while lowering our ad cost per order.",
     date: "Verified Client • Lagos",
@@ -560,62 +656,87 @@ const FAQS = [
 ];
 
 export default function HomePageClient() {
-  const [pricingFilter, setPricingFilter] = useState<"all" | "web" | "seo" | "meta">("all");
+  const [pricingFilter, setPricingFilter] = useState<"all" | "web" | "seo" | "meta">("web");
+  const [stackFilter, setStackFilter] = useState<"all" | "web" | "seo" | "ads">("all");
   const [showAllReviews, setShowAllReviews] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [showStickyBar, setShowStickyBar] = useState(false);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setShowStickyBar(latest > 560);
+  });
+
+  const jumpToPricing = (tab: "all" | "web" | "seo" | "meta") => {
+    setPricingFilter(tab);
+    const el = document.getElementById("pricing");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const visibleStack =
+    stackFilter === "all" ? TECH_STACK : TECH_STACK.filter((t) => t.categoryKey === stackFilter);
 
   return (
-    <div className="w-full min-h-screen bg-white text-black selection:bg-[#5855ff] selection:text-white pb-20 md:pb-0">
+    <div className="w-full min-h-screen bg-white text-black selection:bg-[#4353FF] selection:text-white pb-20 md:pb-0">
       {/* ================================================================
-          SECTION 1: ROYAL INDIGO HERO + 4 VIBRANT STATS
+          SECTION 1: HERO + WAB-STYLE 4-METRIC STRIP (EXACT #4353FF BLUE + DEPTH)
       ================================================================ */}
-      <section className="relative bg-gradient-to-br from-[#312E60] via-[#3A357A] to-[#4338CA] text-white pt-16 pb-20 md:pt-24 md:pb-24 px-4 overflow-hidden">
-        {/* Bright Ambient Cobalt, Mint & Acid-Lime Glows */}
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[780px] h-[380px] bg-[#2258FF]/35 blur-[130px] rounded-full pointer-events-none" />
-        <div className="absolute top-1/3 -left-24 w-[340px] h-[340px] bg-[#06D6A0]/20 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-[360px] h-[360px] bg-[#D9FF3F]/15 blur-[120px] rounded-full pointer-events-none" />
+      <section className="relative bg-[#4353FF] text-white pt-14 pb-16 md:pt-20 md:pb-20 px-4 overflow-hidden">
+        {/* Soft Zenith Glow & Architectural Grid */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(255,255,255,0.16),transparent_65%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.045]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
+        />
 
         <div className="max-w-[1140px] mx-auto relative z-10">
-          <div className="max-w-[820px] mx-auto text-center">
-            {/* Eyebrow */}
+          <div className="max-w-[860px] mx-auto text-center">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 border border-white/25 backdrop-blur-md mb-6"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 border border-white/25 mb-7 max-w-full"
             >
-              <span className="w-2 h-2 rounded-full bg-[#06D6A0] animate-pulse" />
-              <span className="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-[#D9FF3F]">
+              <span className="w-2 h-2 rounded-full bg-[#6EE7B7] animate-pulse flex-shrink-0" />
+              <span className="text-[11px] sm:text-xs font-semibold tracking-[0.06em] sm:tracking-wider uppercase text-[#BFD2FF] whitespace-nowrap">
                 Digital Marketing Agency in Lagos, Nigeria
               </span>
             </motion.div>
 
-            {/* Headline */}
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.05 }}
-              className="text-[36px] sm:text-[50px] md:text-[60px] leading-[1.08] tracking-[-0.03em] font-bold !text-white mb-6"
+              className="font-soro-display text-[38px] sm:text-[54px] md:text-[64px] leading-[1.12] tracking-normal !font-normal !text-[#E0E7FF] mb-6"
             >
-              We Grow Nigerian Businesses with Web Design, SEO &amp; Paid Meta Ads
+              We Grow Nigerian Businesses with{" "}
+              <span className="text-white underline decoration-[#A5B4FC]/60 underline-offset-[10px] decoration-[3px]">
+                Web Design, SEO &amp; Paid Meta Ads
+              </span>
             </motion.h1>
 
-            {/* Subheadline */}
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-base sm:text-xl text-white/85 leading-relaxed max-w-[660px] mx-auto mb-9 font-normal"
+              className="text-[18px] sm:text-[22px] md:text-[24px] leading-[1.35] text-white/85 max-w-[700px] mx-auto mb-9 font-normal"
             >
-              We build the website, the search rankings, and the ads that turn customers searching for what you sell into paying customers.
+              So that you can attract the customers you deserve — with high-converting websites, Google &amp; AI search rankings, and ROI-tracked Meta campaigns.
             </motion.p>
 
-            {/* Hero Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.15 }}
-              className="flex flex-wrap items-center justify-center gap-4 mb-12"
+              className="flex flex-wrap items-center justify-center gap-4 mb-6"
             >
               <a
                 href={getWhatsAppUrl(
@@ -623,120 +744,505 @@ export default function HomePageClient() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#2258FF] via-[#4F46E5] to-[#2258FF] animate-soro-shine text-white font-semibold text-sm sm:text-base shadow-[0_12px_32px_rgba(34,88,255,0.45)] hover:scale-[1.02] transition-transform"
+                className="inline-flex items-center justify-center gap-2.5 px-10 sm:px-14 py-4 rounded-full bg-white hover:bg-[#F4F6FF] text-[#4353FF] font-semibold text-[17px] sm:text-[18px] leading-[24px] shadow-[0_14px_34px_rgba(11,15,25,0.22)] hover:scale-[1.02] transition-all"
               >
-                <MessageCircle size={17} />
+                <MessageCircle size={18} />
                 <span>Book a Free Call</span>
-                <ArrowRight size={16} />
+                <ArrowRight size={17} />
               </a>
 
               <a
                 href="#services"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/12 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm sm:text-base transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white border-2 border-white/80 font-semibold text-[17px] leading-[24px] transition-all"
               >
-                <span>See Our Services</span>
+                <span>How Can We Help?</span>
               </a>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.22 }}
+              className="inline-flex items-center justify-center gap-2.5 mb-12"
+            >
+              <div className="flex -space-x-2">
+                <span className="w-7 h-7 rounded-full bg-[#0F172A] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#4353FF]">
+                  P
+                </span>
+                <span className="w-7 h-7 rounded-full bg-[#059669] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#4353FF]">
+                  M
+                </span>
+                <span className="w-7 h-7 rounded-full bg-[#7C3AED] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#4353FF]">
+                  T
+                </span>
+                <span className="w-7 h-7 rounded-full bg-[#0284C7] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#4353FF]">
+                  S
+                </span>
+              </div>
+              <span className="text-sm text-white/85">
+                <strong className="text-white font-semibold">Verified client systems</strong> across Nigeria
+              </span>
+              <VerifiedBadge inverse />
             </motion.div>
           </div>
 
-          {/* 4 PDF Hero Stat Boxes */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.22 }}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-4"
+            transition={{ duration: 0.55, delay: 0.26 }}
+            className="max-w-[980px] mx-auto rounded-[20px] bg-[#5463FD]/45 border border-white/20 backdrop-blur-sm grid grid-cols-2 lg:grid-cols-4 overflow-hidden shadow-[0_12px_36px_rgba(11,15,25,0.12)]"
           >
-            {HERO_STATS.map((stat) => (
-              <motion.div
+            {HERO_STATS.map((stat, idx) => (
+              <div
                 key={stat.label}
-                whileHover={{ y: -3 }}
-                transition={{ duration: 0.2 }}
-                className="rounded-2xl bg-white/[0.10] hover:bg-white/[0.16] border border-white/20 hover:border-[#D9FF3F]/50 p-5 sm:p-6 text-center backdrop-blur-sm transition-all"
+                className={`p-5 sm:p-6 text-center hover:bg-white/5 transition-colors border-white/15 ${idx % 2 === 0 ? "border-r" : ""
+                  } ${idx < 2 ? "border-b lg:border-b-0" : ""} ${idx < 3 ? "lg:border-r" : "lg:border-r-0"
+                  }`}
               >
-                <div className={`text-2xl sm:text-3xl font-extrabold tracking-tight mb-1.5 ${stat.valueColor}`}>
+                <div className="font-soro-display text-2xl sm:text-3xl !font-normal tracking-normal mb-1.5 text-white tabular-nums">
                   {stat.value}
                 </div>
-                <div className="text-[11px] font-semibold uppercase tracking-widest text-white/80">
+                <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-[#E0E7FF]">
                   {stat.label}
                 </div>
-                <div className={`mt-3 h-1 w-9 mx-auto rounded-full ${stat.barColor}`} />
-              </motion.div>
+              </div>
             ))}
           </motion.div>
         </div>
       </section>
 
       {/* ================================================================
-          SECTION 2: SCROLL-ILLUMINATED STATEMENT BAND
+          SECTION 2: CLIENTS WE'VE HELPED TO SUCCEED
+          (Exact WabDigital container [1290px wrap / 780px row / 36px gap] + 5 Uploaded Logos)
       ================================================================ */}
-      <GrowthScrollStatement />
+      <section className="w-full bg-white border-y border-[#ebebeb]">
+        <div className="max-w-[1290px] mx-auto px-[20px] pt-[18px] pb-[18px] text-center">
+          <p className="text-[11px] font-semibold tracking-[2px] text-[#9aa3b2] uppercase m-0 mb-[8px]">
+            Clients we&apos;ve helped to succeed
+          </p>
+          <div className="w-[36px] h-[2px] bg-[#c7cdd8] mx-auto mb-[24px]" />
+
+          <div className="group flex flex-wrap items-center justify-center gap-[22px] sm:gap-[36px] max-w-[780px] mx-auto">
+            {/* 1. Marsand Bespoke Joinery */}
+            <a
+              href="https://marsandbespokejoinery.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Marsan Bespoke Joinery"
+              className="flex flex-col items-center justify-center min-h-[34px] grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
+            >
+              <Image
+                src="/images/clients/marsan-joinery.webp"
+                alt="Marsan Bespoke Joinery"
+                width={100}
+                height={34}
+                unoptimized
+                className="h-[34px] w-auto max-w-[128px] object-contain"
+              />
+            </a>
+
+            {/* 2. Pine Crest Healthcare Ltd. */}
+            <a
+              href="https://pinecrestng.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Pine Crest Healthcare Ltd."
+              className="flex flex-col items-center justify-center min-h-[34px] grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
+            >
+              <Image
+                src="/images/clients/pinecrest-healthcare.webp"
+                alt="Pine Crest Healthcare Ltd."
+                width={94}
+                height={34}
+                unoptimized
+                className="h-[34px] w-auto max-w-[120px] object-contain"
+              />
+            </a>
+
+            {/* 3. Marsand Logistics */}
+            <div
+              title="Marsand Logistics"
+              className="flex flex-col items-center justify-center min-h-[34px] grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
+            >
+              <Image
+                src="/images/clients/marsand-logistics.webp"
+                alt="Marsand Logistics — We Move What Matters"
+                width={60}
+                height={42}
+                unoptimized
+                className="h-[42px] w-auto max-w-[120px] object-contain"
+              />
+            </div>
+
+            {/* 4. Topmart Bespoke Joinery Limited */}
+            <div
+              title="Topmart Bespoke Joinery Limited"
+              className="flex flex-col items-center justify-center min-h-[34px] grayscale opacity-65 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
+            >
+              <Image
+                src="/images/clients/topmart-joinery.webp"
+                alt="Topmart Bespoke Joinery Limited"
+                width={40}
+                height={36}
+                unoptimized
+                className="h-[36px] w-auto rounded-[6px] object-contain"
+              />
+            </div>
+
+            {/* 5. Success Mobility */}
+            <div
+              title="Success Mobility"
+              className="flex flex-col items-center justify-center min-h-[34px] grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
+            >
+              <Image
+                src="/images/clients/success-mobility.webp"
+                alt="Success Mobility"
+                width={38}
+                height={38}
+                unoptimized
+                className="h-[38px] w-auto max-w-[110px] object-contain"
+              />
+            </div>
+
+            {/* 6. AI Tools Haven */}
+            <a
+              href="https://aitoolshaven.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="AI Tools Haven"
+              className="flex flex-col items-center justify-center min-h-[34px] grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
+            >
+              <Image
+                src="/images/clients/aitoolshaven.webp"
+                alt="AI Tools Haven"
+                width={156}
+                height={18}
+                unoptimized
+                className="h-[18px] w-auto object-contain"
+              />
+              <span className="text-[8.5px] font-medium tracking-[1.2px] uppercase text-[#9aa3b2] mt-[3px]">
+                AI Tools Directory
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* ================================================================
-          SECTION 3: WHAT WE DO ("One system, not three disconnected vendors")
+          SECTION 3: DIGITAL MARKETING SERVICES ("How Can We Help You?" - WabDigital Intent Cards)
       ================================================================ */}
-      <section id="services" className="py-20 md:py-24 bg-[#F4F6FF] border-b border-[#E2E8F0]">
-        <div className="max-w-[1140px] mx-auto px-4">
+      <section id="services" className="py-20 md:py-24 bg-white border-b border-[#ebebeb]">
+        <div className="max-w-[1160px] mx-auto px-4">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
             className="max-w-[740px] mx-auto text-center mb-12"
           >
-            <span className="inline-block text-xs font-extrabold uppercase tracking-widest text-[#2258FF] mb-2.5">
-              What We Do
+            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#4353FF] mb-2">
+              Digital Marketing Services
             </span>
-            <h2 className="text-[30px] sm:text-[40px] leading-[1.15] tracking-[-0.03em] font-bold text-[#0b0f19] mb-3">
-              One system, not three disconnected vendors
+            <h2 className="font-soro-display text-[32px] sm:text-[38px] md:text-[44px] leading-[1.2] tracking-normal !font-normal text-black mb-3">
+              How Can We Help You?
             </h2>
-            <p className="text-base sm:text-lg text-[#4a5565]">
-              The site converts, SEO compounds, and ads capture demand today.
+            <div className="w-12 h-0.5 bg-[#4353FF] mx-auto rounded-full" />
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {INTENT_OFFER_CARDS.map((card, idx) => (
+              <motion.div
+                key={card.category}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.05 }}
+                whileHover={{ y: -4 }}
+                className={`rounded-[24px] p-6 sm:p-7 flex flex-col justify-between transition-all border ${card.featured
+                  ? "bg-[#4353FF] text-white border-[#4353FF] shadow-[0_24px_48px_-12px_rgba(67,83,255,0.38)]"
+                  : "bg-[#fafafa] hover:bg-white text-black border-[#ebebeb] hover:border-[#4353FF]/45 hover:shadow-[0_14px_34px_rgba(67,83,255,0.08)]"
+                  }`}
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span
+                      className={`inline-block text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${card.accent}`}
+                    >
+                      {card.category}
+                    </span>
+                    {card.badge && (
+                      <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white text-[#4353FF] whitespace-nowrap flex-shrink-0">
+                        {card.badge}
+                      </span>
+                    )}
+                  </div>
+
+                  <h3
+                    className={`font-soro-display text-[21px] sm:text-[23px] leading-[1.24] !font-normal mb-3 pb-3 border-b ${card.featured
+                      ? "!text-white border-white/20"
+                      : "text-black border-[#ebebeb]"
+                      }`}
+                  >
+                    {card.intent}
+                  </h3>
+
+                  <p
+                    className={`text-[14.5px] leading-relaxed mb-6 ${card.featured ? "text-white/90" : "text-[#777777]"
+                      }`}
+                  >
+                    {card.desc}
+                  </p>
+                </div>
+
+                <div>
+                  <div
+                    className={`rounded-2xl px-4 py-3.5 mb-4 flex items-center justify-between gap-3 ${card.featured
+                      ? "bg-white/15 border border-white/20"
+                      : "bg-white border border-[#ebebeb]"
+                      }`}
+                  >
+                    <span
+                      className={`text-[11px] font-bold uppercase tracking-wider ${card.featured ? "text-white/80" : "text-[#777777]"
+                        }`}
+                    >
+                      Investment
+                    </span>
+                    <div className="text-right">
+                      <div
+                        className={`font-soro-display text-xl !font-normal leading-tight tabular-nums ${card.featured ? "text-white" : "text-black"
+                          }`}
+                      >
+                        {card.price}
+                      </div>
+                      <div
+                        className={`text-[11px] ${card.featured ? "text-white/80" : "text-[#777777]"
+                          }`}
+                      >
+                        {card.billing}
+                      </div>
+                    </div>
+                  </div>
+
+                  <a
+                    href={getWhatsAppUrl(
+                      `Hello David, I'm interested in: ${card.category} (${card.price}).`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`w-full py-3.5 px-5 rounded-full text-sm font-semibold flex items-center justify-center gap-2 transition-all ${card.featured
+                      ? "bg-white hover:bg-[#F7F8FC] text-[#4353FF] shadow-md"
+                      : "soro-primary-pill text-white hover:scale-[1.01]"
+                      }`}
+                  >
+                    <Calendar size={15} />
+                    <span>{card.cta}</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => jumpToPricing(card.pricingTab)}
+                    className={`w-full mt-2.5 text-[11.5px] font-semibold text-center py-1 transition-colors cursor-pointer ${card.featured
+                      ? "text-white/85 hover:text-white"
+                      : "text-[#777777] hover:text-[#4353FF]"
+                      }`}
+                  >
+                    Compare included deliverables ↓
+                  </button>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* WabDigital-style Callout Banner below "How Can We Help You?" */}
+          <div className="mt-10 rounded-[24px] bg-[#EEF0FF]/70 border border-[#4353FF]/20 p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div className="flex items-start sm:items-center gap-4">
+              <div className="w-11 h-11 rounded-2xl bg-white border border-[#4353FF]/20 text-[#4353FF] flex items-center justify-center flex-shrink-0 shadow-xs">
+                <Search size={20} />
+              </div>
+              <div>
+                <div className="font-soro-display text-lg sm:text-xl !font-normal text-black">
+                  Not sure which service fits your current business stage?
+                </div>
+                <p className="text-sm text-[#555555]">
+                  Let Oko David and our team perform a free 30-minute audit of your website, rankings, and ad funnels.
+                </p>
+              </div>
+            </div>
+            <a
+              href={getWhatsAppUrl(
+                "Hello David, I'd like to request my free 30-minute audit to see which service fits best."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3 rounded-full bg-white hover:bg-[#4353FF] text-[#4353FF] hover:text-white border border-[#4353FF]/30 text-sm font-semibold transition-all flex-shrink-0 shadow-xs"
+            >
+              Request Free Audit
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          SECTION 4: NOW YOU CAN CHOOSE HOW WE WORK TOGETHER + STEP-BY-STEP FLOW
+      ================================================================ */}
+      <section id="process" className="py-20 md:py-24 bg-[#fafafa] border-b border-[#ebebeb] overflow-hidden">
+        <div className="max-w-[1140px] mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+            className="max-w-[820px] mx-auto text-center mb-12"
+          >
+            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#4353FF] mb-3">
+              Now You Can Choose How We Work Together
+            </span>
+            <h2 className="font-soro-display text-[32px] sm:text-[38px] md:text-[44px] leading-[1.2] tracking-normal !font-normal text-black mb-4">
+              From One-Time Website &amp; SEO Fixes to Done-For-You Growth
+            </h2>
+            <div className="w-12 h-0.5 bg-[#4353FF] mx-auto mb-6 rounded-full" />
+            <p className="text-[17px] sm:text-[19px] leading-relaxed text-[#777777] font-normal">
+              ChyWeb Digital is a digital marketing agency in Lagos, Nigeria delivering web design, SEO, AI search optimization (AEO), Paid Meta Ads, and hands-on training. Instead of juggling disconnected vendors, our one-system approach covers:
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {WHAT_WE_DO_CARDS.map((card, idx) => {
-              const Icon = card.icon;
+          {/* 3-Column Checkmark Capabilities List (WabDigital Content Style) */}
+          <div className="max-w-[920px] mx-auto bg-white border border-[#ebebeb] rounded-[24px] p-6 sm:p-8 mb-10 shadow-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3.5">
+              {WORK_TOGETHER_ACTIVITIES.map((item) => (
+                <div key={item} className="flex items-center gap-2.5 text-[14.5px] font-medium text-[#1E293B]">
+                  <Check size={16} className="text-[#10B981] flex-shrink-0" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-4 mb-16">
+            <button
+              type="button"
+              onClick={() => jumpToPricing("all")}
+              className="soro-primary-pill inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-white font-semibold text-sm hover:scale-[1.02] transition-transform cursor-pointer"
+            >
+              <span>Compare All Packages</span>
+              <ArrowRight size={15} />
+            </button>
+            <a
+              href={getWhatsAppUrl(
+                "Hello David, I'd like to get in touch regarding ChyWeb Digital services."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-white hover:bg-[#EEF0FF] text-[#4353FF] border border-[#4353FF]/30 font-semibold text-sm transition-colors"
+            >
+              <span>Get in Touch</span>
+            </a>
+          </div>
+
+          {/* Clear Divider Header for 4-Step Launch Roadmap */}
+          <div className="pt-12 border-t border-[#e5e7eb] text-center mb-10">
+            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#4353FF]">
+              Your 4-Step Launch Roadmap
+            </span>
+          </div>
+
+          {/* 4-Step Soro Vignette Milestones */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {MILESTONES.map((m, idx) => {
+              const badgeStyles = [
+                "text-[#4353FF] bg-[#EEF0FF] border-[#4353FF]/20",
+                "text-[#0284C7] bg-[#F0F9FF] border-[#0EA5E9]/25",
+                "text-[#059669] bg-[#ECFDF5] border-[#10B981]/25",
+                "text-[#7C3AED] bg-[#F5F3FF] border-[#7C3AED]/25",
+              ];
               return (
                 <motion.div
-                  key={card.title}
-                  initial={{ opacity: 0, y: 20 }}
+                  key={m.num}
+                  initial={{ opacity: 0, y: 22 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: idx * 0.07 }}
+                  transition={{ duration: 0.45, delay: idx * 0.08 }}
                   whileHover={{ y: -4 }}
-                  className={`rounded-2xl p-6 sm:p-7 flex flex-col justify-between text-center border transition-all ${
-                    card.dark
-                      ? `bg-gradient-to-br from-[#312E60] to-[#4338CA] text-white ${card.borderHoverClass}`
-                      : `bg-white text-black ${card.borderHoverClass}`
-                  }`}
+                  className="rounded-[24px] bg-white border border-[#ebebeb] hover:border-[#4353FF]/40 hover:shadow-[0_14px_32px_rgba(67,83,255,0.08)] p-6 flex flex-col justify-between text-center transition-all group"
                 >
-                  <div className="flex flex-col items-center">
-                    <div
-                      className={`w-12 h-12 rounded-xl flex items-center justify-center mb-3 ${card.iconBoxClass}`}
-                    >
-                      <Icon size={21} />
+                  <div>
+                    <div className="h-24 rounded-2xl bg-[#fafafa] border border-[#ebebeb] mb-5 flex items-center justify-center p-3 overflow-hidden relative">
+                      {idx === 0 && (
+                        <div className="w-full space-y-2 animate-soro-float">
+                          <div className="h-6 rounded-full bg-white border border-[#E2E8F0] px-2.5 flex items-center justify-between">
+                            <span className="text-[10px] font-mono text-[#777777] truncate">
+                              yourbrand.com.ng
+                            </span>
+                            <span className="px-2 py-0.5 rounded-full bg-[#4353FF] text-white text-[9px] font-bold">
+                              Audit
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-center gap-1.5">
+                            <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
+                            <span className="text-[10px] font-semibold text-[#0F172A]">
+                              30-min call booked
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                      {idx === 1 && (
+                        <div className="relative flex items-center justify-center w-full h-full">
+                          <div className="w-28 h-16 rounded-xl bg-white border border-[#E2E8F0] p-2 rotate-[-3deg] group-hover:rotate-0 transition-transform space-y-1.5">
+                            <div className="h-1.5 w-16 rounded bg-[#CBD5E1]" />
+                            <div className="h-1.5 w-20 rounded bg-[#E2E8F0]" />
+                            <div className="h-1.5 w-12 rounded bg-[#E2E8F0]" />
+                          </div>
+                          <span className="absolute -bottom-0.5 right-6 w-7 h-7 rounded-full bg-[#4353FF] text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                            <Check size={13} />
+                          </span>
+                        </div>
+                      )}
+                      {idx === 2 && (
+                        <div className="w-full px-2">
+                          <div className="flex items-center justify-between text-[9px] font-bold text-[#059669] mb-1.5">
+                            <span>Google + Meta Live</span>
+                            <span className="animate-pulse">● Live</span>
+                          </div>
+                          <svg viewBox="0 0 120 36" className="w-full h-9 overflow-visible" aria-hidden="true">
+                            <path
+                              d="M4 30 L28 24 L52 26 L78 14 L116 5"
+                              fill="none"
+                              stroke="#10B981"
+                              strokeWidth="2.5"
+                              strokeLinecap="round"
+                            />
+                            <circle cx="116" cy="5" r="3.5" fill="#4353FF" />
+                          </svg>
+                        </div>
+                      )}
+                      {idx === 3 && (
+                        <div className="w-full space-y-2">
+                          <div className="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-[#ECFDF5] border border-[#10B981]/25">
+                            <span className="text-[10px] font-bold text-[#059669]">Leads / Wk</span>
+                            <span className="text-xs font-extrabold text-[#059669]">↑ 3.4x</span>
+                          </div>
+                          <div className="h-1.5 w-full rounded-full bg-[#EEF0FF] overflow-hidden">
+                            <motion.div
+                              initial={{ width: "25%" }}
+                              whileInView={{ width: "92%" }}
+                              viewport={{ once: true }}
+                              transition={{ duration: 0.9, delay: 0.2 }}
+                              className="h-full rounded-full bg-gradient-to-r from-[#4353FF] to-[#10B981]"
+                            />
+                          </div>
+                        </div>
+                      )}
                     </div>
-                    <span
-                      className={`text-[11px] font-bold px-3 py-1 rounded-full mb-4 ${card.tagClass}`}
-                    >
-                      {card.tag}
-                    </span>
 
-                    <h3
-                      className={`text-xl font-bold mb-3 ${
-                        card.dark ? "!text-white" : "text-[#0b0f19]"
-                      }`}
-                    >
-                      {card.title}
-                    </h3>
-                    <p
-                      className={`text-sm leading-relaxed ${
-                        card.dark ? "text-white/85" : "text-[#4a5565]"
-                      }`}
-                    >
-                      {card.desc}
-                    </p>
+                    <div className="flex flex-col items-center">
+                      <span className={`text-[10px] font-bold border px-3 py-0.5 rounded-full mb-3 ${badgeStyles[idx % badgeStyles.length]}`}>
+                        0{idx + 1} · {m.status}
+                      </span>
+                      <h3 className="font-soro-display text-[21px] sm:text-[23px] leading-[1.2] !font-normal text-black mb-2">
+                        {m.title.replace(/^Free 30-Minute /, "")}
+                      </h3>
+                      <p className="text-[14.5px] text-[#777777] leading-relaxed">{m.desc}</p>
+                    </div>
                   </div>
                 </motion.div>
               );
@@ -746,101 +1252,239 @@ export default function HomePageClient() {
       </section>
 
       {/* ================================================================
-          SECTION 4: HOW WE WORK (4 Milestones on Royal Indigo Gradient)
+          SECTION 5: FOUNDER & LEADERSHIP DUO ("Hi, I'm Oko David" + "Hi, I'm Stephen Odido")
       ================================================================ */}
-      <section id="process" className="relative py-20 md:py-24 bg-gradient-to-br from-[#312E60] via-[#3A357A] to-[#4338CA] text-white overflow-hidden">
-        <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-[#06D6A0]/20 blur-[110px] rounded-full pointer-events-none" />
-        <div className="max-w-[1140px] mx-auto px-4 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-[740px] mx-auto text-center mb-12"
-          >
-            <span className="inline-block text-xs font-extrabold uppercase tracking-widest text-[#D9FF3F] mb-2.5">
-              How We Work
+      <section id="team" className="py-20 md:py-24 bg-[#fafafa] border-b border-[#ebebeb]">
+        <div className="max-w-[1160px] mx-auto px-4">
+          <div className="max-w-[740px] mx-auto text-center mb-12">
+            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#4353FF] mb-2">
+              Meet the Strategists &amp; Builders
             </span>
-            <h2 className="text-[30px] sm:text-[40px] leading-[1.15] tracking-[-0.03em] font-bold !text-white mb-3">
-              How we grow your business, step by step
+            <h2 className="font-soro-display text-[32px] sm:text-[38px] md:text-[44px] leading-[1.2] tracking-normal !font-normal text-black mb-3">
+              The Team Behind Your Growth System
             </h2>
-            <p className="text-base sm:text-lg text-white/85">
-              We plan, build, launch, and manage your website, SEO, and ads so you can focus on the customers who come in.
+            <p className="text-[17px] sm:text-[19px] text-[#777777]">
+              Direct senior execution from strategy to code — no hand-offs to junior account managers after you sign up.
             </p>
-          </motion.div>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {MILESTONES.map((m, idx) => (
-              <motion.div
-                key={m.num}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                whileHover={{ y: -4 }}
-                className="rounded-2xl bg-white/[0.10] hover:bg-white/[0.15] border border-white/20 hover:border-[#06D6A0]/60 p-6 flex flex-col justify-between text-center backdrop-blur-sm transition-all"
-              >
-                <div className="flex flex-col items-center">
-                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#D9FF3F] mb-2">
-                    {m.num}
-                  </span>
-                  <span className="text-[10px] font-bold text-[#06D6A0] bg-[#06D6A0]/15 border border-[#06D6A0]/30 px-2.5 py-0.5 rounded-full mb-4">
-                    {m.status}
-                  </span>
-                  <h3 className="text-lg font-bold !text-white mb-2.5 leading-snug">
-                    {m.title}
-                  </h3>
-                  <p className="text-sm text-white/80 leading-relaxed">{m.desc}</p>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 items-stretch">
+            {/* Profile 1: Oko David */}
+            <div className="rounded-[32px] bg-white border border-[#ebebeb] p-7 sm:p-9 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.05)] flex flex-col justify-between">
+              <div>
+                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 pb-6 mb-6 border-b border-[#ebebeb] text-center sm:text-left">
+                  <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-[22px] overflow-hidden border border-[#ebebeb] shadow-sm bg-[#F7F8FC] flex-shrink-0">
+                    <Image
+                      src="/images/oko-david-headshot.webp"
+                      alt="Oko David Egbodor — Founder at ChyWeb Digital"
+                      fill
+                      unoptimized
+                      sizes="(max-width: 640px) 112px, 128px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div>
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-[#EEF0FF] text-[#4353FF] mb-2">
+                      SEO, Paid Ads &amp; Strategy
+                    </span>
+                    <h3 className="font-soro-display text-[26px] sm:text-[30px] leading-[1.15] !font-normal text-black mb-1">
+                      Hi, I&apos;m Oko David
+                    </h3>
+                    <p className="text-sm font-medium text-[#4353FF] mb-1.5">
+                      Founder &amp; Lead SEO / AI Search Strategist
+                    </p>
+                    <div className="text-xs text-[#777777] flex items-center justify-center sm:justify-start gap-1.5">
+                      <MapPin size={13} className="text-[#4353FF]" />
+                      <span>Lagos, Nigeria · 7+ Years Experience</span>
+                    </div>
+                  </div>
                 </div>
 
-                {/* Animated progress bar */}
-                <div className="mt-6 h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
-                  <motion.div
-                    initial={{ width: "0%" }}
-                    whileInView={{ width: `${(idx + 1) * 25}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, delay: 0.2 + idx * 0.1 }}
-                    className="h-full rounded-full bg-gradient-to-r from-[#06D6A0] to-[#D9FF3F]"
-                  />
+                <ul className="space-y-4 mb-8">
+                  <li className="flex items-start gap-3">
+                    <span className="w-7 h-7 rounded-full bg-[#EEF0FF] text-[#4353FF] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Award size={14} />
+                    </span>
+                    <span className="text-[14.5px] text-[#334155] leading-relaxed">
+                      <strong>7+ years of hands-on experience</strong> helping businesses rank higher, cut wasted ad spend, and generate qualified enquiries.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="w-7 h-7 rounded-full bg-[#ECFDF5] text-[#059669] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Users size={14} />
+                    </span>
+                    <span className="text-[14.5px] text-[#334155] leading-relaxed">
+                      Delivered search, web, and Meta growth campaigns across <strong>healthcare, joinery, EdTech, hospitality, and ecommerce</strong>.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="w-7 h-7 rounded-full bg-[#F5F3FF] text-[#7C3AED] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Sparkles size={14} />
+                    </span>
+                    <span className="text-[14.5px] text-[#334155] leading-relaxed">
+                      Founder &amp; Lead Instructor at <strong>ChyWeb Academy</strong>, training business owners and specialists in practical SEO &amp; AI workflows.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="w-7 h-7 rounded-full bg-[#F0F9FF] text-[#0284C7] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <CheckCircle2 size={14} />
+                    </span>
+                    <span className="text-[14.5px] text-[#334155] leading-relaxed">
+                      I personally lead your free strategy call and hold our team accountable to real leads and plain-language reporting.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href={getWhatsAppUrl(
+                    "Hello Oko David, I saw your profile on ChyWeb Digital and would like to discuss my growth strategy."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="soro-primary-pill flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-white font-semibold text-sm hover:scale-[1.01] transition-transform"
+                >
+                  <span>Discuss Strategy</span>
+                  <ArrowRight size={15} />
+                </a>
+                <Link
+                  href="/seo-agency-nigeria"
+                  className="inline-flex items-center justify-center gap-1.5 px-6 py-3.5 rounded-full bg-white hover:bg-[#F7F8FC] text-black border border-[#ebebeb] hover:border-[#4353FF] font-semibold text-sm transition-colors"
+                >
+                  <span>SEO Results</span>
+                  <ArrowUpRight size={15} />
+                </Link>
+              </div>
+            </div>
+
+            {/* Profile 2: Stephen Odido */}
+            <div className="rounded-[32px] bg-white border border-[#ebebeb] p-7 sm:p-9 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.05)] flex flex-col justify-between">
+              <div>
+                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 pb-6 mb-6 border-b border-[#ebebeb] text-center sm:text-left">
+                  <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-[22px] overflow-hidden border border-[#ebebeb] shadow-sm bg-[#F7F8FC] flex-shrink-0">
+                    <Image
+                      src="/images/stephen-odido-headshot.webp"
+                      alt="Stephen Odido — Lead Web Developer & AI Systems Architect"
+                      fill
+                      unoptimized
+                      sizes="(max-width: 640px) 112px, 128px"
+                      className="object-cover object-[50%_15%] scale-[1.12]"
+                    />
+                  </div>
+                  <div>
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-[#ECFDF5] text-[#059669] mb-2">
+                      Web Engineering, UI/UX &amp; AI
+                    </span>
+                    <h3 className="font-soro-display text-[26px] sm:text-[30px] leading-[1.15] !font-normal text-black mb-1">
+                      Hi, I&apos;m Stephen Odido
+                    </h3>
+                    <p className="text-sm font-medium text-[#059669] mb-1.5">
+                      Lead Web Developer, UI/UX &amp; AI Systems Architect
+                    </p>
+                    <div className="text-xs text-[#777777] flex items-center justify-center sm:justify-start gap-1.5">
+                      <MapPin size={13} className="text-[#059669]" />
+                      <span>Lagos, Nigeria · Web &amp; Product Systems</span>
+                    </div>
+                  </div>
                 </div>
-              </motion.div>
-            ))}
+
+                <ul className="space-y-4 mb-8">
+                  <li className="flex items-start gap-3">
+                    <span className="w-7 h-7 rounded-full bg-[#EEF0FF] text-[#4353FF] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Monitor size={14} />
+                    </span>
+                    <span className="text-[14.5px] text-[#334155] leading-relaxed">
+                      Builds <strong>fast, conversion-first websites &amp; e-commerce platforms</strong> using Next.js, WordPress, Tailwind CSS, and WooCommerce.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="w-7 h-7 rounded-full bg-[#ECFDF5] text-[#059669] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Globe size={14} />
+                    </span>
+                    <span className="text-[14.5px] text-[#334155] leading-relaxed">
+                      Architect behind live web builds including <strong>AI Tools Haven, Mora Dental, Nera Spa, Carethivo &amp; ORÉVA Residences</strong>.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="w-7 h-7 rounded-full bg-[#F5F3FF] text-[#7C3AED] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Sparkles size={14} />
+                    </span>
+                    <span className="text-[14.5px] text-[#334155] leading-relaxed">
+                      <strong>Web Design, Conversion Copywriting &amp; AI Coding Instructor</strong> at ChyWeb Academy — mentoring builders on live client systems.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="w-7 h-7 rounded-full bg-[#F0F9FF] text-[#0284C7] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <CheckCircle2 size={14} />
+                    </span>
+                    <span className="text-[14.5px] text-[#334155] leading-relaxed">
+                      Engineers seamless <strong>Paystack/Flutterwave checkouts, WhatsApp lead flows</strong>, and technical SEO foundations from day one.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href={getWhatsAppUrl(
+                    "Hello Stephen & ChyWeb team, I saw Stephen Odido's profile and would like to discuss a website or AI product build."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="soro-primary-pill flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-white font-semibold text-sm hover:scale-[1.01] transition-transform"
+                >
+                  <span>Discuss Your Build</span>
+                  <ArrowRight size={15} />
+                </a>
+                <Link
+                  href="/student-work"
+                  className="inline-flex items-center justify-center gap-1.5 px-6 py-3.5 rounded-full bg-white hover:bg-[#F7F8FC] text-black border border-[#ebebeb] hover:border-[#4353FF] font-semibold text-sm transition-colors"
+                >
+                  <span>View Portfolio</span>
+                  <ArrowUpRight size={15} />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ================================================================
-          SECTION 6: PRICING (WEB DESIGN, SEO & PAID META ADS PACKAGES)
+          SECTION 7: AUTOMATED CLIENT REVENUE SYSTEMS (Interactive Proof + Builds)
       ================================================================ */}
-      <section id="pricing" className="py-20 md:py-24 bg-[#F4F6FF] border-b border-[#E2E8F0]">
+      <AutomatedRevenueSystems />
+
+      {/* ================================================================
+          SECTION 8: FULL PRICING TABLES (ALL 10 PUBLISHED PACKAGES)
+      ================================================================ */}
+      <section id="pricing" className="py-20 md:py-24 bg-[#fafafa] border-b border-[#ebebeb]">
         <div className="max-w-[1160px] mx-auto px-4 space-y-20">
-          {/* Interactive Pricing Filter Bar */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <span className="inline-block text-xs font-extrabold uppercase tracking-widest text-[#2258FF] mb-2">
-                Pricing
+              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#4353FF] mb-2">
+                Full Package Comparison
               </span>
-              <h2 className="text-[30px] sm:text-[42px] leading-[1.15] tracking-[-0.03em] font-bold text-[#0b0f19]">
+              <h2 className="font-soro-display text-[32px] sm:text-[38px] md:text-[44px] leading-[1.2] tracking-normal !font-normal text-black">
                 Fixed prices, published up front
               </h2>
             </div>
 
-            <div className="inline-flex flex-wrap gap-2 bg-white p-1.5 rounded-full border border-[#E2E8F0] shadow-2xs">
+            <div className="inline-flex flex-wrap sm:flex-nowrap items-center gap-1.5 bg-white p-1.5 rounded-2xl sm:rounded-full border border-[#ebebeb] flex-shrink-0">
               {[
-                { id: "all", label: "All Packages" },
-                { id: "web", label: "Web Design" },
-                { id: "seo", label: "SEO" },
-                { id: "meta", label: "Paid Meta Ads" },
+                { id: "web", label: "Web Design (4)" },
+                { id: "seo", label: "SEO & AEO (3)" },
+                { id: "meta", label: "Meta Ads (3)" },
+                { id: "all", label: "All (10)" },
               ].map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => setPricingFilter(tab.id as "all" | "web" | "seo" | "meta")}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                    pricingFilter === tab.id
-                      ? "bg-[#312E60] text-[#D9FF3F] shadow-xs"
-                      : "text-[#64748b] hover:text-[#0b0f19]"
-                  }`}
+                  className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${pricingFilter === tab.id
+                    ? "bg-[#4353FF] text-white shadow-xs"
+                    : "text-[#777777] hover:text-black"
+                    }`}
                 >
                   {tab.label}
                 </button>
@@ -848,14 +1492,13 @@ export default function HomePageClient() {
             </div>
           </div>
 
-          {/* 1. WEB DESIGN PACKAGES */}
           {(pricingFilter === "all" || pricingFilter === "web") && (
             <div>
               <div className="mb-10">
-                <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#0b0f19] mb-2">
+                <h3 className="font-soro-display text-[26px] sm:text-[32px] leading-[1.2] tracking-normal !font-normal text-black mb-2">
                   Web design packages
                 </h3>
-                <p className="text-sm sm:text-base text-[#4a5565]">
+                <p className="text-[16px] sm:text-[18px] text-[#777777]">
                   One-time payments. Fixed prices. Pick the package that fits where your business is today.
                 </p>
               </div>
@@ -868,38 +1511,34 @@ export default function HomePageClient() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.45, delay: idx * 0.06 }}
-                    className={`rounded-2xl p-6 flex flex-col justify-between transition-all ${
-                      pkg.bestValue
-                        ? "bg-gradient-to-br from-[#312E60] to-[#4338CA] text-white border-2 border-[#06D6A0] shadow-[0_20px_48px_rgba(49,46,96,0.28)]"
-                        : "bg-white text-black border border-[#E2E8F0] hover:border-[#2258FF]/45 hover:shadow-md"
-                    }`}
+                    className={`rounded-2xl p-6 flex flex-col justify-between transition-all ${pkg.bestValue
+                      ? "bg-[#4353FF] text-white border-2 border-[#4353FF] shadow-[0_24px_48px_-12px_rgba(67,83,255,0.42)]"
+                      : "bg-white text-[#0F172A] border border-[#E5E7EB] hover:border-[#4353FF]/50 hover:shadow-md"
+                      }`}
                   >
                     <div>
                       {pkg.badge && (
-                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D9FF3F]/20 text-[10px] font-extrabold uppercase tracking-widest text-[#D9FF3F] mb-2.5">
+                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/18 text-[10px] font-extrabold uppercase tracking-widest text-white mb-2.5">
                           {pkg.badge}
                         </span>
                       )}
                       <h4
-                        className={`text-lg font-bold mb-3 leading-snug ${
-                          pkg.bestValue ? "!text-white" : "text-[#0b0f19]"
-                        }`}
+                        className={`text-lg font-bold mb-3 leading-snug ${pkg.bestValue ? "!text-white" : "text-[#0F172A]"
+                          }`}
                       >
                         {pkg.name}
                       </h4>
                       <div
-                        className={`text-2xl sm:text-[26px] font-extrabold tracking-tight mb-1 ${
-                          pkg.bestValue ? "text-white" : "text-[#0b0f19]"
-                        }`}
+                        className={`text-2xl sm:text-[26px] font-extrabold tracking-tight mb-1 ${pkg.bestValue ? "text-white" : "text-[#0F172A]"
+                          }`}
                       >
                         {pkg.price}
                       </div>
                       <div
-                        className={`text-xs mb-5 pb-5 border-b ${
-                          pkg.bestValue
-                            ? "text-white/75 border-white/20"
-                            : "text-[#64748b] border-[#E2E8F0]"
-                        }`}
+                        className={`text-xs mb-5 pb-5 border-b ${pkg.bestValue
+                          ? "text-white/80 border-white/20"
+                          : "text-[#64748B] border-[#E5E7EB]"
+                          }`}
                       >
                         {pkg.billing}
                       </div>
@@ -909,11 +1548,10 @@ export default function HomePageClient() {
                           <li key={feat} className="flex items-start gap-2.5 text-xs sm:text-[13px]">
                             <Check
                               size={15}
-                              className={`flex-shrink-0 mt-0.5 ${
-                                pkg.bestValue ? "text-[#06D6A0]" : "text-[#2258FF]"
-                              }`}
+                              className={`flex-shrink-0 mt-0.5 ${pkg.bestValue ? "text-[#A7F3D0]" : "text-[#4353FF]"
+                                }`}
                             />
-                            <span className={pkg.bestValue ? "text-white/90" : "text-[#364153]"}>
+                            <span className={pkg.bestValue ? "text-white/95" : "text-[#334155]"}>
                               {feat}
                             </span>
                           </li>
@@ -927,11 +1565,10 @@ export default function HomePageClient() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-full py-3 px-4 rounded-xl text-xs font-bold text-center transition-all ${
-                        pkg.bestValue
-                          ? "bg-[#D9FF3F] hover:bg-[#ccfa20] text-[#0b0f19] shadow-md"
-                          : "bg-white hover:bg-[#2258FF] text-[#2258FF] hover:text-white border border-[#2258FF]/50"
-                      }`}
+                      className={`w-full py-3 px-4 rounded-xl text-xs font-bold text-center transition-all ${pkg.bestValue
+                        ? "bg-white hover:bg-[#F7F8FC] text-[#4353FF] shadow-md"
+                        : "bg-[#EEF0FF] hover:bg-[#4353FF] text-[#4353FF] hover:text-white border border-[#4353FF]/25"
+                        }`}
                     >
                       {pkg.cta}
                     </a>
@@ -941,21 +1578,20 @@ export default function HomePageClient() {
             </div>
           )}
 
-          {/* 2. SEO PACKAGES */}
           {(pricingFilter === "all" || pricingFilter === "seo") && (
             <div>
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                 <div>
-                  <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#0b0f19] mb-2">
+                  <h3 className="font-soro-display text-[26px] sm:text-[32px] leading-[1.2] tracking-normal !font-normal text-black mb-2">
                     SEO packages for B2B and ecommerce brands
                   </h3>
-                  <p className="text-sm sm:text-base text-[#4a5565]">
+                  <p className="text-[16px] sm:text-[18px] text-[#777777]">
                     Pick the plan that fits your stage. Every plan starts with a full audit.
                   </p>
                 </div>
                 <Link
                   href="/seo-agency-nigeria"
-                  className="text-xs font-bold text-[#2258FF] hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-bold text-[#4353FF] hover:underline inline-flex items-center gap-1"
                 >
                   <span>Explore dedicated SEO Agency page</span>
                   <ArrowRight size={13} />
@@ -970,38 +1606,34 @@ export default function HomePageClient() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.45, delay: idx * 0.06 }}
-                    className={`rounded-2xl p-7 flex flex-col justify-between transition-all ${
-                      pkg.featured
-                        ? "bg-gradient-to-br from-[#312E60] to-[#4338CA] text-white border-2 border-[#06D6A0] shadow-[0_20px_48px_rgba(49,46,96,0.28)]"
-                        : "bg-white text-black border border-[#E2E8F0] hover:border-[#2258FF]/45 hover:shadow-md"
-                    }`}
+                    className={`rounded-2xl p-7 flex flex-col justify-between transition-all ${pkg.featured
+                      ? "bg-[#4353FF] text-white border-2 border-[#4353FF] shadow-[0_24px_48px_-12px_rgba(67,83,255,0.42)]"
+                      : "bg-white text-[#0F172A] border border-[#E5E7EB] hover:border-[#4353FF]/50 hover:shadow-md"
+                      }`}
                   >
                     <div>
                       {pkg.badge && (
-                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D9FF3F]/20 text-[10px] font-extrabold uppercase tracking-widest text-[#D9FF3F] mb-2.5">
+                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/18 text-[10px] font-extrabold uppercase tracking-widest text-white mb-2.5">
                           {pkg.badge}
                         </span>
                       )}
                       <h4
-                        className={`text-xl font-bold mb-3 ${
-                          pkg.featured ? "!text-white" : "text-[#0b0f19]"
-                        }`}
+                        className={`text-xl font-bold mb-3 ${pkg.featured ? "!text-white" : "text-[#0F172A]"
+                          }`}
                       >
                         {pkg.name}
                       </h4>
                       <div
-                        className={`text-3xl font-extrabold tracking-tight mb-1 ${
-                          pkg.featured ? "text-white" : "text-[#0b0f19]"
-                        }`}
+                        className={`text-3xl font-extrabold tracking-tight mb-1 ${pkg.featured ? "text-white" : "text-[#0F172A]"
+                          }`}
                       >
                         {pkg.price}
                       </div>
                       <div
-                        className={`text-xs mb-6 pb-5 border-b ${
-                          pkg.featured
-                            ? "text-white/75 border-white/20"
-                            : "text-[#64748b] border-[#E2E8F0]"
-                        }`}
+                        className={`text-xs mb-6 pb-5 border-b ${pkg.featured
+                          ? "text-white/80 border-white/20"
+                          : "text-[#64748B] border-[#E5E7EB]"
+                          }`}
                       >
                         {pkg.billing}
                       </div>
@@ -1011,11 +1643,10 @@ export default function HomePageClient() {
                           <li key={feat} className="flex items-start gap-2.5 text-sm">
                             <Check
                               size={16}
-                              className={`flex-shrink-0 mt-0.5 ${
-                                pkg.featured ? "text-[#06D6A0]" : "text-[#059669]"
-                              }`}
+                              className={`flex-shrink-0 mt-0.5 ${pkg.featured ? "text-[#A7F3D0]" : "text-[#059669]"
+                                }`}
                             />
-                            <span className={pkg.featured ? "text-white/90" : "text-[#364153]"}>
+                            <span className={pkg.featured ? "text-white/95" : "text-[#334155]"}>
                               {feat}
                             </span>
                           </li>
@@ -1029,11 +1660,10 @@ export default function HomePageClient() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-full py-3.5 px-5 rounded-xl text-xs sm:text-sm font-bold text-center transition-all ${
-                        pkg.featured
-                          ? "bg-[#D9FF3F] hover:bg-[#ccfa20] text-[#0b0f19] shadow-md"
-                          : "bg-white hover:bg-[#2258FF] text-[#2258FF] hover:text-white border border-[#2258FF]/50"
-                      }`}
+                      className={`w-full py-3.5 px-5 rounded-xl text-xs sm:text-sm font-bold text-center transition-all ${pkg.featured
+                        ? "bg-white hover:bg-[#F7F8FC] text-[#4353FF] shadow-md"
+                        : "bg-[#EEF0FF] hover:bg-[#4353FF] text-[#4353FF] hover:text-white border border-[#4353FF]/25"
+                        }`}
                     >
                       {pkg.cta}
                     </a>
@@ -1043,14 +1673,13 @@ export default function HomePageClient() {
             </div>
           )}
 
-          {/* 3. PAID META ADS PACKAGES */}
           {(pricingFilter === "all" || pricingFilter === "meta") && (
             <div>
               <div className="mb-10">
-                <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#0b0f19] mb-2">
+                <h3 className="font-soro-display text-[26px] sm:text-[32px] leading-[1.2] tracking-normal !font-normal text-black mb-2">
                   Paid Meta Ads packages
                 </h3>
-                <p className="text-sm sm:text-base text-[#4a5565]">
+                <p className="text-[16px] sm:text-[18px] text-[#777777]">
                   Simple pricing. Start where you need to. Ad spend is paid separately to Meta.
                 </p>
               </div>
@@ -1063,38 +1692,34 @@ export default function HomePageClient() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.45, delay: idx * 0.06 }}
-                    className={`rounded-2xl p-7 flex flex-col justify-between transition-all ${
-                      pkg.featured
-                        ? "bg-gradient-to-br from-[#312E60] to-[#4338CA] text-white border-2 border-[#06D6A0] shadow-[0_20px_48px_rgba(49,46,96,0.28)]"
-                        : "bg-white text-black border border-[#E2E8F0] hover:border-[#2258FF]/45 hover:shadow-md"
-                    }`}
+                    className={`rounded-2xl p-7 flex flex-col justify-between transition-all ${pkg.featured
+                      ? "bg-[#4353FF] text-white border-2 border-[#4353FF] shadow-[0_24px_48px_-12px_rgba(67,83,255,0.42)]"
+                      : "bg-white text-[#0F172A] border border-[#E5E7EB] hover:border-[#4353FF]/50 hover:shadow-md"
+                      }`}
                   >
                     <div>
                       {pkg.badge && (
-                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D9FF3F]/20 text-[10px] font-extrabold uppercase tracking-widest text-[#D9FF3F] mb-2.5">
+                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/18 text-[10px] font-extrabold uppercase tracking-widest text-white mb-2.5">
                           {pkg.badge}
                         </span>
                       )}
                       <h4
-                        className={`text-xl font-bold mb-3 ${
-                          pkg.featured ? "!text-white" : "text-[#0b0f19]"
-                        }`}
+                        className={`text-xl font-bold mb-3 ${pkg.featured ? "!text-white" : "text-[#0F172A]"
+                          }`}
                       >
                         {pkg.name}
                       </h4>
                       <div
-                        className={`text-3xl font-extrabold tracking-tight mb-1 ${
-                          pkg.featured ? "text-white" : "text-[#0b0f19]"
-                        }`}
+                        className={`text-3xl font-extrabold tracking-tight mb-1 ${pkg.featured ? "text-white" : "text-[#0F172A]"
+                          }`}
                       >
                         {pkg.price}
                       </div>
                       <div
-                        className={`text-xs mb-6 pb-5 border-b ${
-                          pkg.featured
-                            ? "text-white/75 border-white/20"
-                            : "text-[#64748b] border-[#E2E8F0]"
-                        }`}
+                        className={`text-xs mb-6 pb-5 border-b ${pkg.featured
+                          ? "text-white/80 border-white/20"
+                          : "text-[#64748B] border-[#E5E7EB]"
+                          }`}
                       >
                         {pkg.billing}
                       </div>
@@ -1104,11 +1729,10 @@ export default function HomePageClient() {
                           <li key={feat} className="flex items-start gap-2.5 text-sm">
                             <Check
                               size={16}
-                              className={`flex-shrink-0 mt-0.5 ${
-                                pkg.featured ? "text-[#06D6A0]" : "text-[#2258FF]"
-                              }`}
+                              className={`flex-shrink-0 mt-0.5 ${pkg.featured ? "text-[#A7F3D0]" : "text-[#4353FF]"
+                                }`}
                             />
-                            <span className={pkg.featured ? "text-white/90" : "text-[#364153]"}>
+                            <span className={pkg.featured ? "text-white/95" : "text-[#334155]"}>
                               {feat}
                             </span>
                           </li>
@@ -1122,11 +1746,10 @@ export default function HomePageClient() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-full py-3.5 px-5 rounded-xl text-xs sm:text-sm font-bold text-center transition-all ${
-                        pkg.featured
-                          ? "bg-[#D9FF3F] hover:bg-[#ccfa20] text-[#0b0f19] shadow-md"
-                          : "bg-white hover:bg-[#2258FF] text-[#2258FF] hover:text-white border border-[#2258FF]/50"
-                      }`}
+                      className={`w-full py-3.5 px-5 rounded-xl text-xs sm:text-sm font-bold text-center transition-all ${pkg.featured
+                        ? "bg-white hover:bg-[#F7F8FC] text-[#4353FF] shadow-md"
+                        : "bg-[#EEF0FF] hover:bg-[#4353FF] text-[#4353FF] hover:text-white border border-[#4353FF]/25"
+                        }`}
                     >
                       {pkg.cta}
                     </a>
@@ -1136,24 +1759,24 @@ export default function HomePageClient() {
             </div>
           )}
 
-          {/* Subtle cross-link to Digital Marketing Training */}
-          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs">
+          {/* Cross-link to Training Academy */}
+          <div className="rounded-2xl bg-white border border-[#E5E7EB] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-[#2258FF]/10 text-[#2258FF] flex items-center justify-center flex-shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#EEF0FF] text-[#4353FF] flex items-center justify-center flex-shrink-0">
                 <Sparkles size={19} />
               </div>
               <div>
-                <div className="text-sm font-bold text-[#0b0f19]">
+                <div className="text-sm font-bold text-[#0F172A]">
                   Looking to learn Digital Marketing &amp; SEO yourself instead?
                 </div>
-                <div className="text-xs text-[#64748b]">
+                <div className="text-xs text-[#64748B]">
                   Explore our hands-on training cohorts at ChyWeb Academy Nigeria.
                 </div>
               </div>
             </div>
             <Link
               href="/digital-marketing-training-nigeria"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#F4F6FF] hover:bg-[#312E60] text-[#312E60] hover:text-[#D9FF3F] text-xs font-bold transition-colors flex-shrink-0"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white hover:bg-[#4353FF] text-[#4353FF] hover:text-white border border-[#4353FF]/25 text-xs font-bold transition-colors flex-shrink-0"
             >
               <span>View Digital Marketing Training</span>
               <ArrowRight size={14} />
@@ -1163,157 +1786,72 @@ export default function HomePageClient() {
       </section>
 
       {/* ================================================================
-          SECTION 7: WHY CHOOSE US (Royal Indigo Gradient Band)
-      ================================================================ */}
-      <section className="relative py-20 md:py-24 bg-gradient-to-br from-[#312E60] via-[#3A357A] to-[#4338CA] text-white overflow-hidden">
-        <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#2258FF]/25 blur-[120px] rounded-full pointer-events-none" />
-        <div className="max-w-[1140px] mx-auto px-4 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-[740px] mx-auto text-center mb-12"
-          >
-            <span className="inline-block text-xs font-extrabold uppercase tracking-widest text-[#D9FF3F] mb-2.5">
-              Why Choose Us
-            </span>
-            <h2 className="text-[30px] sm:text-[40px] leading-[1.15] tracking-[-0.03em] font-bold !text-white mb-3">
-              Why businesses choose ChyWeb Digital
-            </h2>
-            <p className="text-base sm:text-lg text-white/85">
-              Plenty of agencies can build a website or run an ad. Here&apos;s what sets us apart.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
-            {WHY_CHOOSE_US.map((item, idx) => {
-              const barColors = [
-                "bg-[#D9FF3F]",
-                "bg-[#06D6A0]",
-                "bg-[#38BDF8]",
-                "bg-[#D9FF3F]",
-                "bg-[#06D6A0]",
-                "bg-[#38BDF8]",
-              ];
-              return (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: idx * 0.06 }}
-                  className="rounded-2xl bg-white/[0.10] hover:bg-white/[0.16] border border-white/20 hover:border-[#D9FF3F]/50 p-6 sm:p-7 text-center backdrop-blur-sm transition-all"
-                >
-                  <div className={`w-10 h-1 rounded-full mx-auto mb-4 ${barColors[idx % barColors.length]}`} />
-                  <h3 className="text-lg font-bold !text-white mb-2.5">{item.title}</h3>
-                  <p className="text-sm text-white/80 leading-relaxed">{item.desc}</p>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          <div className="flex justify-center">
-            <a
-              href={getWhatsAppUrl(
-                "Hello David, I'd like to book my free strategy call with ChyWeb Digital."
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-[#D9FF3F] hover:bg-[#ccfa20] text-[#0b0f19] font-bold text-sm shadow-lg transition-all"
-            >
-              <span>Book Your Free Strategy Call</span>
-              <ArrowRight size={16} />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================
-          SECTION 7.5: AUTOMATED CLIENT REVENUE SYSTEMS (Built Websites + Proof)
-      ================================================================ */}
-      <AutomatedRevenueSystems />
-
-      {/* ================================================================
-          SECTION 8: CLIENTS' REVIEWS (SORO-STYLE VERIFIED MASONRY)
+          SECTION 9: CLIENTS' REVIEWS ("We Do What We Say, Hold Ourselves Accountable, Get Results")
       ================================================================ */}
       <section className="py-20 md:py-24 bg-white border-b border-[#ebebeb]">
         <div className="max-w-[1140px] mx-auto px-4">
-          <div className="text-center space-y-3 mb-10">
-            <span className="inline-block text-xs font-extrabold uppercase tracking-widest text-[#2258FF]">
+          <div className="text-center space-y-3 mb-10 max-w-[740px] mx-auto">
+            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#4353FF]">
               Clients&apos; Reviews
             </span>
-            <h2 className="text-[30px] md:text-[42px] leading-[1.15] tracking-[-0.03em] font-bold text-black">
-              Used by businesses that grow fast
+            <h2 className="font-soro-display text-[32px] sm:text-[38px] md:text-[44px] leading-[1.2] tracking-normal !font-normal text-black">
+              We Do What We Say, Hold Ourselves Accountable, Get Results
             </h2>
-            <p className="text-base text-[#666]">
-              What Nigerian founders and marketing teams say after launching with us.
+            <p className="text-[17px] sm:text-[20px] text-[#777777]">
+              What Nigerian founders and marketing teams experience after launching with ChyWeb Digital.
             </p>
           </div>
 
-          <div
-            className={`relative transition-all duration-500 ${
-              showAllReviews ? "max-h-none" : "max-h-[450px] overflow-hidden"
-            }`}
-          >
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {REVIEWS.map((r, idx) => (
-                <motion.div
-                  key={r.name}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.45, delay: idx * 0.05 }}
-                  className="bg-white border border-[#ebebeb] hover:border-[#d4d4d4] rounded-2xl p-6 transition-all flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center gap-3 mb-4">
-                      <div
-                        className={`w-10 h-10 rounded-full ${r.avatarBg} text-white font-bold text-xs flex items-center justify-center flex-shrink-0`}
-                      >
-                        {r.initials}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {(showAllReviews ? REVIEWS : REVIEWS.slice(0, 3)).map((r, idx) => (
+              <motion.div
+                key={r.name}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.05 }}
+                className="bg-[#fafafa] hover:bg-white border border-[#ebebeb] hover:border-[#4353FF]/35 rounded-[24px] p-6 transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div
+                      className={`w-10 h-10 rounded-full ${r.avatarBg} text-white font-bold text-xs flex items-center justify-center flex-shrink-0`}
+                    >
+                      {r.initials}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-semibold text-sm text-black truncate">
+                          {r.name}
+                        </span>
+                        <VerifiedBadge />
                       </div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-semibold text-sm text-black truncate">
-                            {r.name}
-                          </span>
-                          <VerifiedBadge />
-                        </div>
-                        <div className="text-xs text-[#777] truncate">
-                          {r.role} • {r.company}
-                        </div>
+                      <div className="text-xs text-[#777777] truncate">
+                        {r.role} • {r.company}
                       </div>
                     </div>
-                    <p className="text-sm text-[#666] leading-relaxed mb-4">
-                      &ldquo;{r.quote}&rdquo;
-                    </p>
                   </div>
-                  <div className="text-[11px] font-medium text-[#99a1af] pt-3 border-t border-[#f3f4f6]">
-                    {r.date}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            {!showAllReviews && (
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/90 to-transparent"
-              />
-            )}
+                  <p className="text-[15px] text-[#555555] leading-relaxed mb-4">
+                    &ldquo;{r.quote}&rdquo;
+                  </p>
+                </div>
+                <div className="text-[11px] font-medium text-[#999999] pt-3 border-t border-[#e5e7eb]">
+                  {r.date}
+                </div>
+              </motion.div>
+            ))}
           </div>
 
-          <div className="flex justify-center mt-6 relative z-10">
+          <div className="flex justify-center mt-8 relative z-10">
             <button
               type="button"
               onClick={() => setShowAllReviews(!showAllReviews)}
-              className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white border border-[#ebebeb] hover:border-[#d4d4d4] shadow-xs text-xs sm:text-sm font-medium cursor-pointer"
+              className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white border border-[#ebebeb] hover:border-[#4353FF]/40 shadow-xs text-xs sm:text-sm font-medium cursor-pointer"
             >
-              <span className="text-[#777]">Verified Nigerian client results</span>
+              <span className="text-[#777777]">Verified Nigerian client results</span>
               <span className="text-[#d4d4d4]">|</span>
-              <span className="text-black font-semibold">
-                {showAllReviews ? "Show less" : "View more"}
+              <span className="text-[#4353FF] font-semibold">
+                {showAllReviews ? "Show fewer reviews" : "Read all 6 reviews"}
               </span>
             </button>
           </div>
@@ -1321,20 +1859,143 @@ export default function HomePageClient() {
       </section>
 
       {/* ================================================================
-          SECTION 9: FAQ ("Frequently asked questions")
+          SECTION 10: INTEGRATED MARTECH DOCK + ASYMMETRIC WHY CHOOSE US SPLIT
       ================================================================ */}
-      <section id="faq" className="py-20 md:py-24 bg-[#F4F6FF] border-b border-[#E2E8F0]">
+      <section id="why-choose-us" className="py-20 md:py-24 bg-[#fafafa] border-b border-[#ebebeb]">
+        <div className="max-w-[1140px] mx-auto px-4">
+          {/* Sleek Compact MarTech Stack Dock */}
+          <div className="rounded-[28px] bg-white border border-[#ebebeb] p-6 sm:p-8 mb-20 shadow-2xs">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#ebebeb]">
+              <div>
+                <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-[#4353FF] mb-1">
+                  Integrated With Your Growth Stack
+                </span>
+                <h2 className="font-soro-display text-[24px] sm:text-[30px] leading-[1.2] tracking-normal !font-normal text-black">
+                  Our Core MarTech &amp; Conversion Stack
+                </h2>
+              </div>
+
+              <div className="inline-flex flex-wrap items-center gap-1.5 bg-[#fafafa] border border-[#ebebeb] p-1 rounded-full self-start lg:self-auto">
+                {[
+                  { id: "all", label: "All Tools" },
+                  { id: "web", label: "Websites & Stores" },
+                  { id: "seo", label: "SEO & AI Search" },
+                  { id: "ads", label: "Paid Ads" },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setStackFilter(tab.id as "all" | "web" | "seo" | "ads")}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${stackFilter === tab.id
+                      ? "bg-[#4353FF] text-white"
+                      : "text-[#777777] hover:text-black"
+                      }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              {visibleStack.map((item) => (
+                <div
+                  key={item.name}
+                  className="rounded-2xl bg-[#fafafa] border border-[#ebebeb] px-4 py-3.5 flex items-center justify-between gap-3 hover:border-[#4353FF]/40 transition-colors"
+                >
+                  <div className="min-w-0">
+                    <span
+                      className={`inline-block text-[9.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-1 ${item.badgeClass}`}
+                    >
+                      {item.category}
+                    </span>
+                    <div className="font-soro-display text-[15px] !font-normal text-black truncate">
+                      {item.name}
+                    </div>
+                  </div>
+                  <span className="w-2 h-2 rounded-full bg-[#10B981] flex-shrink-0" title="Ready" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Asymmetric 2-Column Editorial Split: Why Choose Us */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#4353FF] mb-3">
+                Why Choose Us
+              </span>
+              <h2 className="font-soro-display text-[32px] sm:text-[38px] md:text-[42px] leading-[1.18] !font-normal text-black mb-4">
+                Why businesses choose ChyWeb Digital
+              </h2>
+              <p className="text-[16px] sm:text-[18px] text-[#777777] leading-relaxed mb-7">
+                Plenty of agencies can build a website or run an ad. Here&apos;s what sets us apart — and why founders stay with us long term.
+              </p>
+              <a
+                href={getWhatsAppUrl(
+                  "Hello David, I'd like to book a free strategy call with ChyWeb Digital."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="soro-primary-pill inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-white font-semibold text-sm hover:scale-[1.02] transition-transform"
+              >
+                <span>Book Free Strategy Call</span>
+                <ArrowRight size={15} />
+              </a>
+            </div>
+
+            <div className="lg:col-span-7 bg-white border border-[#ebebeb] rounded-[28px] divide-y divide-[#ebebeb] overflow-hidden shadow-2xs">
+              {WHY_CHOOSE_US.map((item, idx) => {
+                const dotColors = [
+                  "bg-[#4353FF]",
+                  "bg-[#10B981]",
+                  "bg-[#0EA5E9]",
+                  "bg-[#7C3AED]",
+                  "bg-[#F59E0B]",
+                  "bg-[#4353FF]",
+                ];
+                return (
+                  <div
+                    key={item.title}
+                    className="p-6 sm:p-7 flex items-start gap-4 sm:gap-5 hover:bg-[#fafafa] transition-colors"
+                  >
+                    <div className="flex flex-col items-center gap-1.5 pt-1 flex-shrink-0">
+                      <span className="text-[11px] font-bold font-mono text-[#94A3B8]">
+                        0{idx + 1}
+                      </span>
+                      <span className={`w-2 h-2 rounded-full ${dotColors[idx % dotColors.length]}`} />
+                    </div>
+                    <div>
+                      <h3 className="font-soro-display text-[20px] sm:text-[22px] leading-[1.22] !font-normal text-black mb-1.5">
+                        {item.title}
+                      </h3>
+                      <p className="text-[14.5px] sm:text-[15px] text-[#777777] leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          SECTION 11: FAQ ("Frequently asked questions")
+      ================================================================ */}
+      <section id="faq" className="py-20 md:py-24 bg-white border-b border-[#ebebeb]">
         <div className="max-w-[960px] mx-auto px-4">
           <div className="mb-10">
-            <span className="inline-block text-xs font-extrabold uppercase tracking-widest text-[#2258FF] mb-2">
+            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#4353FF] mb-2">
               FAQ
             </span>
-            <h2 className="text-[30px] md:text-[42px] leading-[1.15] tracking-[-0.03em] font-bold text-[#0b0f19]">
+            <h2 className="font-soro-display text-[32px] sm:text-[38px] md:text-[44px] leading-[1.22] tracking-normal !font-normal text-black">
               Frequently asked questions
             </h2>
           </div>
 
-          <div className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden divide-y divide-[#E2E8F0]">
+          <div className="bg-white border border-[#ebebeb] rounded-[24px] overflow-hidden divide-y divide-[#ebebeb]">
             {FAQS.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -1345,13 +2006,12 @@ export default function HomePageClient() {
                     className="w-full flex items-center justify-between gap-6 px-6 sm:px-8 py-6 text-left hover:bg-[#fafafa] transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
-                    <span className="text-base sm:text-lg font-bold text-black">
+                    <span className="font-soro-display text-lg sm:text-xl !font-normal text-black">
                       {faq.question}
                     </span>
                     <span
-                      className={`flex-shrink-0 w-6 h-6 flex items-center justify-center text-black transition-transform duration-300 ${
-                        isOpen ? "rotate-45" : ""
-                      }`}
+                      className={`flex-shrink-0 w-6 h-6 flex items-center justify-center text-[#4353FF] transition-transform duration-300 ${isOpen ? "rotate-45" : ""
+                        }`}
                     >
                       <Plus size={20} />
                     </span>
@@ -1366,7 +2026,7 @@ export default function HomePageClient() {
                         transition={{ duration: 0.25, ease: "easeInOut" }}
                         className="overflow-hidden"
                       >
-                        <div className="px-6 sm:px-8 pt-1 pb-6 text-sm sm:text-base text-[#666] leading-relaxed">
+                        <div className="px-6 sm:px-8 pt-1 pb-6 text-base text-[#777777] leading-relaxed">
                           {faq.answer}
                         </div>
                       </motion.div>
@@ -1380,73 +2040,78 @@ export default function HomePageClient() {
       </section>
 
       {/* ================================================================
-          SECTION 10: BOTTOM STRATEGY CALL CARD (Oko David Portrait + CTA)
+          SECTION 11.5: KINETIC SCROLL STATEMENT BAND
       ================================================================ */}
-      <section className="py-20 md:py-24 bg-white">
+      <GrowthScrollStatement />
+
+      {/* ================================================================
+          SECTION 12: WAB-STYLE SELECTIVE QUALIFICATION & SORO FINALE CTA
+      ================================================================ */}
+      <section className="py-20 md:py-28 bg-white">
         <div className="max-w-[1060px] mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
-            className="rounded-3xl bg-gradient-to-br from-[#312E60] via-[#3A357A] to-[#4338CA] text-white p-7 sm:p-10 md:p-14 relative overflow-hidden shadow-2xl"
+            className="rounded-[32px] bg-[#fafafa] text-black p-8 sm:p-12 md:p-16 relative overflow-hidden border border-[#ebebeb] shadow-[0_24px_60px_-15px_rgba(15,23,42,0.06)]"
           >
-            <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#06D6A0]/25 rounded-full blur-[110px] pointer-events-none" />
-            <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-[#2258FF]/30 rounded-full blur-[110px] pointer-events-none" />
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-              {/* Left: Oko David Portrait */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
               <div className="lg:col-span-4 flex flex-col items-center text-center">
-                <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-2 border-[#D9FF3F] shadow-xl mb-4">
+                <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-[3px] border-[#4353FF] shadow-lg mb-4 bg-white">
                   <Image
                     src="/images/oko-david-headshot.webp"
                     alt="Oko David — Lead SEO & AI Search Strategist"
                     fill
+                    unoptimized
+                    sizes="(max-width: 640px) 144px, 176px"
+                    loading="eager"
                     className="object-cover object-top"
                   />
                 </div>
-                <div className="text-base font-bold text-white">Oko David</div>
-                <div className="text-xs text-white/80">
+                <div className="font-soro-display text-xl !font-normal text-black">
+                  Oko David
+                </div>
+                <div className="text-xs text-[#777777] font-medium">
                   Lead SEO &amp; AI Search Strategist
                 </div>
               </div>
 
-              {/* Right: Strategy Call Close */}
-              <div className="lg:col-span-8">
-                <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#D9FF3F] mb-3">
+              <div className="lg:col-span-8 text-center lg:text-left">
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#4353FF] mb-3">
                   <Calendar size={14} />
-                  <span>Free Audit &amp; Strategy Call</span>
+                  <span>Free 30-Minute Strategy Call</span>
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.02em] !text-white leading-tight mb-4">
-                  Book Your Free 30-Minute Strategy Call
+                <h2 className="font-soro-display text-[36px] sm:text-[46px] md:text-[52px] leading-[1.1] tracking-normal !font-normal text-black mb-4">
+                  Are you ready to <span className="text-[#4353FF]">boost leads &amp; sales?</span>
                 </h2>
-                <p className="text-base text-white/85 leading-relaxed mb-6">
-                  Let&apos;s look at your website, your competitors, and your biggest opportunities. You&apos;ll leave knowing exactly what it takes to get found on Google, recommended by AI, and turned into paying customers.
+                <p className="text-[17px] sm:text-[19px] text-[#777777] leading-relaxed mb-6">
+                  We partner with serious businesses ready to invest in a website, SEO system, and Paid Meta Ads funnel that delivers ROI far beyond the package cost. Let&apos;s audit your competitors and map out your next 90 days.
                 </p>
 
-                <div className="flex flex-wrap gap-3 mb-8 text-xs">
-                  <div className="bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 flex items-center gap-2">
-                    <Clock size={14} className="text-[#06D6A0]" />
-                    <span className="text-white/95 font-medium">30 Mins on Google Meet</span>
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-8 text-xs">
+                  <div className="bg-white border border-[#ebebeb] rounded-full px-4 py-2 flex items-center gap-2">
+                    <Clock size={14} className="text-[#059669]" />
+                    <span className="text-black font-medium">30 Mins on Google Meet</span>
                   </div>
-                  <div className="bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 flex items-center gap-2">
-                    <Globe size={14} className="text-[#06D6A0]" />
-                    <span className="text-white/95 font-medium">Live Competitor Check</span>
+                  <div className="bg-white border border-[#ebebeb] rounded-full px-4 py-2 flex items-center gap-2">
+                    <Globe size={14} className="text-[#4353FF]" />
+                    <span className="text-black font-medium">Live Competitor Check</span>
                   </div>
-                  <div className="bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 flex items-center gap-2">
-                    <ShieldCheck size={14} className="text-[#06D6A0]" />
-                    <span className="text-white/95 font-medium">No Pressure, No Obligation</span>
+                  <div className="bg-white border border-[#ebebeb] rounded-full px-4 py-2 flex items-center gap-2">
+                    <ShieldCheck size={14} className="text-[#059669]" />
+                    <span className="text-black font-medium">Zero Obligation Audit</span>
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
                   <a
                     href={getWhatsAppUrl(
                       "Hello David, I want to book my free 30-minute strategy call with ChyWeb Digital."
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-[#2258FF] via-[#4F46E5] to-[#2258FF] animate-soro-shine text-white font-bold text-sm sm:text-base shadow-[0_12px_32px_rgba(34,88,255,0.45)] hover:scale-[1.02] transition-transform"
+                    className="soro-primary-pill inline-flex items-center justify-center gap-2.5 px-10 sm:px-12 py-4 rounded-full text-white font-semibold text-[17px] hover:scale-[1.02] transition-transform"
                   >
                     <MessageCircle size={18} />
                     <span>Book My Free Strategy Call</span>
@@ -1455,9 +2120,9 @@ export default function HomePageClient() {
 
                   <a
                     href="tel:+2349067623555"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white/12 hover:bg-white/20 text-white border border-white/25 font-bold text-sm transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white hover:bg-[#EEF0FF] text-black border border-[#ebebeb] hover:border-[#4353FF] font-semibold text-sm transition-colors"
                   >
-                    <Phone size={15} className="text-[#D9FF3F]" />
+                    <Phone size={15} className="text-[#4353FF]" />
                     <span>0906 762 3555</span>
                   </a>
                 </div>
@@ -1468,31 +2133,41 @@ export default function HomePageClient() {
       </section>
 
       {/* ================================================================
-          MOBILE STICKY WHATSAPP BAR
+          MOBILE STICKY WHATSAPP BAR (Appears only after scrolling past Hero)
       ================================================================ */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 p-3 bg-white/95 backdrop-blur-xl border-t border-[#E2E8F0] shadow-[0_-8px_30px_rgba(0,0,0,0.08)] md:hidden">
-        <a
-          href={getWhatsAppUrl(
-            "Hello David, I'd like to book my free 30-minute strategy call with ChyWeb Digital."
-          )}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full py-3.5 px-5 rounded-full bg-gradient-to-r from-[#312E60] to-[#4338CA] text-white font-semibold text-xs shadow-md flex items-center justify-between"
-        >
-          <div className="flex items-center gap-2.5">
-            <MessageCircle size={17} className="text-[#D9FF3F]" />
-            <div className="text-left">
-              <span className="block text-[10px] text-[#D9FF3F] uppercase tracking-wider font-bold">
-                Free 30-Min Google Meet
-              </span>
-              <span className="text-xs font-bold text-white">
-                Book My Free Strategy Call
-              </span>
-            </div>
-          </div>
-          <ArrowRight size={16} />
-        </a>
-      </div>
+      <AnimatePresence>
+        {showStickyBar && (
+          <motion.div
+            initial={{ y: 90, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 90, opacity: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="fixed bottom-0 left-0 right-0 z-40 p-3 bg-white/95 backdrop-blur-xl border-t border-[#E5E7EB] shadow-[0_-8px_30px_rgba(0,0,0,0.08)] md:hidden"
+          >
+            <a
+              href={getWhatsAppUrl(
+                "Hello David, I'd like to book my free 30-minute strategy call with ChyWeb Digital."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-3.5 px-5 rounded-full bg-[#4353FF] text-white font-semibold text-xs shadow-md flex items-center justify-between"
+            >
+              <div className="flex items-center gap-2.5">
+                <MessageCircle size={17} className="text-white" />
+                <div className="text-left">
+                  <span className="block text-[10px] text-white/80 uppercase tracking-wider font-bold">
+                    Free 30-Min Google Meet
+                  </span>
+                  <span className="text-xs font-bold text-white">
+                    Book My Free Strategy Call
+                  </span>
+                </div>
+              </div>
+              <ArrowRight size={16} />
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

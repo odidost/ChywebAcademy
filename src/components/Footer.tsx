@@ -11,31 +11,52 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 mb-16 relative z-10">
         {/* Brand Column */}
         <div className="flex flex-col gap-5 lg:col-span-2">
-          <Link href="/" className="flex items-center group w-fit">
-            <Image
-              src="/logo.png"
-              alt="Chyweb Academy Logo"
-              width={144}
-              height={96}
-              loading="lazy"
-              className="h-24 w-auto object-contain brightness-0 invert"
-            />
+          <Link href="/" className="flex items-center gap-3 group w-fit">
+            <div className="w-10 h-10 rounded-xl overflow-hidden border border-white/15 bg-[#041E4E] flex-shrink-0 group-hover:scale-105 transition-transform">
+              <Image
+                src="/images/chyweb-mark.webp"
+                alt="ChyWeb Digital Logo"
+                width={40}
+                height={40}
+                unoptimized
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="flex flex-col leading-none">
+              <span className="font-soro-display text-[21px] tracking-tight text-white">
+                ChyWeb <span className="text-[#818CF8]">Digital</span>
+              </span>
+              <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400 mt-1">
+                Agency &amp; Academy
+              </span>
+            </div>
           </Link>
           <p className="text-slate-300 text-sm leading-relaxed max-w-sm font-sans">
             Specialist Digital Marketing, SEO & Web Development for Real Estate Developers, Healthcare Facilities, Hospitality & High-Growth Brands in Nigeria.
           </p>
-          <div className="flex gap-4 items-center mt-2">
-            {/* Inline SVG Facebook */}
-            <a href="#" className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:bg-brand-emerald hover:border-brand-emerald hover:text-white transition-all duration-300">
+          <div className="flex gap-3 items-center mt-2">
+            {/* ChyWeb Digital Facebook */}
+            <a
+              href="https://web.facebook.com/profile.php?id=61587223290026"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="ChyWeb Digital on Facebook"
+              className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:bg-[#4353FF] hover:border-[#4353FF] hover:text-white transition-all duration-300"
+            >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
               </svg>
             </a>
-            {/* Inline SVG LinkedIn */}
-            <a href="#" className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:bg-brand-emerald hover:border-brand-emerald hover:text-white transition-all duration-300">
-              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-              </svg>
+            {/* AI Tools Haven Partner Link */}
+            <a
+              href="https://aitoolshaven.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="AI Tools Haven"
+              className="px-3 h-9 rounded-xl bg-white/5 border border-white/10 inline-flex items-center text-[11px] font-semibold text-slate-300 hover:bg-[#4353FF] hover:border-[#4353FF] hover:text-white transition-all duration-300"
+            >
+              AIToolsHaven.com →
             </a>
           </div>
           <div className="mt-6">

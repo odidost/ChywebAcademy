@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -14,7 +14,7 @@ import {
   X,
   ZoomIn,
 } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 
 const WHATSAPP_NUMBER = "2349067623555";
 
@@ -293,6 +293,8 @@ const SYSTEMS: SystemItem[] = [
 ];
 
 export default function AutomatedRevenueSystems() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { amount: 0.2 });
   const [intentFilter, setIntentFilter] = useState<"all" | "ads" | "seo" | "web">("all");
   const [activeId, setActiveId] = useState<string>("marsan");
   const [userInteracted, setUserInteracted] = useState(false);
@@ -301,9 +303,9 @@ export default function AutomatedRevenueSystems() {
   const [activeProofIdx, setActiveProofIdx] = useState(0);
   const [lightbox, setLightbox] = useState<ProofImage | null>(null);
 
-  // Gentle auto-preview across verified proof tabs until visitor interacts
+  // Gentle auto-preview across verified proof tabs only while section is in view
   useEffect(() => {
-    if (userInteracted || isHovering || lightbox || businessInput.trim() !== "") return;
+    if (!isInView || userInteracted || isHovering || lightbox || businessInput.trim() !== "") return;
     const timer = setInterval(() => {
       setActiveId((prev) => {
         const idx = AUTO_PREVIEW_IDS.indexOf(prev);
@@ -313,7 +315,7 @@ export default function AutomatedRevenueSystems() {
       setActiveProofIdx(0);
     }, 5500);
     return () => clearInterval(timer);
-  }, [userInteracted, isHovering, lightbox, businessInput]);
+  }, [isInView, userInteracted, isHovering, lightbox, businessInput]);
 
   const filteredSystems =
     intentFilter === "all" ? SYSTEMS : SYSTEMS.filter((s) => s.category === intentFilter);
@@ -344,12 +346,13 @@ export default function AutomatedRevenueSystems() {
 
   return (
     <section
+      ref={sectionRef}
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
-      className="py-20 md:py-24 bg-[#F4F6FF] border-b border-[#E2E8F0]"
+      className="py-20 md:py-24 bg-white border-b border-[#E5E7EB]"
     >
       <div className="max-w-[1160px] mx-auto px-4">
-        {/* TITLE BLOCK (Wab Digital structure + ChyWeb Option 1 clarity) */}
+        {/* TITLE BLOCK */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -357,31 +360,31 @@ export default function AutomatedRevenueSystems() {
           transition={{ duration: 0.55 }}
           className="max-w-[780px] mx-auto text-center mb-10"
         >
-          <span className="inline-block text-xs font-extrabold uppercase tracking-widest text-[#2258FF] mb-2.5">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#4353FF] mb-3">
             A Preview of Our Automated Client Revenue Systems
           </span>
-          <h2 className="text-[30px] sm:text-[42px] leading-[1.15] tracking-[-0.03em] font-bold text-[#0b0f19] mb-3.5">
+          <h2 className="font-soro-display text-[32px] sm:text-[38px] md:text-[44px] leading-[1.22] tracking-normal !font-normal text-black mb-4">
             See the Marketing Systems We Build for Your Business
           </h2>
-          <p className="text-sm sm:text-base text-[#4a5565] leading-relaxed">
+          <p className="text-[17px] sm:text-[20px] leading-[1.45] text-[#777777] font-normal">
             We don&apos;t just sell static websites. We build integrated marketing machines—from Dental, Spa, and Hospitality booking sites to Google SEO and Paid Meta Ads funnels—that turn searches and clicks into booked revenue.
           </p>
         </motion.div>
 
-        {/* Upgrade #4: INTENT-GROUPED SELECTOR BAR */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-6 shadow-xs mb-8 space-y-4">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
+        {/* INTENT-GROUPED SELECTOR BAR */}
+        <div className="bg-[#F7F8FC] rounded-2xl border border-[#E5E7EB] p-4 sm:p-6 shadow-2xs mb-8 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-[#E5E7EB]">
             <div>
-              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0b0f19]">
-                <span className="w-2 h-2 rounded-full bg-[#06D6A0] animate-pulse" />
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0F172A]">
+                <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
                 <span>Filter by What Your Business Needs Now</span>
                 {!userInteracted && (
-                  <span className="px-2 py-0.5 rounded-full bg-[#F4F6FF] text-[#2258FF] text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded-full bg-[#EEF0FF] text-[#4353FF] text-[10px] font-bold">
                     Auto-Previewing Proof
                   </span>
                 )}
               </div>
-              <p className="text-xs text-[#64748b] mt-0.5">
+              <p className="text-xs text-[#64748B] mt-0.5">
                 Pick a goal below or inspect any built website &amp; campaign dashboard.
               </p>
             </div>
@@ -396,8 +399,8 @@ export default function AutomatedRevenueSystems() {
                     onClick={() => handleSelectIntent(f.id)}
                     className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                       isSelected
-                        ? "bg-[#2258FF] text-white shadow-2xs"
-                        : "bg-[#F4F6FF] hover:bg-[#E8ECFF] text-[#4a5565]"
+                        ? "bg-[#4353FF] text-white shadow-2xs"
+                        : "bg-white hover:bg-[#EEF0FF] text-[#475569] border border-[#E5E7EB]"
                     }`}
                   >
                     {f.label}
@@ -417,8 +420,8 @@ export default function AutomatedRevenueSystems() {
                   onClick={() => handleSelectTab(sys.id)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                     isOn
-                      ? "bg-gradient-to-r from-[#312E60] to-[#4338CA] text-[#D9FF3F] shadow-sm"
-                      : "bg-[#F4F6FF] hover:bg-[#E8ECFF] text-[#364153] border border-[#E2E8F0]"
+                      ? "bg-[#0F172A] text-white shadow-sm border border-[#0F172A]"
+                      : "bg-white hover:bg-[#EEF0FF] text-[#334155] border border-[#E5E7EB]"
                   }`}
                 >
                   <span>{sys.emoji}</span>
@@ -451,13 +454,13 @@ export default function AutomatedRevenueSystems() {
                     <span className="px-2.5 py-0.5 rounded-full bg-[#06D6A0]/15 text-[#047857] text-[11px] font-bold">
                       {activeSystem.timeframe}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#F4F6FF] text-[#2258FF] text-[11px] font-bold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#EEF0FF] text-[#4353FF] text-[11px] font-bold">
                       {activeSystem.industry}
                     </span>
                   </div>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0b0f19] tracking-tight mb-3">
+                <h3 className="font-soro-display text-[26px] sm:text-[32px] leading-[1.18] tracking-normal !font-normal text-black mb-3">
                   {activeSystem.outcomeMetric}
                 </h3>
 
@@ -487,13 +490,13 @@ export default function AutomatedRevenueSystems() {
 
                 {/* Package Price Anchor + 1-Field Micro-Capture + CTA */}
                 <div className="pt-5 border-t border-[#E2E8F0] space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#F4F6FF] border border-[#2258FF]/20">
-                    <span className="text-xs font-bold text-[#312E60]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#EEF0FF]/70 border border-[#4353FF]/20">
+                    <span className="text-xs font-bold text-[#0F172A]">
                       {activeSystem.packageAnchor}
                     </span>
                     <a
                       href="#pricing"
-                      className="text-xs font-extrabold text-[#2258FF] hover:underline whitespace-nowrap"
+                      className="text-xs font-extrabold text-[#4353FF] hover:underline whitespace-nowrap"
                     >
                       Compare Packages ↑
                     </a>
@@ -525,7 +528,7 @@ export default function AutomatedRevenueSystems() {
                         />
                         <button
                           type="submit"
-                          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#2258FF] via-[#4F46E5] to-[#2258FF] animate-soro-shine text-white font-bold text-sm shadow-[0_10px_28px_rgba(34,88,255,0.3)] hover:scale-[1.01] transition-transform cursor-pointer flex-shrink-0"
+                          className="soro-primary-pill inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-white font-semibold text-sm hover:scale-[1.01] transition-transform cursor-pointer flex-shrink-0"
                         >
                           <MessageCircle size={17} />
                           <span>
@@ -560,8 +563,8 @@ export default function AutomatedRevenueSystems() {
             {/* Backend Workflow Panel */}
             <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 sm:p-6 shadow-2xs">
               <div className="flex items-center justify-between gap-3 mb-4">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#312E60] text-[#D9FF3F] text-[10px] font-mono font-bold uppercase tracking-wider">
-                  <Sparkles size={11} />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F172A] text-white text-[10px] font-mono font-bold uppercase tracking-wider">
+                  <Sparkles size={11} className="text-[#818CF8]" />
                   <span>System Backend Workflow</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#059669]">
@@ -573,10 +576,10 @@ export default function AutomatedRevenueSystems() {
               <div className="flex flex-wrap items-center gap-2">
                 {activeSystem.workflow.map((node, idx) => {
                   const toneMap = {
-                    blue: "bg-[#2258FF] text-white",
-                    light: "bg-[#F4F6FF] text-[#0b0f19] border border-[#E2E8F0]",
-                    indigo: "bg-[#312E60] text-white",
-                    mint: "bg-[#06D6A0]/15 text-[#047857] border border-[#06D6A0]/40 font-bold",
+                    blue: "bg-[#4353FF] text-white",
+                    light: "bg-[#F7F8FC] text-[#0F172A] border border-[#E5E7EB]",
+                    indigo: "bg-[#0F172A] text-white",
+                    mint: "bg-[#ECFDF5] text-[#059669] border border-[#10B981]/30 font-bold",
                   };
                   return (
                     <div key={node.label} className="flex items-center gap-2">
@@ -586,7 +589,7 @@ export default function AutomatedRevenueSystems() {
                         {node.label}
                       </div>
                       {idx < activeSystem.workflow.length - 1 && (
-                        <span className="text-[#2258FF] font-bold text-sm">➔</span>
+                        <span className="text-[#4353FF] font-bold text-sm">➔</span>
                       )}
                     </div>
                   );
@@ -619,8 +622,8 @@ export default function AutomatedRevenueSystems() {
                               onClick={() => setActiveProofIdx(i)}
                               className={`px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-all ${
                                 activeProofIdx === i
-                                  ? "bg-[#312E60] text-[#D9FF3F]"
-                                  : "bg-[#F4F6FF] text-[#64748b] border border-[#E2E8F0]"
+                                  ? "bg-[#4353FF] text-white"
+                                  : "bg-[#F7F8FC] text-[#64748B] border border-[#E5E7EB]"
                               }`}
                             >
                               Proof {i + 1}
@@ -643,6 +646,8 @@ export default function AutomatedRevenueSystems() {
                             src={img.src}
                             alt={img.label}
                             fill
+                            sizes="(max-width: 1024px) 100vw, 560px"
+                            loading="eager"
                             className="object-contain p-1 group-hover:scale-[1.01] transition-transform duration-300"
                           />
                           <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0b0f19]/80 text-white text-[11px] font-semibold">
@@ -708,6 +713,7 @@ export default function AutomatedRevenueSystems() {
                         src={activeSystem.siteShowcase.imageSrc}
                         alt={activeSystem.siteShowcase.headline}
                         fill
+                        sizes="(max-width: 1024px) 100vw, 560px"
                         className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#120f2d]/90 via-[#120f2d]/35 to-transparent" />
@@ -745,29 +751,29 @@ export default function AutomatedRevenueSystems() {
         {/* BOTTOM STATS BANNER (Matching wabdigital.com .wce-stats) */}
         <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 shadow-2xs">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div className="md:border-r md:border-[#E2E8F0] pr-2">
-              <span className="block text-[10px] font-mono font-bold uppercase tracking-widest text-[#2258FF] mb-1.5">
+            <div className="md:border-r md:border-[#E5E7EB] pr-2">
+              <span className="block text-[10px] font-mono font-bold uppercase tracking-widest text-[#4353FF] mb-1.5">
                 Tracked Meta Reach
               </span>
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#0b0f19]">220,149+</span>
+              <span className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">220,149+</span>
             </div>
-            <div className="md:border-r md:border-[#E2E8F0] pr-2">
+            <div className="md:border-r md:border-[#E5E7EB] pr-2">
               <span className="block text-[10px] font-mono font-bold uppercase tracking-widest text-[#059669] mb-1.5">
                 90-Day Search Reach
               </span>
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#0b0f19]">1.88M+</span>
+              <span className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">1.88M+</span>
             </div>
-            <div className="md:border-r md:border-[#E2E8F0] pr-2">
-              <span className="block text-[10px] font-mono font-bold uppercase tracking-widest text-[#2258FF] mb-1.5">
+            <div className="md:border-r md:border-[#E5E7EB] pr-2">
+              <span className="block text-[10px] font-mono font-bold uppercase tracking-widest text-[#0284C7] mb-1.5">
                 Meta DM Conversations
               </span>
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#0b0f19]">1,522+</span>
+              <span className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">1,522+</span>
             </div>
             <div>
-              <span className="block text-[10px] font-mono font-bold uppercase tracking-widest text-[#059669] mb-1.5">
+              <span className="block text-[10px] font-mono font-bold uppercase tracking-widest text-[#7C3AED] mb-1.5">
                 Live Websites &amp; Systems
               </span>
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#0b0f19]">10+ Built</span>
+              <span className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">10+ Built</span>
             </div>
           </div>
         </div>

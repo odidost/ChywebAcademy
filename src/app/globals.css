@@ -21,21 +21,23 @@
   --foreground: #0b0f19;
 }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  scroll-behavior: smooth;
-  overflow-x: hidden;
-  position: relative;
-}
+@layer base {
+  body {
+    background-color: #ffffff;
+    color: var(--foreground);
+    font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    position: relative;
+  }
 
-/* Typography styles */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-plus-jakarta), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #0b0f19;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  /* Typography styles */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-plus-jakarta), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #0b0f19;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
 }
 
 /* Animations */
@@ -254,4 +256,30 @@ h1, h2, h3, h4, h5, h6 {
 
 .animate-soro-marquee:hover {
   animation-play-state: paused;
+}
+
+/* Soro typography & button polish */
+.font-soro-display {
+  font-family: var(--font-cal-sans), var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+}
+
+.soro-primary-pill {
+  background-image: linear-gradient(90deg, #4353ff 0%, #6370ff 50%, #4353ff 100%);
+  background-size: 200% 100%;
+  box-shadow: inset 0 0 10px 0 rgba(255, 255, 255, 0.55), 0 8px 24px 0 rgba(67, 83, 255, 0.36);
+  animation: soro-shine 4.2s ease-in-out infinite;
+}
+
+.soro-primary-pill:hover {
+  box-shadow: inset 0 0 12px 0 rgba(255, 255, 255, 0.72), 0 12px 30px 0 rgba(67, 83, 255, 0.48);
+}
+
+@keyframes soro-pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+.animate-soro-ring {
+  animation: soro-pulse-ring 3s ease-in-out infinite;
 }
