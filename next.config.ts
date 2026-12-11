@@ -68,6 +68,16 @@ const nextConfig: NextConfig = {
         destination: "/web-design-agency-lagos-nigeria",
         permanent: true,
       },
+      {
+        source: "/web-design",
+        destination: "/web-design-training-lagos-nigeria",
+        permanent: true,
+      },
+      {
+        source: "/seo-training",
+        destination: "/seo-training-lagos-nigeria",
+        permanent: true,
+      },
     ];
   },
 };

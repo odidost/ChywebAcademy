@@ -1294,7 +1294,7 @@ export default function HotelSeoAgencyClient() {
               <span>Book a Free SEO Audit →</span>
             </button>
             <Link
-              href="/seo-training"
+              href="/seo-training-lagos-nigeria"
               className="w-full sm:w-auto px-7 py-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition-all flex items-center justify-center gap-2"
             >
               <span>Explore SEO Training in Nigeria →</span>

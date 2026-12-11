@@ -93,14 +93,14 @@ export default function Header() {
     {
       name: "SEO Training",
       desc: "Google rankings & AI search SEO",
-      href: "/seo-training",
+      href: "/seo-training-lagos-nigeria",
       duration: "5 wks",
     },
     {
       name: "Web Design Training",
       desc: "WordPress & conversion websites",
-      href: "/web-design",
-      duration: "6 wks",
+      href: "/web-design-training-lagos-nigeria",
+      duration: "10 wks",
     },
     {
       name: "AI & Productivity",

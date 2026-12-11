@@ -1580,7 +1580,7 @@ export default function EcommerceSeoAgencyClient() {
               digital marketing training in Nigeria
             </a>{" "}
             covers the same fundamentals, or go deeper specifically on the technical side through our{" "}
-            <Link href="/seo-training" className="text-[#2258FF] font-bold underline hover:text-[#1040e6]">
+            <Link href="/seo-training-lagos-nigeria" className="text-[#2258FF] font-bold underline hover:text-[#1040e6]">
               SEO training in Nigeria
             </Link>{" "}
             program.
@@ -1594,7 +1594,7 @@ export default function EcommerceSeoAgencyClient() {
               <span>Book a Free SEO Audit →</span>
             </button>
             <Link
-              href="/seo-training"
+              href="/seo-training-lagos-nigeria"
               className="w-full sm:w-auto px-7 py-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition-all flex items-center justify-center gap-2"
             >
               <span>Explore SEO Training in Nigeria →</span>

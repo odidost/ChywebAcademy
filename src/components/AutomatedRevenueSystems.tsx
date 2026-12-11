@@ -397,11 +397,10 @@ export default function AutomatedRevenueSystems() {
                     key={f.id}
                     type="button"
                     onClick={() => handleSelectIntent(f.id)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                      isSelected
-                        ? "bg-[#4353FF] text-white shadow-2xs"
-                        : "bg-white hover:bg-[#EEF0FF] text-[#475569] border border-[#E5E7EB]"
-                    }`}
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${isSelected
+                      ? "bg-[#4353FF] text-white shadow-2xs"
+                      : "bg-white hover:bg-[#EEF0FF] text-[#475569] border border-[#E5E7EB]"
+                      }`}
                   >
                     {f.label}
                   </button>
@@ -418,11 +417,10 @@ export default function AutomatedRevenueSystems() {
                   key={sys.id}
                   type="button"
                   onClick={() => handleSelectTab(sys.id)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
-                    isOn
-                      ? "bg-[#0F172A] text-white shadow-sm border border-[#0F172A]"
-                      : "bg-white hover:bg-[#EEF0FF] text-[#334155] border border-[#E5E7EB]"
-                  }`}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${isOn
+                    ? "bg-[#0F172A] text-white shadow-sm border border-[#0F172A]"
+                    : "bg-white hover:bg-[#EEF0FF] text-[#334155] border border-[#E5E7EB]"
+                    }`}
                 >
                   <span>{sys.emoji}</span>
                   <span>{sys.tabLabel}</span>
@@ -620,11 +618,10 @@ export default function AutomatedRevenueSystems() {
                               key={img.src}
                               type="button"
                               onClick={() => setActiveProofIdx(i)}
-                              className={`px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-all ${
-                                activeProofIdx === i
-                                  ? "bg-[#4353FF] text-white"
-                                  : "bg-[#F7F8FC] text-[#64748B] border border-[#E5E7EB]"
-                              }`}
+                              className={`px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-all ${activeProofIdx === i
+                                ? "bg-[#4353FF] text-white"
+                                : "bg-[#F7F8FC] text-[#64748B] border border-[#E5E7EB]"
+                                }`}
                             >
                               Proof {i + 1}
                             </button>

@@ -9,17 +9,17 @@ export default function CoursesPage() {
     {
       name: "SEO Training",
       desc: "Rank on search engines and optimize content for AI search queries (GEO/AEO).",
-      href: "/seo-training",
+      href: "/seo-training-lagos-nigeria",
       icon: <Award className="text-brand-emerald" size={24} />,
       duration: "5 Weeks",
-      price: "₦100,000",
+      price: "From ₦25,000",
     },
     {
       name: "Web Design Training",
       desc: "Build stunning, modern WordPress websites from scratch with Elementor Pro.",
-      href: "/web-design",
+      href: "/web-design-training-lagos-nigeria",
       icon: <Monitor className="text-brand-emerald" size={24} />,
-      duration: "6 Weeks",
+      duration: "10 Weeks",
       price: "₦120,000",
     },
     {

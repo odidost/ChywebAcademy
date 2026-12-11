@@ -71,13 +71,13 @@ export default function Footer() {
           <h4 className="text-white font-bold mb-6 text-xs uppercase tracking-wider font-sans">Programs</h4>
           <ul className="flex flex-col gap-3.5">
             <li>
-              <Link href="/seo-training" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/seo-training-lagos-nigeria" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 SEO Training
               </Link>
             </li>
             <li>
-              <Link href="/web-design" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
+              <Link href="/web-design-training-lagos-nigeria" prefetch={false} className="text-slate-400 text-sm hover:text-white transition-colors font-medium flex items-center gap-1 group">
                 <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 text-brand-emerald" />
                 Web Design
               </Link>
