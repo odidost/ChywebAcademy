@@ -5,10 +5,10 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
 
-  // Cache optimized images for 1 year to avoid repeat transformations
+  // Local assets in public/images are pre-optimized WebP/JPEG; bypass Vercel
+  // /_next/image transformations to avoid monthly quota exhaustion and serve directly from Edge CDN.
   images: {
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 31536000,
+    unoptimized: true,
   },
 
   // Performance optimizations
@@ -61,6 +61,11 @@ const nextConfig: NextConfig = {
       {
         source: "/blog/seo-for-healthcare-in-nigeria",
         destination: "/seo-for-healthcare-nigeria",
+        permanent: true,
+      },
+      {
+        source: "/web-design-agency-nigeria",
+        destination: "/web-design-agency-lagos-nigeria",
         permanent: true,
       },
     ];

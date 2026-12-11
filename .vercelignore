@@ -3,6 +3,8 @@
 /.next
 /node_modules
 *.tsbuildinfo
+*.pptx
+~$*
 .vscode
 npm-debug.log*
 yarn-debug.log*

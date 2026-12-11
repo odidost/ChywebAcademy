@@ -43,7 +43,7 @@ export default function Header() {
     {
       name: "Web Design & Stores",
       desc: "Conversion websites & Paystack stores",
-      href: "/#services",
+      href: "/web-design-agency-lagos-nigeria",
       meta: "From ₦350k",
     },
     {

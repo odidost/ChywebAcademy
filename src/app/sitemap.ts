@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/student-work',
     '/success-stories',
     '/web-design',
+    '/web-design-agency-lagos-nigeria',
     '/hospitality-digital-marketing-agency-nigeria',
     '/hospitality-web-designer-nigeria',
     '/hotel-digital-marketing-agency-nigeria',
