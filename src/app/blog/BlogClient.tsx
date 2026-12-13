@@ -19,80 +19,17 @@ import {
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { CHYWEB_LOCATION } from "@/lib/location";
+import {
+  classifyPost,
+  type AudienceFilter,
+  type BlogSummary,
+  type TopicCategory,
+} from "@/lib/blog";
+import EditorialPostCard from "@/components/EditorialPostCard";
 
-export interface BlogSummary {
-  id: string;
-  slug: string;
-  title: string;
-  excerpt?: string | null;
-  featured_image?: string | null;
-  published_at: string;
-  content?: string | null;
-  readTimeMins?: number;
-}
-
-type AudienceFilter = "all" | "agency" | "academy";
-type TopicCategory =
-  | "All"
-  | "SEO & AI Search"
-  | "Web Design & Dev"
-  | "AI & Productivity"
-  | "Paid Ads & Growth";
+export type { BlogSummary };
 
 const POSTS_PER_PAGE = 6;
-
-function classifyPost(post: BlogSummary): {
-  topic: Exclude<TopicCategory, "All">;
-  audience: Exclude<AudienceFilter, "all">;
-} {
-  const titleLower = post.title.toLowerCase();
-  const haystack = `${post.title} ${post.slug} ${post.excerpt || ""}`.toLowerCase();
-
-  let topic: Exclude<TopicCategory, "All"> = "Paid Ads & Growth";
-  if (/\b(seo|aeo|geo|search engine)\b/.test(titleLower)) {
-    topic = "SEO & AI Search";
-  } else if (
-    /\b(ai tools?|chatgpt|claude|gemini|prompt|antigravity|productivity)\b/.test(
-      titleLower
-    )
-  ) {
-    topic = "AI & Productivity";
-  } else if (
-    /\b(web design|web designers?|domains?|hosting|wordpress|elementor|website|landing page|nextjs|supabase|vercel)\b/.test(
-      titleLower
-    )
-  ) {
-    topic = "Web Design & Dev";
-  } else if (
-    /\b(seo|aeo|geo|search|google|maps|rank|sitemap|backlink|keyword|console)\b/.test(
-      haystack
-    )
-  ) {
-    topic = "SEO & AI Search";
-  } else if (
-    /\b(web design|web designers?|website|wordpress|elementor|ecommerce|woo|landing page|nextjs|html|css|supabase|vercel|domains?|hosting)\b/.test(
-      haystack
-    )
-  ) {
-    topic = "Web Design & Dev";
-  } else if (
-    /\b(ai tools?|chatgpt|claude|gemini|prompt|automation|antigravity|productivity)\b/.test(
-      haystack
-    )
-  ) {
-    topic = "AI & Productivity";
-  }
-
-  const isAcademy =
-    /\b(cost|learn|training|course|beginner|skill|career|freelance|tutorial|how much|earn|first web design client|first thing|student|cohort)\b/.test(
-      haystack
-    );
-  const audience: Exclude<AudienceFilter, "all"> = isAcademy
-    ? "academy"
-    : "agency";
-
-  return { topic, audience };
-}
 
 export default function BlogClient({
   initialPosts = [],
@@ -487,7 +424,7 @@ export default function BlogClient({
         ) : (
           <>
             {currentArticles.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
                 {currentArticles.map((art, idx) => (
                   <motion.article
                     key={art.id || idx}
@@ -495,59 +432,19 @@ export default function BlogClient({
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.35, delay: (idx % 3) * 0.05 }}
-                    className="group rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden shadow-[0_14px_34px_-18px_rgba(11,15,25,0.1)] hover:border-[#4353FF]/45 hover:-translate-y-1 transition-all flex flex-col"
+                    className="group rounded-[20px] border border-[#E2E8F0]/90 bg-white overflow-hidden shadow-[0_10px_28px_-16px_rgba(11,15,25,0.12)] hover:shadow-[0_22px_44px_-18px_rgba(67,83,255,0.24)] hover:border-[#4353FF]/45 hover:-translate-y-1 transition-all duration-300 flex flex-col"
                   >
-                    <Link
-                      href={`/blog/${art.slug}`}
-                      prefetch={false}
-                      className="relative aspect-[16/10] w-full bg-[#0B0F19] overflow-hidden border-b border-[#E2E8F0] block"
-                    >
-                      {art.featured_image ? (
-                        <img
-                          src={art.featured_image}
-                          alt={art.title}
-                          loading="lazy"
-                          className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center p-5 text-center bg-gradient-to-br from-[#0B0F19] to-[#27367A] text-white">
-                          <span className="text-xs font-bold text-[#C7D2FE] line-clamp-2">
-                            {art.title}
-                          </span>
-                        </div>
-                      )}
-                      <span
-                        className={`top-3 left-3 absolute rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider backdrop-blur-md border ${art.audience === "academy"
-                          ? "bg-[#059669]/90 border-white/20 text-white"
-                          : "bg-[#0B0F19]/85 border-white/15 text-white"
-                          }`}
-                      >
-                        {art.audience === "academy" ? "Academy" : "Agency"}
-                      </span>
-                    </Link>
-
-                    <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-                      <div>
-                        <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#4353FF] mb-1.5">
-                          {art.topic}
-                        </div>
-                        <h3 className="text-base sm:text-[17px] font-extrabold text-[#0B0F19] leading-snug mb-2 group-hover:text-[#4353FF] transition-colors line-clamp-2">
-                          <Link href={`/blog/${art.slug}`} prefetch={false}>
-                            {art.title}
-                          </Link>
-                        </h3>
-                        <p className="text-xs sm:text-sm text-[#475569] leading-relaxed line-clamp-3 mb-5">
-                          {art.desc}
-                        </p>
-                      </div>
-
-                      <div className="pt-3.5 border-t border-[#F1F5F9] flex items-center justify-between text-[11px] text-[#64748B] font-medium">
-                        <span>{art.author}</span>
-                        <span>
-                          {art.date} · {art.readTime}
-                        </span>
-                      </div>
-                    </div>
+                    <EditorialPostCard
+                      slug={art.slug}
+                      title={art.title}
+                      desc={art.desc}
+                      featuredImage={art.featured_image}
+                      topic={art.topic}
+                      audience={art.audience}
+                      author={art.author}
+                      date={art.date}
+                      readTime={art.readTime}
+                    />
                   </motion.article>
                 ))}
               </div>

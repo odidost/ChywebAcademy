@@ -39,6 +39,7 @@ export async function POST(req: NextRequest) {
   }
 
   revalidatePath('/blog');
+  revalidatePath('/sitemap.xml');
   if (slug) {
     revalidatePath(`/blog/${slug}`);
   }
