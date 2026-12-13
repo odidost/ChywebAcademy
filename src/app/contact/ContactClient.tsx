@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { CHYWEB_LOCATION } from "@/lib/location";
+import { sendFormNotification } from "@/lib/notify";
 
 type InquiryCategory = "agency" | "academy" | "corporate";
 
@@ -146,18 +147,32 @@ export default function ContactClient() {
     setSubmitting(true);
     try {
       const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-      if (supabaseUrl && !supabaseUrl.includes("placeholder.supabase.co")) {
-        await supabase.from("contact_messages").insert([
-          {
-            name: formData.name.trim(),
-            email: formData.email.trim(),
-            phone: formData.phone.trim() || null,
-            subject: `[${CATEGORY_META[category].label}] ${formData.subject}`,
-            message: formData.message.trim(),
-            status: "new",
-          },
-        ]);
-      }
+      const subject = `[${CATEGORY_META[category].label}] ${formData.subject}`;
+
+      await Promise.allSettled([
+        supabaseUrl && !supabaseUrl.includes("placeholder.supabase.co")
+          ? supabase.from("contact_messages").insert([
+              {
+                name: formData.name.trim(),
+                email: formData.email.trim(),
+                phone: formData.phone.trim() || null,
+                subject,
+                message: formData.message.trim(),
+                status: "new",
+              },
+            ])
+          : Promise.resolve(),
+        sendFormNotification({
+          kind: category === "academy" ? "enrollment" : "contact",
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          subject,
+          courseOrService: formData.subject,
+          message: formData.message.trim(),
+          page: "/contact",
+        }),
+      ]);
     } catch {
       // Keep submission UX smooth even if optional Supabase insert is offline
     } finally {

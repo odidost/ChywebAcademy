@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { CHYWEB_LOCATION } from "@/lib/location";
+import { sendFormNotification } from "@/lib/notify";
 
 type TrackFilter = "all" | "frontend" | "fullstack";
 
@@ -678,18 +679,34 @@ export default function WebDesignTrainingClient() {
     setSubmitting(true);
     try {
       const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-      if (supabaseUrl && !supabaseUrl.includes("placeholder.supabase.co")) {
-        await supabase.from("contact_messages").insert([
-          {
-            name: formState.fullName.trim(),
-            email: formState.email.trim(),
-            phone: formState.whatsapp.trim(),
-            subject: `[Web Design Training] ${activePlanObj.planLabel} (${activePlanObj.price})`,
-            message: `Plan: ${selectedPlan}\nTrack: 10-Week AI-Powered Web Design\nWhatsApp: ${formState.whatsapp.trim()}`,
-            status: "new",
-          },
-        ]);
-      }
+      const subject = `[Web Design Training] ${activePlanObj.planLabel} (${activePlanObj.price})`;
+      const messageBody = `Plan: ${selectedPlan}\nTrack: 10-Week AI-Powered Web Design\nCohort: Friday, Jan 29, 2027\nWhatsApp: ${formState.whatsapp.trim()}`;
+
+      await Promise.allSettled([
+        supabaseUrl && !supabaseUrl.includes("placeholder.supabase.co")
+          ? supabase.from("contact_messages").insert([
+              {
+                name: formState.fullName.trim(),
+                email: formState.email.trim(),
+                phone: formState.whatsapp.trim(),
+                subject,
+                message: messageBody,
+                status: "new",
+              },
+            ])
+          : Promise.resolve(),
+        sendFormNotification({
+          kind: "enrollment",
+          name: formState.fullName.trim(),
+          email: formState.email.trim(),
+          phone: formState.whatsapp.trim(),
+          subject,
+          courseOrService: `AI-Powered Web Design Training — ${activePlanObj.planLabel} (${activePlanObj.price})`,
+          classFormat: "Virtual & Physical Class",
+          message: messageBody,
+          page: "/web-design-training-lagos-nigeria",
+        }),
+      ]);
     } catch {
       // Resilient confirmation fallback
     } finally {

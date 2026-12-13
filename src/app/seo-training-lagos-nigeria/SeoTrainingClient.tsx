@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { CHYWEB_LOCATION } from "@/lib/location";
+import { sendFormNotification } from "@/lib/notify";
 
 type WeekFilter = "all" | "foundation" | "growth";
 
@@ -523,18 +524,34 @@ export default function SeoTrainingClient() {
     setSubmitting(true);
     try {
       const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-      if (supabaseUrl && !supabaseUrl.includes("placeholder.supabase.co")) {
-        await supabase.from("contact_messages").insert([
-          {
-            name: formState.fullName.trim(),
-            email: formState.email.trim(),
-            phone: formState.whatsapp.trim(),
-            subject: `[SEO Masterclass Enrollment] ${activePlanObj.planLabel} (${activePlanObj.price})`,
-            message: `Plan: ${selectedPlan}\nCohort: Friday, Jan 29, 2027\nWhatsApp: ${formState.whatsapp.trim()}`,
-            status: "new",
-          },
-        ]);
-      }
+      const subject = `[SEO Masterclass Enrollment] ${activePlanObj.planLabel} (${activePlanObj.price})`;
+      const messageBody = `Plan: ${selectedPlan}\nCohort: Friday, Jan 29, 2027\nWhatsApp: ${formState.whatsapp.trim()}`;
+
+      await Promise.allSettled([
+        supabaseUrl && !supabaseUrl.includes("placeholder.supabase.co")
+          ? supabase.from("contact_messages").insert([
+              {
+                name: formState.fullName.trim(),
+                email: formState.email.trim(),
+                phone: formState.whatsapp.trim(),
+                subject,
+                message: messageBody,
+                status: "new",
+              },
+            ])
+          : Promise.resolve(),
+        sendFormNotification({
+          kind: "enrollment",
+          name: formState.fullName.trim(),
+          email: formState.email.trim(),
+          phone: formState.whatsapp.trim(),
+          subject,
+          courseOrService: `SEO Training — ${activePlanObj.planLabel} (${activePlanObj.price})`,
+          classFormat: "Virtual & Physical Class",
+          message: messageBody,
+          page: "/seo-training-lagos-nigeria",
+        }),
+      ]);
     } catch {
       // Keep confirmation state resilient offline
     } finally {

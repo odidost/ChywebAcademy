@@ -36,6 +36,7 @@ import {
   X,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { sendFormNotification } from "@/lib/notify";
 
 const buildWhatsAppUrl = (number: string, text: string) =>
   `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
@@ -614,20 +615,35 @@ export default function WebDesignAgencyClient() {
     setSubmitting(true);
     try {
       const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-      if (supabaseUrl && !supabaseUrl.includes("placeholder.supabase.co")) {
-        await supabase.from("contact_messages").insert([
-          {
-            name: formData.name.trim(),
-            email: formData.email.trim(),
-            phone: formData.phone.trim() || null,
-            subject: `[Web Design Proposal] ${selectedPackage}`,
-            message: `Website: ${formData.websiteUrl.trim() || "New build"}\nGoals: ${
-              formData.goals.trim() || "Requesting discovery call & scope"
-            }`,
-            status: "new",
-          },
-        ]);
-      }
+      const subject = `[Web Design Proposal] ${selectedPackage}`;
+      const messageBody = `Website: ${formData.websiteUrl.trim() || "New build"}\nGoals: ${
+        formData.goals.trim() || "Requesting discovery call & scope"
+      }`;
+
+      await Promise.allSettled([
+        supabaseUrl && !supabaseUrl.includes("placeholder.supabase.co")
+          ? supabase.from("contact_messages").insert([
+              {
+                name: formData.name.trim(),
+                email: formData.email.trim(),
+                phone: formData.phone.trim() || null,
+                subject,
+                message: messageBody,
+                status: "new",
+              },
+            ])
+          : Promise.resolve(),
+        sendFormNotification({
+          kind: "proposal",
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          subject,
+          courseOrService: selectedPackage,
+          message: messageBody,
+          page: "/web-design-agency-lagos-nigeria",
+        }),
+      ]);
     } catch {
       // Keep confirmation flow resilient offline
     } finally {

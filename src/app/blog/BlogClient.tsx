@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { CHYWEB_LOCATION } from "@/lib/location";
+import { sendFormNotification } from "@/lib/notify";
 import {
   classifyPost,
   type AudienceFilter,
@@ -153,18 +154,32 @@ export default function BlogClient({
     setSubmittingDigest(true);
     try {
       const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-      if (supabaseUrl && !supabaseUrl.includes("placeholder.supabase.co")) {
-        await supabase.from("contact_messages").insert([
-          {
-            name: "Blog Digest Subscriber",
-            email: cleaned,
-            phone: null,
-            subject: `[Blog Digest] ${digestTrack}`,
-            message: `Subscribed to ChyWeb Digest (${digestTrack}) from /blog.`,
-            status: "new",
-          },
-        ]);
-      }
+      const subject = `[Blog Digest] ${digestTrack}`;
+      const messageBody = `Subscribed to ChyWeb Digest (${digestTrack}) from /blog.`;
+
+      await Promise.allSettled([
+        supabaseUrl && !supabaseUrl.includes("placeholder.supabase.co")
+          ? supabase.from("contact_messages").insert([
+              {
+                name: "Blog Digest Subscriber",
+                email: cleaned,
+                phone: null,
+                subject,
+                message: messageBody,
+                status: "new",
+              },
+            ])
+          : Promise.resolve(),
+        sendFormNotification({
+          kind: "digest",
+          name: "Blog Digest Subscriber",
+          email: cleaned,
+          subject,
+          courseOrService: `ChyWeb Dispatch (${digestTrack})`,
+          message: messageBody,
+          page: "/blog",
+        }),
+      ]);
     } catch {
       // Keep UI confirmation resilient even if offline
     } finally {
