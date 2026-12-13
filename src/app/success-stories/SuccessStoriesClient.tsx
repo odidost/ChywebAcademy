@@ -45,6 +45,7 @@ export default function SuccessStoriesPage() {
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               href="/student-work"
+              prefetch={false}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#2258FF] hover:bg-[#1040e6] text-white font-bold text-sm shadow-md transition-all"
             >
               <span>Inspect Live Work &amp; Projects</span>
@@ -52,6 +53,7 @@ export default function SuccessStoriesPage() {
             </Link>
             <Link
               href="/enroll"
+              prefetch={false}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-slate-900 font-bold text-sm transition-all"
             >
               <span>Enroll in Virtual Cohort</span>

@@ -79,6 +79,7 @@ export default function HealthcareClusterNav({
               <Link
                 key={service.href}
                 href={service.href}
+                prefetch={false}
                 className={`p-5 rounded-2xl border transition-all flex flex-col justify-between group ${
                   isActive
                     ? "bg-cyan-950/50 border-cyan-500/50 shadow-lg shadow-cyan-950/50"

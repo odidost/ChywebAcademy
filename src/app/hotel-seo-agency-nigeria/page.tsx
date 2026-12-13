@@ -1,5 +1,6 @@
 import HotelSeoAgencyClient from "./HotelSeoAgencyClient";
 import { getPageMetadata } from "@/lib/seo";
+import { POSTAL_ADDRESS_SCHEMA } from "@/lib/location";
 
 export async function generateMetadata() {
   return getPageMetadata("/hotel-seo-agency-nigeria", {
@@ -29,11 +30,7 @@ export default function HotelSeoAgencyPage() {
           "@type": "LocalBusiness",
           name: "ChyWeb Academy",
           telephone: "0906 762 3555",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Lagos",
-            addressCountry: "NG",
-          },
+          address: POSTAL_ADDRESS_SCHEMA,
         },
         description:
           "Full-spectrum hotel SEO in Nigeria covering Google Business Profile Local 3-Pack, Answer Engine Optimization (ChatGPT & Perplexity), and Generative Engine Optimization (AI Overviews).",

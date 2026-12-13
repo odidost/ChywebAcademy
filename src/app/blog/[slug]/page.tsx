@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { supabase } from '@/lib/supabase';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -6,6 +7,17 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
 export const revalidate = 86400; // Revalidate once per day (on-demand invalidation via /api/revalidate)
+
+const getPublishedPostBySlug = cache(async (rawSlug: string) => {
+  const decodedSlug = decodeURIComponent(rawSlug);
+  const { data } = await supabase
+    .from('blog_posts')
+    .select('id, title, slug, excerpt, featured_image, published_at, created_at, content')
+    .eq('slug', decodedSlug)
+    .eq('published', true)
+    .single();
+  return data;
+});
 
 export async function generateStaticParams() {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
@@ -24,12 +36,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
-  const decodedSlug = decodeURIComponent(params.slug);
-  const { data: post } = await supabase
-    .from('blog_posts')
-    .select('title, excerpt, featured_image')
-    .eq('slug', decodedSlug)
-    .single();
+  const post = await getPublishedPostBySlug(params.slug);
 
   if (!post) {
     return { title: 'Post Not Found | Chyweb Academy' };
@@ -48,12 +55,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 
 export default async function BlogPostPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
-  const decodedSlug = decodeURIComponent(params.slug);
-  const { data: post } = await supabase
-    .from('blog_posts')
-    .select('*')
-    .eq('slug', decodedSlug)
-    .single();
+  const post = await getPublishedPostBySlug(params.slug);
 
   if (!post) {
     notFound();
@@ -69,7 +71,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
   return (
     <div className="relative min-h-screen bg-[#F5F4F0] pt-32 pb-24">
       <div className="max-w-4xl mx-auto px-6">
-        <Link href="/blog" className="inline-flex items-center gap-2 text-slate-500 hover:text-brand-emerald text-sm font-bold transition-colors mb-12">
+        <Link href="/blog" prefetch={false} className="inline-flex items-center gap-2 text-slate-500 hover:text-brand-emerald text-sm font-bold transition-colors mb-12">
           <ArrowLeft size={16} /> Back to all articles
         </Link>
         

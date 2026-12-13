@@ -1717,6 +1717,7 @@ export default function SeoAgencyClient() {
                   </a>
                   <Link
                     href="/seo-training-lagos-nigeria"
+                    prefetch={false}
                     className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white border border-[#e5e7eb] hover:border-[#d4d4d4] text-black font-semibold text-sm transition-colors"
                   >
                     <span>Individual SEO Course</span>

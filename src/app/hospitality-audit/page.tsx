@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import HospitalityAuditClient from "./HospitalityAuditClient";
+import { POSTAL_ADDRESS_SCHEMA } from "@/lib/location";
 
 export const metadata: Metadata = {
   title: "Free 48-Hour Hospitality Audit | ChyWeb Academy Nigeria",
@@ -23,11 +24,7 @@ export default function HospitalityAuditPage() {
       "@type": "LocalBusiness",
       name: "ChyWeb Academy",
       telephone: "0906 762 3555",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Lagos",
-        addressCountry: "NG",
-      },
+      address: POSTAL_ADDRESS_SCHEMA,
     },
     description:
       "Free 48-hour property audit for hotels, restaurants, and luxury shortlets in Nigeria. Uncover booking funnel leaks, eliminate OTA commissions, and rank on Google Maps & AI search.",

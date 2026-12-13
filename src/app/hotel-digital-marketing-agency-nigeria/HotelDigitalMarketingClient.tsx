@@ -725,6 +725,8 @@ export default function HotelDigitalMarketingClient() {
               <img
                 src="/images/luxury_hotel_suite.jpg"
                 alt="Luxury Hotel Direct Booking System"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:scale-105 transition-transform duration-700 pointer-events-none"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0a1e64] via-[#1040E6]/80 to-transparent pointer-events-none" />
@@ -837,6 +839,8 @@ export default function HotelDigitalMarketingClient() {
             <img
               src="/images/hotel_lobby_lagos.jpg"
               alt="Coordinated Hotel Strategy"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover opacity-15 scale-105 group-hover:scale-110 transition-transform duration-700 pointer-events-none"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0a1e64] via-[#1040E6]/80 to-transparent pointer-events-none" />
@@ -919,6 +923,8 @@ export default function HotelDigitalMarketingClient() {
                 <img
                   src={disc.image}
                   alt={disc.title}
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a1e64]/80 via-[#0a1e64]/20 to-transparent" />
@@ -1011,6 +1017,8 @@ export default function HotelDigitalMarketingClient() {
           <img
             src="/images/luxury_resort_lagos.jpg"
             alt="Compounding Hospitality Marketing Strategy"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000 brightness-50"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#0a1e64]/95 via-[#1040E6]/88 to-[#2258FF]/82 backdrop-blur-[0.5px]" />
@@ -1148,6 +1156,8 @@ export default function HotelDigitalMarketingClient() {
           <img
             src="/images/luxury_hotel_suite.jpg"
             alt="ChyWeb Academy Hotel Digital Marketing Agency"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000 brightness-50"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#0a1e64]/95 via-[#1040E6]/88 to-[#2258FF]/82 backdrop-blur-[0.5px]" />
@@ -1230,6 +1240,8 @@ export default function HotelDigitalMarketingClient() {
           <img
             src="/images/luxury_resort_lagos.jpg"
             alt="Luxury Resort Lagos"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000 brightness-50"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#0a1e64]/95 via-[#1040E6]/88 to-[#2258FF]/82 backdrop-blur-[0.5px]" />

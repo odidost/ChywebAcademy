@@ -13,6 +13,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Cpu,
+  MapPin,
   Maximize2,
   MessageCircle,
   Play,
@@ -25,6 +26,7 @@ import {
   X,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { CHYWEB_LOCATION } from "@/lib/location";
 
 type WeekFilter = "all" | "foundation" | "growth";
 
@@ -408,7 +410,7 @@ const FAQS = [
   },
   {
     q: "How are classes held?",
-    a: "100% live online, every Friday at 4PM and Saturday at 11AM, starting Friday 18 December 2026.",
+    a: "100% live online, every Friday at 4PM and Saturday at 11AM, starting Friday, January 29, 2027.",
   },
   {
     q: "Will I get a certificate?",
@@ -500,10 +502,10 @@ export default function SeoTrainingClient() {
 
   const whatsappBaseUrl = "https://wa.me/2349067623555";
   const whatsappHeroUrl = `${whatsappBaseUrl}?text=${encodeURIComponent(
-    "Hello Oko David, I want to enroll in the 5-Week SEO Training Course Masterclass (SEO, GEO, AEO, AI SEO) starting Friday 18 Dec 2026."
+    "Hello Oko David, I want to enroll in the 5-Week SEO Training Course Masterclass (SEO, GEO, AEO, AI SEO) starting Friday, Jan 29, 2027."
   )}`;
   const whatsappSelectedUrl = `${whatsappBaseUrl}?text=${encodeURIComponent(
-    `Hello Oko David, I want to enroll in ${activePlanObj.planLabel} (${activePlanObj.price}) starting Friday 18 Dec 2026.`
+    `Hello Oko David, I want to enroll in ${activePlanObj.planLabel} (${activePlanObj.price}) starting Friday, Jan 29, 2027.`
   )}`;
 
   const handleSelectPlanAndScroll = (plan: PlanType) => {
@@ -528,7 +530,7 @@ export default function SeoTrainingClient() {
             email: formState.email.trim(),
             phone: formState.whatsapp.trim(),
             subject: `[SEO Masterclass Enrollment] ${activePlanObj.planLabel} (${activePlanObj.price})`,
-            message: `Plan: ${selectedPlan}\nCohort: Friday 18 Dec 2026\nWhatsApp: ${formState.whatsapp.trim()}`,
+            message: `Plan: ${selectedPlan}\nCohort: Friday, Jan 29, 2027\nWhatsApp: ${formState.whatsapp.trim()}`,
             status: "new",
           },
         ]);
@@ -586,7 +588,7 @@ export default function SeoTrainingClient() {
             className="inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-amber-400/15 px-4 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-100 mb-4"
           >
             <span className="w-2 h-2 rounded-full bg-[#6EE7B7] animate-pulse" />
-            <span>Next Cohort Starts Friday 18 Dec 2026 · Limited Seats</span>
+            <span>Next Cohort Starts Friday, Jan 29, 2027 · Limited Seats</span>
           </motion.span>
 
           <motion.h1
@@ -612,19 +614,33 @@ export default function SeoTrainingClient() {
             hands-on guidance from an expert who has optimized 45+ websites.
           </motion.p>
 
-          {/* Trainer Attribution Pill */}
-          <motion.a
-            href="#trainer"
+          {/* Trainer Attribution & Lagos Campus Pill */}
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4, delay: 0.15 }}
-            className="inline-flex items-center gap-2.5 rounded-full bg-white/12 border border-white/20 px-4 py-1.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 transition-colors mb-7"
+            className="flex flex-col items-center gap-2.5 mb-7"
           >
-            <span className="w-6 h-6 rounded-full bg-white text-[#4353FF] font-extrabold text-[10px] flex items-center justify-center">
-              OD
-            </span>
-            <span>Taught by Oko David Egbodor, Lead Instructor</span>
-          </motion.a>
+            <a
+              href="#trainer"
+              className="inline-flex items-center gap-2.5 rounded-full bg-white/12 border border-white/20 px-4 py-1.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 transition-colors"
+            >
+              <span className="w-6 h-6 rounded-full bg-white text-[#4353FF] font-extrabold text-[10px] flex items-center justify-center">
+                OD
+              </span>
+              <span>Taught by Oko David Egbodor, Lead Instructor</span>
+            </a>
+
+            <a
+              href={CHYWEB_LOCATION.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 px-3.5 py-1 text-[11px] sm:text-xs font-semibold text-[#E0E7FF] hover:bg-white/20 hover:text-white transition-colors"
+            >
+              <MapPin size={13} className="text-[#6EE7B7] shrink-0" />
+              <span>{CHYWEB_LOCATION.fullAddress}</span>
+            </a>
+          </motion.div>
 
           {/* CTA Buttons */}
           <motion.div
@@ -1402,7 +1418,7 @@ export default function SeoTrainingClient() {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3.5 py-1 text-xs font-bold text-[#93A4FF] mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-              <span>Starts Friday 18 Dec 2026 · Choose Your Format</span>
+              <span>Starts Friday, Jan 29, 2027 · Choose Your Format</span>
             </span>
 
             <h2 className="font-soro-display text-3xl sm:text-5xl leading-[1.1] !font-normal text-white">
@@ -1494,7 +1510,7 @@ export default function SeoTrainingClient() {
               <div className="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-white/15">
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#93A4FF]">
-                    Reserve Cohort Seat · Friday 18 Dec 2026
+                    Reserve Cohort Seat · Friday, Jan 29, 2027
                   </span>
                   <h3 className="text-xl sm:text-2xl font-extrabold text-white mt-0.5">
                     Complete Your SEO Masterclass Registration
@@ -1652,7 +1668,7 @@ export default function SeoTrainingClient() {
                   <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
                     <span className="inline-flex items-center gap-1.5">
                       <ShieldCheck size={14} className="text-[#10B981]" />
-                      <span>Questions about pricing or corporate training?</span>
+                      <span>Lagos Campus: {CHYWEB_LOCATION.shortAddress}</span>
                     </span>
                     <a
                       href={whatsappSelectedUrl}
@@ -1816,7 +1832,7 @@ export default function SeoTrainingClient() {
             <div className="rounded-2xl bg-[#0B0F19]/95 backdrop-blur-md border border-white/15 px-4 py-3 shadow-[0_16px_40px_rgba(11,15,25,0.35)] flex items-center justify-between gap-3 text-white">
               <div className="min-w-0">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-[#93A4FF] truncate">
-                  Starts Fri 18 Dec 2026 · Limited Seats
+                  Starts Fri, Jan 29, 2027 · Limited Seats
                 </div>
                 <div className="text-xs sm:text-sm font-extrabold text-white truncate">
                   SEO Training Masterclass · From ₦25,000

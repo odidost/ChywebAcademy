@@ -62,13 +62,13 @@ export default function DigitalMarketingPage() {
               Master the exact paid and organic channels businesses use to acquire leads, drive organic search traffic, and scale digital sales.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mb-8">
-              <Link href="/enroll" className="px-8 py-4 rounded-xl bg-[#2258FF] hover:bg-[#1040e6] text-white font-bold text-base shadow-[0_8px_24px_rgba(34,88,255,0.2)] transition-all hover:-translate-y-0.5">
+              <Link href="/enroll" prefetch={false} className="px-8 py-4 rounded-xl bg-[#2258FF] hover:bg-[#1040e6] text-white font-bold text-base shadow-[0_8px_24px_rgba(34,88,255,0.2)] transition-all hover:-translate-y-0.5">
                 Register for Masterclass
               </Link>
-              <Link href="#syllabus" className="px-8 py-4 rounded-xl bg-slate-200/60 border border-slate-355 text-slate-800 font-bold text-base hover:bg-slate-200/80 transition-all">
+              <Link href="#syllabus" prefetch={false} className="px-8 py-4 rounded-xl bg-slate-200/60 border border-slate-355 text-slate-800 font-bold text-base hover:bg-slate-200/80 transition-all">
                 View Syllabus
               </Link>
-              <Link href="/student-work" className="px-6 py-4 rounded-xl bg-white border border-slate-300 text-[#2258FF] font-bold text-base hover:bg-slate-50 transition-all">
+              <Link href="/student-work" prefetch={false} className="px-6 py-4 rounded-xl bg-white border border-slate-300 text-[#2258FF] font-bold text-base hover:bg-slate-50 transition-all">
                 See Our Work &amp; Virtual Cohorts
               </Link>
             </div>
@@ -219,7 +219,7 @@ export default function DigitalMarketingPage() {
             <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-8 max-w-xl mx-auto">
               Join the cohort and gain job-ready digital marketing skills through hands-on campaign configurations and personal mentorship.
             </p>
-            <Link href="/enroll" className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-brand-emerald hover:bg-brand-emerald-hover text-white font-bold shadow-lg hover:-translate-y-0.5 transition-all">
+            <Link href="/enroll" prefetch={false} className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-brand-emerald hover:bg-brand-emerald-hover text-white font-bold shadow-lg hover:-translate-y-0.5 transition-all">
               Enroll in Masterclass (₦150,000)
             </Link>
           </div>

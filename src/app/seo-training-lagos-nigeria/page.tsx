@@ -1,11 +1,12 @@
 import SeoTrainingClient from "./SeoTrainingClient";
 import { getPageMetadata } from "@/lib/seo";
+import { POSTAL_ADDRESS_SCHEMA } from "@/lib/location";
 
 export async function generateMetadata() {
   return getPageMetadata("/seo-training-lagos-nigeria", {
     title: "SEO Training Course Masterclass (SEO, GEO, AEO, AI SEO) Lagos Nigeria | ChyWeb Academy",
     description:
-      "Learn SEO, GEO, AEO & AI SEO live online in 5 weeks with Oko David Egbodor. Next cohort starts Friday 18 Dec 2026. Group class ₦25,000, One-on-One ₦100,000, Corporate ₦350,000.",
+      "Learn SEO, GEO, AEO & AI SEO live online in 5 weeks with Oko David Egbodor. Next cohort starts Friday, Jan 29, 2027. Group class ₦25,000, One-on-One ₦100,000, Corporate ₦350,000.",
     keywords: [
       "SEO training in Lagos Nigeria",
       "SEO training course Nigeria",
@@ -30,6 +31,7 @@ export default function SeoTrainingLagosNigeriaPage() {
           "@type": "Organization",
           name: "ChyWeb Academy",
           sameAs: "https://chyweb.com.ng",
+          address: POSTAL_ADDRESS_SCHEMA,
         },
         offers: [
           {
@@ -71,7 +73,7 @@ export default function SeoTrainingLagosNigeriaPage() {
             name: "How are classes held?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "100% live online, every Friday at 4PM and Saturday at 11AM, starting Friday 18 December 2026.",
+              text: "100% live online, every Friday at 4PM and Saturday at 11AM, starting Friday, January 29, 2027.",
             },
           },
           {

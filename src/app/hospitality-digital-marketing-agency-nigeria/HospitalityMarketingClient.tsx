@@ -662,6 +662,8 @@ export default function HospitalityMarketingClient() {
               <img
                 src="/images/luxury_resort_lagos.jpg"
                 alt="Luxury Resort Lagos"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000"
               />
               {/* High-Contrast Dual-Layer Blue Gradient Scrim */}
@@ -732,6 +734,8 @@ export default function HospitalityMarketingClient() {
             <img
               src="/images/hotel_lobby_lagos.jpg"
               alt="Boutique Hotel Lobby Lagos"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000"
             />
             {/* High-Contrast Dual-Layer Blue Gradient Scrim */}
@@ -883,6 +887,8 @@ export default function HospitalityMarketingClient() {
                       <img
                         src={service.image}
                         alt={service.title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0a1e64]/75 via-[#0a1e64]/15 to-transparent" />
@@ -990,6 +996,8 @@ export default function HospitalityMarketingClient() {
                 <img
                   src={activeTab === "hotels" ? "/images/hotel_lobby_lagos.jpg" : "/images/rooftop_dining_lounge.jpg"}
                   alt="Hospitality Marketing Engine"
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000"
                 />
                 {/* High-Contrast Dual-Layer Blue Gradient Scrim */}
@@ -1161,6 +1169,8 @@ export default function HospitalityMarketingClient() {
             <img
               src={activeTab === "hotels" ? "/images/luxury_hotel_suite.jpg" : "/images/vibrant_dining_restaurant.jpg"}
               alt={activeTab === "hotels" ? "Luxury Hotel Suite Full Occupancy in Lagos" : "Packed Restaurant in Lagos with Happy Diners"}
+              loading="lazy"
+              decoding="async"
               className="w-full h-[400px] object-cover group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0a1e64]/90 via-[#0a1e64]/40 to-transparent flex flex-col justify-end p-6 sm:p-10 text-white">
@@ -1285,6 +1295,8 @@ export default function HospitalityMarketingClient() {
                 <img
                   src="/images/luxury_hotel_suite.jpg"
                   alt="Boutique Hotel & Suites Victoria Island"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a1e64]/80 via-[#0a1e64]/20 to-transparent" />
@@ -1323,6 +1335,8 @@ export default function HospitalityMarketingClient() {
                 <img
                   src="/images/rooftop_dining_lounge.jpg"
                   alt="Continental Lounge Lekki"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a1e64]/80 via-[#0a1e64]/20 to-transparent" />
@@ -1361,6 +1375,8 @@ export default function HospitalityMarketingClient() {
                 <img
                   src="/images/hotel_lobby_lagos.jpg"
                   alt="Diplomatic Suites Abuja"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a1e64]/80 via-[#0a1e64]/20 to-transparent" />
@@ -1478,6 +1494,8 @@ export default function HospitalityMarketingClient() {
           <img
             src="/images/luxury_hotel_suite.jpg"
             alt="Luxury Hospitality Architecture"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000"
           />
           {/* Royal ChyWeb Blue to Deep Indigo Gradient Scrim */}
@@ -1551,6 +1569,8 @@ export default function HospitalityMarketingClient() {
           <img
             src="/images/luxury_resort_lagos.jpg"
             alt="Luxury resort pool and guests in Lagos"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000"
           />
           {/* Engaging ChyWeb Royal Gradient Scrim */}

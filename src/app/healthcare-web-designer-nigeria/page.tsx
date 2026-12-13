@@ -1,5 +1,6 @@
 import HealthcareWebDesignClient from "./HealthcareWebDesignClient";
 import { getPageMetadata } from "@/lib/seo";
+import { POSTAL_ADDRESS_SCHEMA } from "@/lib/location";
 
 export async function generateMetadata() {
   return getPageMetadata("/healthcare-web-designer-nigeria", {
@@ -28,11 +29,7 @@ export default function HealthcareWebDesignPage() {
         url: "https://chyweb.com.ng/healthcare-web-designer-nigeria",
         telephone: "0906 762 3555",
         email: "chywebacademy@gmail.com",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Lagos",
-          addressCountry: "NG",
-        },
+        address: POSTAL_ADDRESS_SCHEMA,
         description:
           "Specialist healthcare web design for Nigerian hospitals and clinics. Built for patient reassurance, rapid mobile loading, and NDPA-compliant appointment booking.",
       },

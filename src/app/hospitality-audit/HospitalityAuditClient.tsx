@@ -140,9 +140,9 @@ export default function HospitalityAuditClient() {
         {/* Breadcrumb & Quick Anchor */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-6">
           <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-            <Link href="/" className="hover:text-[#2258FF] transition-colors">Home</Link>
+            <Link href="/" prefetch={false} className="hover:text-[#2258FF] transition-colors">Home</Link>
             <ChevronRight size={13} />
-            <Link href="/hospitality-digital-marketing-agency-nigeria" className="hover:text-[#2258FF] transition-colors">
+            <Link href="/hospitality-digital-marketing-agency-nigeria" prefetch={false} className="hover:text-[#2258FF] transition-colors">
               Hospitality Agency
             </Link>
             <ChevronRight size={13} />

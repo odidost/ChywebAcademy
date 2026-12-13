@@ -256,7 +256,7 @@ export default function EnrollPage() {
               Congratulations <strong>{formData.name}</strong>, your seat for the <strong>{formData.course}</strong> is provisionally reserved. An admissions counselor will contact you via phone/WhatsApp at <strong>{formData.phone}</strong> to share final invoice and schedule details.
             </p>
             <div className="flex gap-4 w-full justify-center">
-              <Link href="/" className="px-6 py-3 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-200 transition-all">
+              <Link href="/" prefetch={false} className="px-6 py-3 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-200 transition-all">
                 Return to Home
               </Link>
               <a

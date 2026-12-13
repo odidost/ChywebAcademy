@@ -1,5 +1,6 @@
 import HealthcareMarketingClient from "./HealthcareMarketingClient";
 import { getPageMetadata } from "@/lib/seo";
+import { POSTAL_ADDRESS_SCHEMA } from "@/lib/location";
 
 export async function generateMetadata() {
   return getPageMetadata("/healthcare-digital-marketing-nigeria", {
@@ -29,11 +30,7 @@ export default function HealthcareDigitalMarketingPage() {
         url: "https://chyweb.com.ng/healthcare-digital-marketing-nigeria",
         telephone: "0906 762 3555",
         email: "chywebacademy@gmail.com",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Lagos",
-          addressCountry: "NG",
-        },
+        address: POSTAL_ADDRESS_SCHEMA,
         description:
           "Specialist healthcare digital marketing agency in Nigeria for hospitals, specialist clinics, and pharmacies. Compliant patient discovery, Google Maps, and local search.",
       },

@@ -1,5 +1,6 @@
 import HospitalityMarketingClient from "./HospitalityMarketingClient";
 import { getPageMetadata } from "@/lib/seo";
+import { POSTAL_ADDRESS_SCHEMA } from "@/lib/location";
 
 export async function generateMetadata() {
   return getPageMetadata("/hospitality-digital-marketing-agency-nigeria", {
@@ -29,11 +30,7 @@ export default function HospitalityMarketingPage() {
         url: "https://chyweb.com.ng/hospitality-digital-marketing-agency-nigeria",
         telephone: "0906 762 3555",
         email: "chywebacademy@gmail.com",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Lagos",
-          addressCountry: "NG",
-        },
+        address: POSTAL_ADDRESS_SCHEMA,
         description:
           "Specialist hospitality digital marketing agency in Nigeria for hotels and restaurants. Direct booking strategy, Local SEO, and AI search optimization.",
       },

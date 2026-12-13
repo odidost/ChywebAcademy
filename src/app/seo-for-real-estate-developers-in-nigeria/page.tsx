@@ -1,5 +1,6 @@
 import RealEstateSeoClient from "./RealEstateSeoClient";
 import { getPageMetadata } from "@/lib/seo";
+import { POSTAL_ADDRESS_SCHEMA } from "@/lib/location";
 
 export async function generateMetadata() {
   return getPageMetadata("/seo-for-real-estate-developers-in-nigeria", {
@@ -29,11 +30,7 @@ export default function RealEstateSeoPage() {
         url: "https://chyweb.com.ng/seo-for-real-estate-developers-in-nigeria",
         telephone: "0906 762 3555",
         email: "chywebacademy@gmail.com",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Lagos",
-          addressCountry: "NG",
-        },
+        address: POSTAL_ADDRESS_SCHEMA,
         description:
           "Specialist SEO agency for Nigerian real estate developers. Pre-launch, off-plan, and multi-project search optimization across Google, local maps, and AI answer engines.",
       },

@@ -70,6 +70,7 @@ export default function RealEstateClusterNav({
               <Link
                 key={link.href}
                 href={link.href}
+                prefetch={false}
                 className={`p-5 rounded-2xl border transition-all flex flex-col justify-between group ${
                   isActive
                     ? "bg-emerald-950/40 border-emerald-500/50 shadow-lg shadow-emerald-950/50"

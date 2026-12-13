@@ -199,7 +199,7 @@ export default function Header() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex justify-between items-center gap-4 relative">
         {/* Brand Lockup */}
-        <Link href="/" className="flex items-center group flex-shrink-0" aria-label="ChyWeb Digital Home">
+        <Link href="/" prefetch={false} className="flex items-center group flex-shrink-0" aria-label="ChyWeb Digital Home">
           <Image
             src="/images/chyweb-header-logo.webp"
             alt="ChyWeb Digital — 7+ Years Experience"

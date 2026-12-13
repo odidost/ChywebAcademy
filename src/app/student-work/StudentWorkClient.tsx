@@ -703,6 +703,7 @@ export default function StudentWorkClient() {
             <div className="flex flex-wrap items-center justify-center gap-4 mb-5">
               <Link
                 href="/enroll"
+                prefetch={false}
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#2258FF] via-[#4F46E5] to-[#2258FF] animate-soro-shine text-white font-semibold text-sm sm:text-base shadow-[0_12px_32px_rgba(34,88,255,0.45)] hover:scale-[1.02] transition-transform"
               >
                 <span>Enroll in Virtual Cohort</span>
@@ -867,6 +868,7 @@ export default function StudentWorkClient() {
                   </a>
                   <Link
                     href="/enroll"
+                    prefetch={false}
                     className="text-xs font-bold text-[#312E60] hover:text-[#2258FF] underline underline-offset-4"
                   >
                     Learn this stack →
@@ -1166,6 +1168,7 @@ export default function StudentWorkClient() {
                   </span>
                   <Link
                     href="/enroll"
+                    prefetch={false}
                     className="text-xs font-bold text-[#2258FF] hover:underline"
                   >
                     Learn brand &amp; social systems →
@@ -1470,12 +1473,14 @@ export default function StudentWorkClient() {
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                   href="/enroll"
+                  prefetch={false}
                   className="flex-1 text-center py-3.5 px-5 rounded-xl bg-[#2258FF] hover:bg-[#1040e6] text-white font-bold text-sm transition-colors"
                 >
                   Enroll Now →
                 </Link>
                 <Link
                   href="/digital-marketing"
+                  prefetch={false}
                   className="flex-1 text-center py-3.5 px-5 rounded-xl bg-[#F4F6FF] hover:bg-[#E8ECFF] text-[#312E60] font-bold text-sm transition-colors"
                 >
                   View Full Syllabus
@@ -1569,6 +1574,7 @@ export default function StudentWorkClient() {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/enroll"
+              prefetch={false}
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#2258FF] hover:bg-[#1040e6] text-white font-semibold text-sm transition-colors"
             >
               <span>Complete Enrollment</span>

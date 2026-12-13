@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
+import { CHYWEB_LOCATION } from "@/lib/location";
 
 export default function Footer() {
   return (
@@ -11,7 +12,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 mb-16 relative z-10">
         {/* Brand Column */}
         <div className="flex flex-col gap-5 lg:col-span-2">
-          <Link href="/" className="flex items-center gap-3 group w-fit">
+          <Link href="/" prefetch={false} className="flex items-center gap-3 group w-fit">
             <div className="w-10 h-10 rounded-xl overflow-hidden border border-white/15 bg-[#041E4E] flex-shrink-0 group-hover:scale-105 transition-transform">
               <Image
                 src="/images/chyweb-mark.webp"
@@ -230,8 +231,16 @@ export default function Footer() {
               </a>
             </li>
             <li className="flex gap-2.5 items-start text-slate-400 text-sm">
-              <MapPin className="text-brand-emerald mt-0.5" size={16} />
-              <span>Lagos, Nigeria</span>
+              <MapPin className="text-brand-emerald mt-0.5 shrink-0" size={16} />
+              <a
+                href={CHYWEB_LOCATION.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`View directions: ${CHYWEB_LOCATION.fullAddress}`}
+                className="hover:text-white transition-colors leading-snug"
+              >
+                {CHYWEB_LOCATION.shortAddress}
+              </a>
             </li>
           </ul>
         </div>

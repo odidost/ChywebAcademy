@@ -89,6 +89,7 @@ export default function CoursesPage() {
                 <span className="text-brand-emerald text-base">{course.price}</span>
                 <Link
                   href={course.href}
+                  prefetch={false}
                   className="inline-flex items-center gap-1.5 text-brand-emerald hover:text-brand-emerald-hover transition-colors"
                 >
                   Syllabus Details

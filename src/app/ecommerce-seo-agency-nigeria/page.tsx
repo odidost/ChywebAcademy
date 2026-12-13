@@ -1,5 +1,6 @@
 import EcommerceSeoAgencyClient from "./EcommerceSeoAgencyClient";
 import { getPageMetadata } from "@/lib/seo";
+import { POSTAL_ADDRESS_SCHEMA } from "@/lib/location";
 
 export async function generateMetadata() {
   return getPageMetadata("/ecommerce-seo-agency-nigeria", {
@@ -29,11 +30,7 @@ export default function EcommerceSeoAgencyPage() {
           "@type": "LocalBusiness",
           name: "ChyWeb Academy",
           telephone: "0906 762 3555",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Lagos",
-            addressCountry: "NG",
-          },
+          address: POSTAL_ADDRESS_SCHEMA,
         },
         description:
           "Specialist ecommerce SEO agency in Nigeria covering Google Organic search, Google Merchant Center, Answer Engine Optimization (ChatGPT & Perplexity), and Generative Engine Optimization (AI Overviews).",

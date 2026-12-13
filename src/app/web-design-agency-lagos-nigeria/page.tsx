@@ -1,5 +1,6 @@
 import WebDesignAgencyClient from "./WebDesignAgencyClient";
 import { getPageMetadata } from "@/lib/seo";
+import { POSTAL_ADDRESS_SCHEMA } from "@/lib/location";
 
 export async function generateMetadata() {
   return getPageMetadata("/web-design-agency-lagos-nigeria", {
@@ -28,11 +29,7 @@ export default function WebDesignAgencyPage() {
           "@type": "LocalBusiness",
           name: "ChyWeb Digital",
           telephone: "+2349067623555",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Lagos",
-            addressCountry: "NG",
-          },
+          address: POSTAL_ADDRESS_SCHEMA,
         },
         description:
           "Fixed-price conversion web design for B2B and ecommerce brands in Nigeria: corporate websites from ₦350,000, WooCommerce stores from ₦600,000, UX redesigns, and bundled SEO retainers.",

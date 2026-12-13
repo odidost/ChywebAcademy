@@ -27,6 +27,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { CHYWEB_LOCATION } from "@/lib/location";
 
 type TrackFilter = "all" | "seo" | "ads";
 
@@ -429,7 +430,7 @@ const FAQS = [
   },
   {
     q: "How are classes delivered — online or physical?",
-    a: "You can join our live instructor-led online cohorts from any state in Nigeria or opt into our Lagos hybrid sessions with direct mentorship, project feedback, and downloadable toolkits.",
+    a: `You can join our live instructor-led online cohorts from any state in Nigeria or opt into our Lagos hybrid sessions at ${CHYWEB_LOCATION.fullAddress} with direct mentorship, project feedback, and downloadable toolkits.`,
   },
   {
     q: "How long does the training take?",
@@ -1558,7 +1559,9 @@ export default function DigitalMarketingTrainingClient() {
                   </motion.span>
                   <span>Pay in full or 2 flexible installments</span>
                 </span>
-                <span>Admissions Desk: 0906 762 3555 · Corporate team rates</span>
+                <span>
+                  Lagos Campus: {CHYWEB_LOCATION.shortAddress} · Desk: 0906 762 3555
+                </span>
               </div>
             </motion.div>
           </AnimatePresence>

@@ -60,10 +60,10 @@ export default function AiProductivityPage() {
               Supercharge your workflow. Master prompt engineering, generative copywriting, and code co-piloting to automate daily business tasks and work 10x faster.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mb-8">
-              <Link href="/enroll" className="px-8 py-4 rounded-xl bg-[#2258FF] hover:bg-[#1040e6] text-white font-bold text-base shadow-[0_8px_24px_rgba(34,88,255,0.2)] transition-all hover:-translate-y-0.5">
+              <Link href="/enroll" prefetch={false} className="px-8 py-4 rounded-xl bg-[#2258FF] hover:bg-[#1040e6] text-white font-bold text-base shadow-[0_8px_24px_rgba(34,88,255,0.2)] transition-all hover:-translate-y-0.5">
                 Join Next AI Cohort
               </Link>
-              <Link href="#tools" className="px-8 py-4 rounded-xl bg-slate-200/60 border border-slate-355 text-slate-800 font-bold text-base hover:bg-slate-200/80 transition-all">
+              <Link href="#tools" prefetch={false} className="px-8 py-4 rounded-xl bg-slate-200/60 border border-slate-355 text-slate-800 font-bold text-base hover:bg-slate-200/80 transition-all">
                 Explore AI Tools
               </Link>
             </div>
@@ -230,7 +230,7 @@ export default function AiProductivityPage() {
             <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-8 max-w-xl mx-auto">
               Master the exact prompts and tools that elite tech workers use to automate their productivity. Start scaling your output today.
             </p>
-            <Link href="/enroll" className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-brand-emerald hover:bg-brand-emerald-hover text-white font-bold shadow-lg hover:-translate-y-0.5 transition-all">
+            <Link href="/enroll" prefetch={false} className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-brand-emerald hover:bg-brand-emerald-hover text-white font-bold shadow-lg hover:-translate-y-0.5 transition-all">
               Register for AI Course
             </Link>
           </div>

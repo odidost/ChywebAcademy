@@ -1,5 +1,6 @@
 import HealthcareSeoClient from "./HealthcareSeoClient";
 import { getPageMetadata } from "@/lib/seo";
+import { POSTAL_ADDRESS_SCHEMA } from "@/lib/location";
 
 export async function generateMetadata() {
   return getPageMetadata("/seo-for-healthcare-nigeria", {
@@ -29,11 +30,7 @@ export default function HealthcareSeoPage() {
         url: "https://chyweb.com.ng/seo-for-healthcare-nigeria",
         telephone: "0906 762 3555",
         email: "chywebacademy@gmail.com",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Lagos",
-          addressCountry: "NG",
-        },
+        address: POSTAL_ADDRESS_SCHEMA,
         description:
           "Specialist medical SEO agency in Nigeria. Symptom-based search rankings, Google Business Profile local 3-packs, and Answer Engine Optimization (AEO/GEO).",
       },

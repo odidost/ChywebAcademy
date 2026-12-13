@@ -163,6 +163,8 @@ export default function HotelRoiCalculator({ onOpenAuditModal }: HotelRoiCalcula
             <img
               src="/images/luxury_hotel_suite.jpg"
               alt="Luxury hotel direct booking savings in Lagos"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700"
             />
             {/* Vibrant ChyWeb Royal Gradient Overlay */}

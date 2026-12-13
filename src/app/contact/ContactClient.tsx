@@ -16,12 +16,14 @@ import {
   Mail,
   MapPin,
   MessageCircle,
+  Navigation,
   Phone,
   Send,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { CHYWEB_LOCATION } from "@/lib/location";
 
 type InquiryCategory = "agency" | "academy" | "corporate";
 
@@ -92,7 +94,7 @@ const QUICK_FAQS = [
   },
   {
     q: "Can we meet in person in Lagos or over Google Meet?",
-    a: "Yes. Both physical consultations in Lagos and scheduled Google Meet/Zoom strategy sessions are available once you lock in a time via WhatsApp or the form above.",
+    a: `Yes. Visit our office at ${CHYWEB_LOCATION.fullAddress} or book a Google Meet/Zoom strategy session via WhatsApp or the form above.`,
   },
   {
     q: "Do you accept instalment payments for training or projects?",
@@ -116,7 +118,8 @@ export default function ContactClient() {
     subject: string;
     message: string;
   } | null>(null);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedField, setCopiedField] = useState<"email" | "address" | null>(null);
+  const [showCampusMap, setShowCampusMap] = useState(false);
 
   const handleCategoryChange = (next: InquiryCategory) => {
     setCategory(next);
@@ -126,11 +129,11 @@ export default function ContactClient() {
     }));
   };
 
-  const handleCopyEmail = async () => {
+  const handleCopyText = async (field: "email" | "address", value: string) => {
     try {
-      await navigator.clipboard.writeText("chywebacademy@gmail.com");
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2200);
+      await navigator.clipboard.writeText(value);
+      setCopiedField(field);
+      setTimeout(() => setCopiedField(null), 2200);
     } catch {
       // Clipboard fallback ignored safely
     }
@@ -478,10 +481,10 @@ export default function ContactClient() {
                       </a>
                       <button
                         type="button"
-                        onClick={handleCopyEmail}
+                        onClick={() => handleCopyText("email", "chywebacademy@gmail.com")}
                         className="inline-flex items-center gap-1 rounded-full border border-[#CBD5E1] bg-white hover:border-[#4353FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#475569] transition-colors cursor-pointer"
                       >
-                        {copiedEmail ? (
+                        {copiedField === "email" ? (
                           <>
                             <Check size={11} className="text-[#059669]" />
                             <span className="text-[#059669]">Copied</span>
@@ -502,21 +505,49 @@ export default function ContactClient() {
                   <div className="w-10 h-10 rounded-xl bg-[#EEF0FF] border border-[#4353FF]/15 flex items-center justify-center text-[#4353FF] shrink-0">
                     <MapPin size={18} />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] block">
-                      Headquarters &amp; Delivery
+                      Lagos Office &amp; Training Campus
                     </span>
-                    <p className="text-sm font-bold text-[#0B0F19] mt-0.5">
-                      Lagos, Nigeria · Serving Global Clients
+                    <p className="text-sm font-bold text-[#0B0F19] mt-0.5 leading-snug">
+                      {CHYWEB_LOCATION.fullAddress}
                     </p>
-                    <p className="text-xs text-[#64748B] mt-0.5">
-                      In-person executive meetings &amp; physical academy classes in Lagos, plus live
-                      remote execution worldwide.
+                    <p className="text-xs text-[#64748B] mt-1">
+                      Physical executive strategy meetings &amp; hybrid academy sessions in Lagos,
+                      plus remote delivery worldwide.
                     </p>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleCopyText("address", CHYWEB_LOCATION.fullAddress)}
+                        className="inline-flex items-center gap-1 rounded-full border border-[#CBD5E1] bg-white hover:border-[#4353FF] px-2.5 py-1 text-[11px] font-semibold text-[#475569] transition-colors cursor-pointer"
+                      >
+                        {copiedField === "address" ? (
+                          <>
+                            <Check size={11} className="text-[#059669]" />
+                            <span className="text-[#059669]">Address Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy size={11} />
+                            <span>Copy Address</span>
+                          </>
+                        )}
+                      </button>
+                      <a
+                        href={CHYWEB_LOCATION.googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#EEF0FF] hover:bg-[#4353FF] text-[#4353FF] hover:text-white px-2.5 py-1 text-[11px] font-bold transition-colors"
+                      >
+                        <Navigation size={11} />
+                        <span>Google Maps</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
 
-                {/* Hours */}
+                {/* Hours & Campus Visit */}
                 <div className="flex items-start gap-3.5">
                   <div className="w-10 h-10 rounded-xl bg-[#EEF0FF] border border-[#4353FF]/15 flex items-center justify-center text-[#4353FF] shrink-0">
                     <Clock size={18} />
@@ -528,12 +559,21 @@ export default function ContactClient() {
                     <p className="text-sm font-bold text-[#0B0F19] mt-0.5">
                       Mon – Sat: 9:00 AM – 6:00 PM WAT
                     </p>
+                    <a
+                      href={CHYWEB_LOCATION.visitWhatsAppUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1.5 inline-flex items-center gap-1 text-xs font-bold text-[#059669] hover:underline"
+                    >
+                      <MessageCircle size={12} />
+                      <span>Book an in-person office visit →</span>
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Process Card (Replaces Legacy Fake Map Placeholder) */}
+            {/* Process Card + Lightweight Click-to-Load Campus Map */}
             <div className="rounded-3xl border border-[#E2E8F0] bg-[#F7F9FF] p-7 sm:p-8 shadow-[0_14px_34px_-16px_rgba(11,15,25,0.06)]">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#059669] mb-4">
                 <ShieldCheck size={15} />
@@ -578,23 +618,56 @@ export default function ContactClient() {
                 </li>
               </ol>
 
-              <div className="mt-6 pt-5 border-t border-[#E2E8F0] flex flex-wrap gap-4 text-xs font-bold">
-                <Link
-                  href="/pricing"
-                  prefetch={false}
-                  className="inline-flex items-center gap-1 text-[#4353FF] hover:underline"
-                >
-                  <span>Compare Agency Packages</span>
-                  <ArrowUpRight size={13} />
-                </Link>
-                <Link
-                  href="/student-work"
-                  prefetch={false}
-                  className="inline-flex items-center gap-1 text-[#0B0F19] hover:text-[#4353FF]"
-                >
-                  <span>See Portfolio &amp; Student Work</span>
-                  <ArrowUpRight size={13} />
-                </Link>
+              <div className="mt-6 pt-5 border-t border-[#E2E8F0]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div>
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#4353FF] block">
+                      Awoyaya Campus Landmark
+                    </span>
+                    <p className="text-xs font-semibold text-[#475569]">
+                      {CHYWEB_LOCATION.landmark}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowCampusMap((prev) => !prev)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white hover:border-[#4353FF] px-3 py-1.5 text-[11px] font-bold text-[#0B0F19] transition-colors cursor-pointer"
+                  >
+                    <MapPin size={12} className="text-[#4353FF]" />
+                    <span>{showCampusMap ? "Hide Map" : "Load Interactive Map"}</span>
+                  </button>
+                </div>
+
+                {showCampusMap && (
+                  <div className="mt-2 rounded-2xl overflow-hidden border border-[#CBD5E1] bg-white h-56">
+                    <iframe
+                      title="ChyWeb Digital & Academy — 1 Molat Plaza, Gbetu New Road, Awoyaya, Ibeju-Lekki"
+                      src={CHYWEB_LOCATION.googleMapsEmbedUrl}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      className="w-full h-full border-0"
+                    />
+                  </div>
+                )}
+
+                <div className="mt-4 flex flex-wrap gap-4 text-xs font-bold">
+                  <Link
+                    href="/pricing"
+                    prefetch={false}
+                    className="inline-flex items-center gap-1 text-[#4353FF] hover:underline"
+                  >
+                    <span>Compare Agency Packages</span>
+                    <ArrowUpRight size={13} />
+                  </Link>
+                  <Link
+                    href="/student-work"
+                    prefetch={false}
+                    className="inline-flex items-center gap-1 text-[#0B0F19] hover:text-[#4353FF]"
+                  >
+                    <span>See Portfolio &amp; Student Work</span>
+                    <ArrowUpRight size={13} />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

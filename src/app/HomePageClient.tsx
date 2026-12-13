@@ -1348,6 +1348,7 @@ export default function HomePageClient() {
                 </a>
                 <Link
                   href="/seo-agency-nigeria"
+                  prefetch={false}
                   className="inline-flex items-center justify-center gap-1.5 px-6 py-3.5 rounded-full bg-white hover:bg-[#F7F8FC] text-[#0F172A] border border-[#E5E7EB] hover:border-[#4353FF] font-semibold text-sm transition-colors"
                 >
                   <span>SEO Results</span>
@@ -1439,6 +1440,7 @@ export default function HomePageClient() {
                 </a>
                 <Link
                   href="/student-work"
+                  prefetch={false}
                   className="inline-flex items-center justify-center gap-1.5 px-6 py-3.5 rounded-full bg-white hover:bg-[#F7F8FC] text-[#0F172A] border border-[#E5E7EB] hover:border-[#4353FF] font-semibold text-sm transition-colors"
                 >
                   <span>View Portfolio</span>
@@ -1591,6 +1593,7 @@ export default function HomePageClient() {
                 </div>
                 <Link
                   href="/seo-agency-nigeria"
+                  prefetch={false}
                   className="text-xs font-bold text-[#4353FF] hover:underline inline-flex items-center gap-1"
                 >
                   <span>Explore dedicated SEO Agency page</span>
@@ -1776,6 +1779,7 @@ export default function HomePageClient() {
             </div>
             <Link
               href="/digital-marketing-training-nigeria"
+              prefetch={false}
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white hover:bg-[#4353FF] text-[#4353FF] hover:text-white border border-[#4353FF]/25 text-xs font-bold transition-colors flex-shrink-0"
             >
               <span>View Digital Marketing Training</span>

@@ -1,5 +1,6 @@
 import RealEstateWebDesignClient from "./RealEstateWebDesignClient";
 import { getPageMetadata } from "@/lib/seo";
+import { POSTAL_ADDRESS_SCHEMA } from "@/lib/location";
 
 export async function generateMetadata() {
   return getPageMetadata("/real-estate-web-designer-nigeria", {
@@ -28,11 +29,7 @@ export default function RealEstateWebDesignPage() {
         url: "https://chyweb.com.ng/real-estate-web-designer-nigeria",
         telephone: "0906 762 3555",
         email: "chywebacademy@gmail.com",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Lagos",
-          addressCountry: "NG",
-        },
+        address: POSTAL_ADDRESS_SCHEMA,
         description:
           "Specialist real estate web design in Nigeria. High-converting listing funnels, instant lead notifications, and developer project sites built for speed and trust.",
       },

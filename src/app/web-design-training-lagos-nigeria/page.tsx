@@ -1,5 +1,6 @@
 import WebDesignTrainingClient from "./WebDesignTrainingClient";
 import { getPageMetadata } from "@/lib/seo";
+import { POSTAL_ADDRESS_SCHEMA } from "@/lib/location";
 
 export async function generateMetadata() {
   return getPageMetadata("/web-design-training-lagos-nigeria", {
@@ -30,6 +31,7 @@ export default function WebDesignTrainingLagosPage() {
           "@type": "Organization",
           name: "ChyWeb Academy",
           sameAs: "https://chyweb.com.ng",
+          address: POSTAL_ADDRESS_SCHEMA,
         },
         offers: [
           {

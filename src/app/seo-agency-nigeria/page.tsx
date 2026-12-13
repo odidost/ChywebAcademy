@@ -1,5 +1,6 @@
 import SeoAgencyClient from "./SeoAgencyClient";
 import { getPageMetadata } from "@/lib/seo";
+import { POSTAL_ADDRESS_SCHEMA } from "@/lib/location";
 
 export async function generateMetadata() {
   return getPageMetadata("/seo-agency-nigeria", {
@@ -30,11 +31,7 @@ export default function SeoAgencyNigeriaPage() {
           "@type": "LocalBusiness",
           name: "ChyWeb Academy",
           telephone: "+2349067623555",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Lagos",
-            addressCountry: "NG",
-          },
+          address: POSTAL_ADDRESS_SCHEMA,
         },
         description:
           "Top-ranking SEO agency for B2B and ecommerce brands in Nigeria. Technical SEO, keyword research, content marketing, link building, local SEO, and AI visibility across Google AI Overview, ChatGPT, and Perplexity.",

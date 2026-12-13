@@ -725,6 +725,8 @@ export default function HotelSeoAgencyClient() {
                   <img
                     src="/images/hospitality_seo_maps.jpg"
                     alt="Guest Searching Google Maps for Hotels in Lagos"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
@@ -839,6 +841,8 @@ export default function HotelSeoAgencyClient() {
                   <img
                     src="/images/hotel_lobby_lagos.jpg"
                     alt="Luxury Hotel Lobby Lagos AI Overview Entity"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
@@ -953,6 +957,8 @@ export default function HotelSeoAgencyClient() {
           <img
             src="/images/luxury_hotel_suite.jpg"
             alt="How Local SEO, AEO, and GEO Work Together"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover brightness-40"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#2258FF]/95 via-[#1240e3]/92 to-[#0a1e64]/95" />
@@ -1295,6 +1301,7 @@ export default function HotelSeoAgencyClient() {
             </button>
             <Link
               href="/seo-training-lagos-nigeria"
+              prefetch={false}
               className="w-full sm:w-auto px-7 py-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition-all flex items-center justify-center gap-2"
             >
               <span>Explore SEO Training in Nigeria →</span>
@@ -1355,6 +1362,8 @@ export default function HotelSeoAgencyClient() {
           <img
             src="/images/luxury_hotel_suite.jpg"
             alt="Luxury Hotel SEO Nigeria"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover brightness-40"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#2258FF]/95 via-[#1240e3]/92 to-[#0a1e64]/95" />

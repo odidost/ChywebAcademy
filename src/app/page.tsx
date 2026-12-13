@@ -1,5 +1,6 @@
 import HomePageClient from "./HomePageClient";
 import { getPageMetadata } from "@/lib/seo";
+import { POSTAL_ADDRESS_SCHEMA } from "@/lib/location";
 
 export async function generateMetadata() {
   return getPageMetadata("/", {
@@ -28,11 +29,7 @@ export default function HomePage() {
         alternateName: "ChyWeb Academy",
         telephone: "+2349067623555",
         email: "chywebacademy@gmail.com",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Lagos",
-          addressCountry: "NG",
-        },
+        address: POSTAL_ADDRESS_SCHEMA,
         description:
           "Digital marketing agency in Lagos, Nigeria helping businesses grow with Web Design, SEO, AEO & AI Search, and Paid Meta Ads as one integrated system.",
       },

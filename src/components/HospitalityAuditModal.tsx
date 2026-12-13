@@ -154,6 +154,8 @@ export default function HospitalityAuditModal({
                     <img
                       src="/images/luxury_hotel_suite.jpg"
                       alt="Luxury Suite"
+                      loading="lazy"
+                      decoding="async"
                       className="absolute inset-0 w-full h-full object-cover opacity-15 mix-blend-overlay pointer-events-none"
                     />
 

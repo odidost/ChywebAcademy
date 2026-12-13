@@ -637,6 +637,8 @@ export default function HospitalityWebDesignClient() {
               <img
                 src="/images/luxury_resort_lagos.jpg"
                 alt="Luxury Resort Lagos"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000"
               />
               {/* High-Contrast Dual-Layer Blue Gradient Scrim */}
@@ -708,6 +710,8 @@ export default function HospitalityWebDesignClient() {
             <img
               src="/images/hotel_lobby_lagos.jpg"
               alt="Hospitality Website Architecture"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000"
             />
             <div className="absolute inset-0 bg-gradient-to-br from-[#0a1e64]/95 via-[#1040E6]/88 to-[#2258FF]/82 backdrop-blur-[0.5px]" />
@@ -884,6 +888,8 @@ export default function HospitalityWebDesignClient() {
                     <img
                       src="/images/vibrant_dining_restaurant.jpg"
                       alt="Packed Lively Restaurant with Happy Diners in Lekki Lagos"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-[380px] object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0a1e64]/90 via-[#0a1e64]/20 to-transparent flex items-end p-6 text-white">
@@ -1080,6 +1086,8 @@ export default function HospitalityWebDesignClient() {
           <img
             src="/images/luxury_hotel_suite.jpg"
             alt="Luxury Hospitality Architecture"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000"
           />
           {/* Royal ChyWeb Blue to Deep Indigo Gradient Scrim */}

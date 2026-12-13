@@ -56,10 +56,10 @@ export default function GraphicDesignPage() {
               Master Photoshop, Illustrator, and Canva. Learn visual principles and design professional brand assets for global clients.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mb-8">
-              <Link href="/enroll" className="px-8 py-4 rounded-xl bg-[#2258FF] hover:bg-[#1040e6] text-white font-bold text-base shadow-[0_8px_24px_rgba(34,88,255,0.2)] transition-all hover:-translate-y-0.5">
+              <Link href="/enroll" prefetch={false} className="px-8 py-4 rounded-xl bg-[#2258FF] hover:bg-[#1040e6] text-white font-bold text-base shadow-[0_8px_24px_rgba(34,88,255,0.2)] transition-all hover:-translate-y-0.5">
                 Join Next Design Cohort
               </Link>
-              <Link href="#tools" className="px-8 py-4 rounded-xl bg-slate-200/60 border border-slate-355 text-slate-800 font-bold text-base hover:bg-slate-200/80 transition-all">
+              <Link href="#tools" prefetch={false} className="px-8 py-4 rounded-xl bg-slate-200/60 border border-slate-355 text-slate-800 font-bold text-base hover:bg-slate-200/80 transition-all">
                 Learn Photoshop & Illustrator
               </Link>
             </div>
@@ -195,7 +195,7 @@ export default function GraphicDesignPage() {
             <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-8 max-w-xl mx-auto">
               Master the exact software layouts and principles that creative studios use to design professional assets.
             </p>
-            <Link href="/enroll" className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-brand-emerald hover:bg-brand-emerald-hover text-white font-bold shadow-lg hover:-translate-y-0.5 transition-all">
+            <Link href="/enroll" prefetch={false} className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-brand-emerald hover:bg-brand-emerald-hover text-white font-bold shadow-lg hover:-translate-y-0.5 transition-all">
               Register for Graphic Design Course
             </Link>
           </div>

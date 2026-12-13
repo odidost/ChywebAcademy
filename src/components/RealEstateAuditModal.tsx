@@ -159,6 +159,8 @@ export default function RealEstateAuditModal({
                   <img
                     src="/images/real_estate_developer_lagos.jpg"
                     alt="Luxury Development"
+                    loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-overlay pointer-events-none"
                   />
 

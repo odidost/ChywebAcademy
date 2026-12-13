@@ -152,6 +152,7 @@ export default function HospitalityClusterNav({
                   ) : (
                     <Link
                       href={srv.href}
+                      prefetch={false}
                       className="text-xs font-black text-[#2258FF] group-hover:text-[#1240e3] flex items-center gap-1.5 transition-colors"
                     >
                       <span>Explore Service Details</span>
@@ -202,6 +203,7 @@ export default function HospitalityClusterNav({
               ) : (
                 <Link
                   href="/hospitality-audit"
+                  prefetch={false}
                   className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#2258FF] to-[#1240e3] hover:from-[#1b4ae8] hover:to-[#0c33be] text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-1.5 text-center"
                 >
                   <span>Open Dedicated Audit Page</span>

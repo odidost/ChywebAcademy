@@ -109,6 +109,7 @@ export default function PricingPage() {
                 </div>
                 <Link
                   href="/enroll"
+                  prefetch={false}
                   className={`w-full text-center py-3.5 rounded-xl font-bold text-sm transition-all ${
                     plan.isFeatured
                       ? "bg-brand-emerald hover:bg-brand-emerald-hover text-white shadow-lg"

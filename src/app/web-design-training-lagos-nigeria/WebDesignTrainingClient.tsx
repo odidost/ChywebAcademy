@@ -15,6 +15,7 @@ import {
   Code2,
   Cpu,
   Layers,
+  MapPin,
   Maximize2,
   MessageCircle,
   Play,
@@ -26,6 +27,7 @@ import {
   X,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { CHYWEB_LOCATION } from "@/lib/location";
 
 type TrackFilter = "all" | "frontend" | "fullstack";
 
@@ -578,7 +580,7 @@ const FAQS = [
   },
   {
     q: "How are classes delivered and how is certification graded?",
-    a: "Classes run across 10 practical weeks—online live across Nigeria or via Lagos hybrid checkpoints. Passing score is 70% across weekly assignments, 4 practical projects, and your capstone defence (70–79% Credit, 80–89% Excellent, 90–100% Distinction).",
+    a: `Classes run across 10 practical weeks—online live across Nigeria or via Lagos hybrid sessions at ${CHYWEB_LOCATION.fullAddress}. Passing score is 70% across weekly assignments, 4 practical projects, and your capstone defence (70–79% Credit, 80–89% Excellent, 90–100% Distinction).`,
   },
   {
     q: "How much is tuition and can I pay in installments?",
@@ -747,7 +749,7 @@ export default function WebDesignTrainingClient() {
             className="inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-amber-400/15 px-4 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-100 mb-4"
           >
             <span className="w-2 h-2 rounded-full bg-[#6EE7B7] animate-pulse" />
-            <span>10-Week Cohort Enrolling Now · Limited Seats</span>
+            <span>10-Week Cohort Starts Friday, Jan 29, 2027 · Limited Seats</span>
           </motion.span>
 
           <motion.h1
@@ -773,18 +775,32 @@ export default function WebDesignTrainingClient() {
             websites and web applications—from landing pages to booking apps.
           </motion.p>
 
-          <motion.a
-            href="#trainer"
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4, delay: 0.15 }}
-            className="inline-flex items-center gap-2.5 rounded-full bg-white/12 border border-white/20 px-4 py-1.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 transition-colors mb-7"
+            className="flex flex-col items-center gap-2.5 mb-7"
           >
-            <span className="w-6 h-6 rounded-full bg-white text-[#4353FF] font-extrabold text-[10px] flex items-center justify-center">
-              SO
-            </span>
-            <span>Taught by Stephen Odido &amp; Oko David · ChyWeb Digital</span>
-          </motion.a>
+            <a
+              href="#trainer"
+              className="inline-flex items-center gap-2.5 rounded-full bg-white/12 border border-white/20 px-4 py-1.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 transition-colors"
+            >
+              <span className="w-6 h-6 rounded-full bg-white text-[#4353FF] font-extrabold text-[10px] flex items-center justify-center">
+                SO
+              </span>
+              <span>Taught by Stephen Odido &amp; Oko David · ChyWeb Digital</span>
+            </a>
+
+            <a
+              href={CHYWEB_LOCATION.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 px-3.5 py-1 text-[11px] sm:text-xs font-semibold text-[#E0E7FF] hover:bg-white/20 hover:text-white transition-colors"
+            >
+              <MapPin size={13} className="text-[#6EE7B7] shrink-0" />
+              <span>{CHYWEB_LOCATION.fullAddress}</span>
+            </a>
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -1760,7 +1776,7 @@ export default function WebDesignTrainingClient() {
               <div className="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-white/15">
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#93A4FF]">
-                    Reserve Your Seat · 10-Week Cohort
+                    Reserve Your Seat · Starts Friday, Jan 29, 2027
                   </span>
                   <h3 className="text-xl sm:text-2xl font-extrabold text-white mt-0.5">
                     Complete Your Web Design Registration
@@ -1918,7 +1934,7 @@ export default function WebDesignTrainingClient() {
                   <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
                     <span className="inline-flex items-center gap-1.5">
                       <ShieldCheck size={14} className="text-[#10B981]" />
-                      <span>Questions about tuition or corporate training?</span>
+                      <span>Lagos Campus: {CHYWEB_LOCATION.shortAddress}</span>
                     </span>
                     <a
                       href={whatsappSelectedUrl}
@@ -2082,7 +2098,7 @@ export default function WebDesignTrainingClient() {
             <div className="rounded-2xl bg-[#0B0F19]/95 backdrop-blur-md border border-white/15 px-4 py-3 shadow-[0_16px_40px_rgba(11,15,25,0.35)] flex items-center justify-between gap-3 text-white">
               <div className="min-w-0">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-[#93A4FF] truncate">
-                  10-Week Cohort · Lagos &amp; Online
+                  Starts Fri, Jan 29, 2027 · Lagos &amp; Online
                 </div>
                 <div className="text-xs sm:text-sm font-extrabold text-white truncate">
                   Web Design Training Lagos · ₦120,000
