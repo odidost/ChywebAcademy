@@ -665,7 +665,7 @@ export default function DigitalMarketingTrainingClient() {
             className="w-full max-w-2xl grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-6 border-t border-white/20"
           >
             {[
-              { label: "Format", value: "Online & Lagos" },
+              { label: "Class Format", value: "Virtual & Physical Class" },
               { label: "Duration", value: "4–10 Weeks" },
               { label: "Practice", value: "10 Real Labs" },
               { label: "Outcome", value: "Verified Certificate" },
@@ -674,7 +674,7 @@ export default function DigitalMarketingTrainingClient() {
                 key={spec.label}
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.18 }}
-                className="rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 text-center backdrop-blur-xs hover:bg-white/15 transition-colors"
+                className="rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 text-center backdrop-blur-xs hover:bg-white/15 transition-colors flex flex-col justify-center"
               >
                 <div className="text-[10px] font-bold uppercase tracking-wider text-[#E0E7FF]">
                   {spec.label}
