@@ -63,10 +63,10 @@ export default function GrandSlamOfferCard({
 
   return (
     <section className="w-full py-16 px-4 sm:px-6 relative">
-      <div className="max-w-5xl mx-auto rounded-[36px] bg-white border-2 border-[#2258FF]/25 p-6 sm:p-12 text-slate-900 shadow-[0_20px_60px_rgba(34,88,255,0.1)] relative overflow-hidden">
+      <div className="max-w-5xl mx-auto rounded-[36px] bg-white border-2 border-[#4353FF]/25 p-6 sm:p-12 text-slate-900 shadow-[0_20px_60px_rgba(34,88,255,0.1)] relative overflow-hidden">
         {/* Decorative graphic glow accents */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#2258FF]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-amber-400/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#4353FF]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-[#4353FF]/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 relative z-10">
@@ -74,7 +74,7 @@ export default function GrandSlamOfferCard({
             <Flame size={14} className="text-amber-500 animate-pulse" />
             <span>{badge}</span>
           </div>
-          <h3 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-slate-900">
+          <h3 className="font-soro-display text-2xl sm:text-4xl !font-normal tracking-[-0.02em] leading-tight text-[#0B0F19]">
             {title}
           </h3>
           <p className="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">
@@ -84,17 +84,17 @@ export default function GrandSlamOfferCard({
 
         {/* Stack Items */}
         <div className="space-y-4 mb-8 relative z-10">
-          <div className="text-xs font-black uppercase tracking-widest text-[#2258FF] mb-2 flex items-center gap-1.5">
+          <div className="text-xs font-black uppercase tracking-widest text-[#4353FF] mb-2 flex items-center gap-1.5">
             <Sparkles size={14} />
             The Core Done-For-You Deliverables:
           </div>
           {stackItems.map((item, idx) => (
             <div
               key={idx}
-              className="flex flex-col sm:flex-row sm:items-center justify-between p-4.5 rounded-2xl bg-slate-50/80 border border-slate-200/90 hover:border-[#2258FF]/50 hover:bg-white hover:shadow-md transition-all gap-2 sm:gap-4"
+              className="flex flex-col sm:flex-row sm:items-center justify-between p-4.5 rounded-2xl bg-slate-50/80 border border-slate-200/90 hover:border-[#4353FF]/50 hover:bg-white hover:shadow-md transition-all gap-2 sm:gap-4"
             >
               <div className="flex items-start gap-3">
-                <div className="w-7 h-7 rounded-full bg-[#2258FF]/10 text-[#2258FF] flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-7 h-7 rounded-full bg-[#4353FF]/10 text-[#4353FF] flex items-center justify-center flex-shrink-0 mt-0.5">
                   <Check size={15} className="stroke-[3]" />
                 </div>
                 <div>
@@ -171,7 +171,7 @@ export default function GrandSlamOfferCard({
           </div>
           <button
             onClick={onClaim}
-            className="inline-flex items-center gap-3 px-8 sm:px-12 py-4 rounded-2xl bg-[#2258FF] hover:bg-[#1040e6] text-white font-black text-sm sm:text-base shadow-[0_12px_28px_rgba(34,88,255,0.35)] transition-all hover:scale-105 cursor-pointer"
+            className="inline-flex items-center gap-3 px-8 sm:px-12 py-4 rounded-2xl bg-[#4353FF] hover:bg-[#3444EB] text-white font-black text-sm sm:text-base shadow-[0_12px_28px_rgba(34,88,255,0.35)] transition-all hover:scale-105 cursor-pointer"
           >
             <span>Claim Your Free Strategy Audit & Grand Slam Plan →</span>
           </button>

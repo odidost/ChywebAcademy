@@ -83,7 +83,7 @@ export default function EcommerceSeoAgencyClient() {
   const specializedIndustries = [
     {
       id: "fashion",
-      icon: <Shirt size={20} className="text-[#2258FF]" />,
+      icon: <Shirt size={20} className="text-[#4353FF]" />,
       title: "Fashion and Clothing",
       desc: "Sizing-specific searches, trend-driven content, and seasonal collection optimization.",
       tag: "Seasonal Collections",
@@ -229,7 +229,7 @@ export default function EcommerceSeoAgencyClient() {
             href="https://chyweb.com.ng/blog/best-aeo-agency-in-nigeria-2026-guide-to-ai-search"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#2258FF] font-bold underline hover:text-[#1040e6]"
+            className="text-[#4353FF] font-bold underline hover:text-[#3444EB]"
           >
             what Answer Engine Optimization actually involves
           </a>
@@ -248,7 +248,7 @@ export default function EcommerceSeoAgencyClient() {
             href="https://chyweb.com.ng/blog/best-ai-seo-agency-in-nigeria-rank-in-ai-overviews"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#2258FF] font-bold underline hover:text-[#1040e6]"
+            className="text-[#4353FF] font-bold underline hover:text-[#3444EB]"
           >
             AI-powered SEO
           </a>
@@ -423,28 +423,28 @@ export default function EcommerceSeoAgencyClient() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-slate-900 font-sans selection:bg-[#2258FF] selection:text-white pb-16 md:pb-0">
+    <div className="min-h-screen bg-[#F7F8FC] text-slate-900 font-sans selection:bg-[#4353FF] selection:text-white pb-16 md:pb-0">
       {/* =========================================================================
           HERO SECTION: SINGLE-COLUMN LUXURY ARCHITECTURE
       ========================================================================= */}
-      <section className="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden bg-gradient-to-b from-[#F2EFE9] via-[#FAF9F5] to-[#FDFBF7] border-b border-slate-200/80">
+      <section className="relative pt-24 pb-20 sm:pt-28 sm:pb-24 overflow-hidden bg-gradient-to-br from-[#4353FF] via-[#3444EB] to-[#2332D0] text-white rounded-b-[40px] sm:rounded-b-[52px] shadow-xl z-10">
         {/* Architectural Grid & Ambient Aura */}
-        <div className="absolute inset-0 bg-[radial-gradient(#2258FF_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.06] pointer-events-none" />
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-gradient-to-tr from-[#2258FF]/15 to-amber-300/15 blur-[120px] pointer-events-none rounded-full" />
+        <div className="absolute -top-24 -right-24 w-[480px] h-[480px] bg-white/10 blur-[140px] rounded-full pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-gradient-to-tr from-[#4353FF]/15 to-amber-300/15 blur-[120px] pointer-events-none rounded-full" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           {/* Eyebrow Status Capsule */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-sm text-slate-800 text-xs font-black uppercase tracking-wider mb-6">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#2258FF] animate-ping" />
-            <span className="text-[#2258FF]">Ecommerce SEO Agency in Nigeria</span>
-            <span className="text-slate-300">•</span>
-            <span className="text-slate-600 font-bold">Google Shopping • AEO AI Answers • GEO Engine</span>
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 shadow-sm text-white text-xs font-black uppercase tracking-wider mb-6">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
+            <span className="text-white font-extrabold">Ecommerce SEO Agency in Nigeria</span>
+            <span className="text-white/40">•</span>
+            <span className="text-[#E0E7FF] font-semibold">Google Shopping • AEO AI Answers • GEO Engine</span>
           </div>
 
           {/* Centered H1 Main Keyword Heading */}
-          <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black text-slate-900 tracking-tight leading-[1.12] mb-3 max-w-3xl mx-auto">
+          <h1 className="font-soro-display !font-normal !text-white text-3xl sm:text-5xl lg:text-[54px] font-black  tracking-tight leading-[1.12] mb-3 max-w-3xl mx-auto">
             Ecommerce SEO Agency{" "}
-            <span className="relative inline-block text-[#2258FF]">
+            <span className="relative inline-block text-white font-extrabold">
               in Nigeria
               <svg
                 className="absolute -bottom-1.5 left-0 w-full h-3 text-amber-400"
@@ -463,12 +463,12 @@ export default function EcommerceSeoAgencyClient() {
           </h1>
 
           {/* H2 Value Subheadline */}
-          <h2 className="text-xl sm:text-2xl lg:text-[28px] font-extrabold text-slate-800 mb-6">
+          <h2 className="text-xl sm:text-2xl lg:text-[28px] font-semibold !text-[#E0E7FF] mb-5">
             We Get Your Products Found on Google, ChatGPT &amp; AI Search
           </h2>
 
           {/* Subtitle & Value Proposition */}
-          <p className="text-slate-800 text-lg sm:text-xl lg:text-[22px] leading-snug mb-6 font-bold max-w-3xl mx-auto">
+          <p className="text-[#E0E7FF] text-base sm:text-lg lg:text-xl leading-relaxed mb-7 font-medium max-w-3xl mx-auto">
             Nigeria's ecommerce SEO agency, built for Google, AEO, and GEO, not just rankings.
           </p>
 
@@ -476,7 +476,7 @@ export default function EcommerceSeoAgencyClient() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mb-4">
             <button
               onClick={() => openAudit()}
-              className="w-full sm:w-auto px-9 py-4 rounded-2xl bg-gradient-to-r from-[#2258FF] to-[#1442e6] hover:from-[#1b4ae8] hover:to-[#0d34c2] text-white font-black text-base shadow-[0_14px_34px_rgba(34,88,255,0.36)] transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(34,88,255,0.45)] flex items-center justify-center gap-2.5 group cursor-pointer"
+              className="w-full sm:w-auto px-9 py-4 rounded-full bg-white hover:bg-[#F7F8FC] text-[#0B0F19] font-extrabold text-base shadow-xl transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(67,83,255,0.45)] flex items-center justify-center gap-2.5 group cursor-pointer"
             >
               <span>Book a Free SEO Audit →</span>
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
@@ -486,20 +486,20 @@ export default function EcommerceSeoAgencyClient() {
               href="https://wa.me/2349067623555?text=Hello%20ChyWeb%20Academy%2C%20I%20want%20a%20free%20ecommerce%20SEO%20audit%20for%20my%20store."
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-300/90 text-slate-900 font-extrabold text-base hover:bg-slate-50 hover:border-[#2258FF]/50 transition-all flex items-center justify-center gap-2.5 shadow-sm hover:-translate-y-0.5"
+              className="w-full sm:w-auto px-8 py-4 rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-white font-bold text-base hover:bg-white/20 transition-all flex items-center justify-center gap-2.5 shadow-sm hover:-translate-y-0.5"
             >
               <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <PhoneCall size={18} className="text-[#2258FF]" />
+              <PhoneCall size={18} className="text-[#93C5FD]" />
               <span>WhatsApp: 0906 762 3555</span>
             </a>
           </div>
 
-          <div className="text-xs text-slate-500 font-medium mb-6">
+          <div className="text-xs text-[#E0E7FF]/85 font-medium mb-7">
             Free store audit. No obligation.
           </div>
 
           {/* Floating Revenue Proof Pill */}
-          <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-sm text-xs sm:text-sm font-semibold text-slate-800 mb-8">
+          <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/12 border border-white/20 text-xs sm:text-sm font-semibold text-white mb-8">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
             <span>
               Nigeria ranks <strong>4th globally in AI-assisted shopping</strong>. Mobile drives <strong>82% of online orders</strong>. Is your store built for either?
@@ -507,17 +507,17 @@ export default function EcommerceSeoAgencyClient() {
           </div>
 
           {/* Micro-Trust Badges */}
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-slate-700 font-bold mb-12">
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-slate-200/90 shadow-xs">
-              <Smartphone size={16} className="text-[#2258FF]" />
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-white font-bold mb-10">
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-sm border border-white/20 text-white">
+              <Smartphone size={16} className="text-[#93C5FD]" />
               <span>82%+ Mobile-Driven Orders</span>
             </div>
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-slate-200/90 shadow-xs">
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-sm border border-white/20 text-white">
               <Bot size={16} className="text-emerald-500" />
               <span>#4 Globally in AI Shopping Adoption</span>
             </div>
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-slate-200/90 shadow-xs">
-              <Sparkles size={16} className="text-amber-500" />
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-sm border border-white/20 text-white">
+              <Sparkles size={16} className="text-[#93C5FD]" />
               <span>Google Shopping &amp; AEO Extraction</span>
             </div>
           </div>
@@ -525,9 +525,9 @@ export default function EcommerceSeoAgencyClient() {
 
         {/* Centered Single-Column Visual Showcase */}
         <div className="w-full max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="rounded-[32px] overflow-hidden shadow-[0_25px_65px_rgba(34,88,255,0.18)] border-4 border-white/90 relative group bg-[#1040E6]">
+          <div className="rounded-[32px] overflow-hidden shadow-2xl border-4 border-white/20 relative group bg-[#0B0F19]">
             {/* High-End App/Browser Control Bar */}
-            <div className="bg-[#2258FF] px-4 sm:px-6 py-3 border-b border-white/20 flex items-center justify-between z-20 relative">
+            <div className="bg-[#0B0F19] px-4 sm:px-6 py-3 border-b border-white/15 flex items-center justify-between z-20 relative">
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-rose-500/80 inline-block" />
                 <span className="w-3 h-3 rounded-full bg-amber-500/80 inline-block" />
@@ -572,7 +572,7 @@ export default function EcommerceSeoAgencyClient() {
 
               {/* Floating Live Badge Overlay 2 */}
               <div className="absolute bottom-6 right-6 p-3 sm:p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-white/40 shadow-lg hidden sm:flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#2258FF]/10 text-[#2258FF] flex items-center justify-center font-black">
+                <div className="w-10 h-10 rounded-xl bg-[#4353FF]/10 text-[#4353FF] flex items-center justify-center font-black">
                   <TrendingUp size={20} />
                 </div>
                 <div>
@@ -594,7 +594,7 @@ export default function EcommerceSeoAgencyClient() {
               </div>
               <div>
                 <div className="text-xs text-slate-500 font-bold uppercase tracking-wider">AI Global Rank</div>
-                <div className="text-lg sm:text-xl font-black text-[#2258FF] mt-0.5">#4 in Shopping</div>
+                <div className="text-lg sm:text-xl font-black text-[#4353FF] mt-0.5">#4 in Shopping</div>
               </div>
               <div>
                 <div className="text-xs text-slate-500 font-bold uppercase tracking-wider">Page Load Target</div>
@@ -612,19 +612,19 @@ export default function EcommerceSeoAgencyClient() {
       {/* =========================================================================
           THE AI CONSUMER DISCOVERY SHIFT SECTION (BELOW HERO)
       ========================================================================= */}
-      <section className="py-16 sm:py-24 bg-gradient-to-b from-[#FAF9F5] via-white to-[#FDFBF7] border-b border-slate-200/80 relative overflow-hidden">
+      <section className="py-16 sm:py-24 bg-gradient-to-b from-[#F7F8FC] via-white to-[#F7F8FC] border-b border-slate-200/80 relative overflow-hidden">
         {/* Subtle Ambient Background Accents */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#2258FF]/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#4353FF]/5 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-amber-400/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="rounded-[32px] sm:rounded-[40px] bg-white border-2 border-[#2258FF]/20 shadow-[0_20px_60px_rgba(34,88,255,0.08)] p-8 sm:p-12 lg:p-14 relative overflow-hidden">
+          <div className="rounded-[32px] sm:rounded-[40px] bg-white border-2 border-[#4353FF]/20 shadow-[0_20px_60px_rgba(67,83,255,0.08)] p-8 sm:p-12 lg:p-14 relative overflow-hidden">
             {/* Top Accent Gradient Line */}
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#2258FF] via-indigo-500 to-amber-400" />
+            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#4353FF] via-indigo-500 to-amber-400" />
 
             {/* Header Badge */}
             <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#2258FF]/10 text-[#2258FF] font-black text-xs uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#4353FF]/10 text-[#4353FF] font-black text-xs uppercase tracking-wider">
                 <Bot size={15} />
                 <span>The AI Consumer Discovery Shift</span>
               </div>
@@ -635,13 +635,13 @@ export default function EcommerceSeoAgencyClient() {
 
             {/* Featured Quote / Key Insight Box */}
             <div className="mb-10">
-              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-black text-slate-900 leading-tight mb-6 tracking-tight">
+              <h2 className="font-soro-display !font-normal text-2xl sm:text-3xl lg:text-[34px] font-black text-slate-900 leading-tight mb-6 tracking-tight">
                 How Modern Nigerian Shoppers Actually Find Products Now
               </h2>
 
               <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-blue-50/70 via-indigo-50/30 to-amber-50/30 border border-blue-100/90 relative">
                 <p className="text-slate-800 text-lg sm:text-xl lg:text-[23px] font-bold leading-relaxed">
-                  &ldquo;A growing share of your customers are already asking ChatGPT and Google&apos;s AI Overview <span className="text-[#2258FF] underline decoration-amber-400 decoration-2">&ldquo;what&apos;s the best [product] in Nigeria&rdquo;</span> before they ever type a normal search. If your store isn&apos;t structured for that, you&apos;re invisible in the majority of places customers are actually looking, no matter how good your products are.&rdquo;
+                  &ldquo;A growing share of your customers are already asking ChatGPT and Google&apos;s AI Overview <span className="text-[#4353FF] underline decoration-amber-400 decoration-2">&ldquo;what&apos;s the best [product] in Nigeria&rdquo;</span> before they ever type a normal search. If your store isn&apos;t structured for that, you&apos;re invisible in the majority of places customers are actually looking, no matter how good your products are.&rdquo;
                 </p>
               </div>
             </div>
@@ -649,7 +649,7 @@ export default function EcommerceSeoAgencyClient() {
             {/* 3 Interactive Pillars of This Shift */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2 border-t border-slate-100">
               <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                <div className="w-9 h-9 rounded-xl bg-[#2258FF]/10 text-[#2258FF] flex items-center justify-center font-black text-xs mb-3">
+                <div className="w-9 h-9 rounded-xl bg-[#4353FF]/10 text-[#4353FF] flex items-center justify-center font-black text-xs mb-3">
                   01
                 </div>
                 <strong className="text-sm font-black text-slate-900 block mb-1.5">
@@ -693,7 +693,7 @@ export default function EcommerceSeoAgencyClient() {
               </div>
               <button
                 onClick={() => openAudit()}
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#2258FF] hover:bg-[#1240e3] text-white font-black text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md hover:-translate-y-0.5 shrink-0"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#4353FF] hover:bg-[#3444EB] text-white font-black text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md hover:-translate-y-0.5 shrink-0"
               >
                 <span>Check My Store AI Visibility (Free) →</span>
               </button>
@@ -707,10 +707,10 @@ export default function EcommerceSeoAgencyClient() {
       ========================================================================= */}
       <section className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-16">
-          <span className="px-4 py-1.5 rounded-full bg-[#2258FF]/10 text-[#2258FF] font-black text-xs uppercase tracking-wider mb-4 inline-block">
+          <span className="px-4 py-1.5 rounded-full bg-[#4353FF]/10 text-[#4353FF] font-black text-xs uppercase tracking-wider mb-4 inline-block">
             Market Shift
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black text-slate-900 leading-tight">
+          <h2 className="font-soro-display !font-normal text-3xl sm:text-4xl lg:text-[44px] font-black text-slate-900 leading-tight">
             You're Invisible to a Growing Share of Your Customers Right Now
           </h2>
         </div>
@@ -718,7 +718,7 @@ export default function EcommerceSeoAgencyClient() {
         {/* The 3 Market Reality Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 max-w-5xl mx-auto">
           <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#2258FF]/10 text-[#2258FF] flex items-center justify-center shrink-0 font-black text-lg border border-[#2258FF]/20">
+            <div className="w-12 h-12 rounded-2xl bg-[#4353FF]/10 text-[#4353FF] flex items-center justify-center shrink-0 font-black text-lg border border-[#4353FF]/20">
               $10.5B
             </div>
             <div>
@@ -793,7 +793,7 @@ export default function EcommerceSeoAgencyClient() {
               onClick={() => setSimNiche("beauty")}
               className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                 simNiche === "beauty"
-                  ? "bg-[#2258FF] text-white shadow-md"
+                  ? "bg-[#4353FF] text-white shadow-md"
                   : "bg-slate-100 hover:bg-slate-200 text-slate-700"
               }`}
             >
@@ -804,7 +804,7 @@ export default function EcommerceSeoAgencyClient() {
               onClick={() => setSimNiche("phones")}
               className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                 simNiche === "phones"
-                  ? "bg-[#2258FF] text-white shadow-md"
+                  ? "bg-[#4353FF] text-white shadow-md"
                   : "bg-slate-100 hover:bg-slate-200 text-slate-700"
               }`}
             >
@@ -815,7 +815,7 @@ export default function EcommerceSeoAgencyClient() {
               onClick={() => setSimNiche("fashion")}
               className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                 simNiche === "fashion"
-                  ? "bg-[#2258FF] text-white shadow-md"
+                  ? "bg-[#4353FF] text-white shadow-md"
                   : "bg-slate-100 hover:bg-slate-200 text-slate-700"
               }`}
             >
@@ -826,7 +826,7 @@ export default function EcommerceSeoAgencyClient() {
 
           {/* Prompt Header Box */}
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 mb-6 flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#2258FF]/10 text-[#2258FF] flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-[#4353FF]/10 text-[#4353FF] flex items-center justify-center shrink-0">
               <MessageSquare size={16} />
             </div>
             <div className="text-xs sm:text-sm text-slate-700 font-mono">
@@ -905,7 +905,7 @@ export default function EcommerceSeoAgencyClient() {
                       <span>• Same-Day Dispatch Lagos</span>
                     </div>
                   </div>
-                  <p className="text-[11px] text-[#2258FF] font-bold flex items-center gap-1">
+                  <p className="text-[11px] text-[#4353FF] font-bold flex items-center gap-1">
                     <ExternalLink size={12} />
                     <span>Direct shopping link provided inside AI answer</span>
                   </p>
@@ -915,7 +915,7 @@ export default function EcommerceSeoAgencyClient() {
                 <span>Result: High-intent buyer clicks directly to your checkout.</span>
                 <button
                   onClick={() => openAudit(simNiche === "beauty" ? "Beauty & Skincare" : simNiche === "phones" ? "Phones & Electronics" : "Fashion & Clothing")}
-                  className="text-xs text-[#2258FF] underline font-bold cursor-pointer"
+                  className="text-xs text-[#4353FF] underline font-bold cursor-pointer"
                 >
                   Structure My Store →
                 </button>
@@ -929,7 +929,7 @@ export default function EcommerceSeoAgencyClient() {
         ========================================================================= */}
         <div className="max-w-5xl mx-auto mb-24">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="px-4 py-1.5 rounded-full bg-[#2258FF]/10 text-[#2258FF] font-black text-xs uppercase tracking-wider mb-3 inline-block">
+            <span className="px-4 py-1.5 rounded-full bg-[#4353FF]/10 text-[#4353FF] font-black text-xs uppercase tracking-wider mb-3 inline-block">
               Specialist Architecture
             </span>
             <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 leading-tight">
@@ -942,12 +942,12 @@ export default function EcommerceSeoAgencyClient() {
 
           {/* 3 Compounding Layers Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-7 rounded-[28px] bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-[#2258FF] transition-all flex flex-col justify-between group">
+            <div className="p-7 rounded-[28px] bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-[#4353FF] transition-all flex flex-col justify-between group">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#2258FF]/10 text-[#2258FF] flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                <div className="w-12 h-12 rounded-2xl bg-[#4353FF]/10 text-[#4353FF] flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
                   <Search size={24} />
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-[#2258FF] block mb-2">Layer 01</span>
+                <span className="text-[10px] font-black uppercase tracking-wider text-[#4353FF] block mb-2">Layer 01</span>
                 <strong className="text-lg font-black text-slate-900 block mb-2">
                   Traditional Google SEO
                 </strong>
@@ -955,7 +955,7 @@ export default function EcommerceSeoAgencyClient() {
                   Mobile-first technical health, sub-second page speed, crawl budget optimization, and keyword mapping around buying intent terms like "affordable" and "cheap".
                 </p>
               </div>
-              <div className="mt-5 pt-4 border-t border-slate-100 text-xs font-bold text-[#2258FF] flex items-center justify-between">
+              <div className="mt-5 pt-4 border-t border-slate-100 text-xs font-bold text-[#4353FF] flex items-center justify-between">
                 <span>Category &amp; SKU Ranks</span>
                 <CheckCircle2 size={16} className="text-emerald-500" />
               </div>
@@ -1006,7 +1006,7 @@ export default function EcommerceSeoAgencyClient() {
         ========================================================================= */}
         <div className="mb-24">
           <div className="text-center max-w-3xl mx-auto mb-8">
-            <span className="px-4 py-1.5 rounded-full bg-[#2258FF]/10 text-[#2258FF] font-black text-xs uppercase tracking-wider mb-3 inline-block">
+            <span className="px-4 py-1.5 rounded-full bg-[#4353FF]/10 text-[#4353FF] font-black text-xs uppercase tracking-wider mb-3 inline-block">
               Category Intelligence
             </span>
             <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 leading-tight">
@@ -1035,7 +1035,7 @@ export default function EcommerceSeoAgencyClient() {
                 onClick={() => setSelectedIndustryCategory(cat.id)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                   selectedIndustryCategory === cat.id
-                    ? "bg-[#2258FF] text-white"
+                    ? "bg-[#4353FF] text-white"
                     : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
                 }`}
               >
@@ -1048,7 +1048,7 @@ export default function EcommerceSeoAgencyClient() {
             {filteredIndustries.map((ind, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#2258FF] transition-all flex flex-col justify-between"
+                className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#4353FF] transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -1080,7 +1080,7 @@ export default function EcommerceSeoAgencyClient() {
         ========================================================================= */}
         <div>
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="px-4 py-1.5 rounded-full bg-[#2258FF]/10 text-[#2258FF] font-black text-xs uppercase tracking-wider mb-3 inline-block">
+            <span className="px-4 py-1.5 rounded-full bg-[#4353FF]/10 text-[#4353FF] font-black text-xs uppercase tracking-wider mb-3 inline-block">
               Full Spectrum Services
             </span>
             <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 leading-tight">
@@ -1095,11 +1095,11 @@ export default function EcommerceSeoAgencyClient() {
             {services.map((svc, idx) => (
               <div
                 key={idx}
-                className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-[#2258FF] transition-all flex flex-col justify-between group"
+                className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-[#4353FF] transition-all flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-mono font-black text-[#2258FF] bg-[#2258FF]/10 px-2.5 py-1 rounded-full">
+                    <span className="text-xs font-mono font-black text-[#4353FF] bg-[#4353FF]/10 px-2.5 py-1 rounded-full">
                       {svc.badge}
                     </span>
                     <span className="text-xl font-black text-slate-300 font-mono">{svc.num}</span>
@@ -1111,7 +1111,7 @@ export default function EcommerceSeoAgencyClient() {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
-                  <span className="group-hover:text-[#2258FF] transition-colors">Specialist Implementation</span>
+                  <span className="group-hover:text-[#4353FF] transition-colors">Specialist Implementation</span>
                   <CheckCircle2 size={16} className="text-emerald-500" />
                 </div>
               </div>
@@ -1122,9 +1122,9 @@ export default function EcommerceSeoAgencyClient() {
         {/* =========================================================================
             UPGRADE 2: META AD FATIGUE VS. COMPOUNDING SEO ROI CALCULATOR
         ========================================================================= */}
-        <div className="mt-24 p-8 sm:p-12 rounded-[36px] bg-gradient-to-br from-white to-blue-50/40 border-2 border-[#2258FF]/20 shadow-xl max-w-5xl mx-auto">
+        <div className="mt-24 p-8 sm:p-12 rounded-[36px] bg-gradient-to-br from-white to-blue-50/40 border-2 border-[#4353FF]/20 shadow-xl max-w-5xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="px-3.5 py-1 rounded-full bg-blue-100 text-[#2258FF] font-black text-xs uppercase tracking-wider mb-2 inline-flex items-center gap-1.5">
+            <span className="px-3.5 py-1 rounded-full bg-blue-100 text-[#4353FF] font-black text-xs uppercase tracking-wider mb-2 inline-flex items-center gap-1.5">
               <Calculator size={14} />
               <span>Ecommerce Margin Calculator</span>
             </span>
@@ -1144,7 +1144,7 @@ export default function EcommerceSeoAgencyClient() {
                   <label className="text-xs font-bold uppercase tracking-wider text-slate-700">
                     Monthly Meta / TikTok Ad Spend:
                   </label>
-                  <span className="text-base sm:text-lg font-black text-[#2258FF] font-mono">
+                  <span className="text-base sm:text-lg font-black text-[#4353FF] font-mono">
                     ₦{monthlyAdSpend.toLocaleString()}
                   </span>
                 </div>
@@ -1155,7 +1155,7 @@ export default function EcommerceSeoAgencyClient() {
                   step={50000}
                   value={monthlyAdSpend}
                   onChange={(e) => setMonthlyAdSpend(Number(e.target.value))}
-                  className="w-full accent-[#2258FF] cursor-pointer"
+                  className="w-full accent-[#4353FF] cursor-pointer"
                 />
                 <div className="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
                   <span>₦200k/mo</span>
@@ -1191,7 +1191,7 @@ export default function EcommerceSeoAgencyClient() {
             </div>
 
             {/* Calculated Output Summary Card */}
-            <div className="lg:col-span-5 p-6 rounded-3xl bg-[#1040E6] text-white shadow-lg relative overflow-hidden">
+            <div className="lg:col-span-5 p-6 rounded-3xl bg-[#3444EB] text-white shadow-lg relative overflow-hidden">
               <div className="text-xs uppercase tracking-wider text-amber-300 font-black mb-1">
                 Projected Annual ROI Impact
               </div>
@@ -1215,7 +1215,7 @@ export default function EcommerceSeoAgencyClient() {
 
               <button
                 onClick={() => openAudit()}
-                className="w-full py-3.5 rounded-xl bg-white text-[#1040E6] hover:bg-slate-100 font-black text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
+                className="w-full py-3.5 rounded-xl bg-white text-[#3444EB] hover:bg-slate-100 font-black text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
               >
                 <span>Lock in This Growth Model →</span>
               </button>
@@ -1229,10 +1229,10 @@ export default function EcommerceSeoAgencyClient() {
       ========================================================================= */}
       <section className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-white border-y border-slate-200">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="px-4 py-1.5 rounded-full bg-[#2258FF]/10 text-[#2258FF] font-black text-xs uppercase tracking-wider mb-4 inline-block">
+          <span className="px-4 py-1.5 rounded-full bg-[#4353FF]/10 text-[#4353FF] font-black text-xs uppercase tracking-wider mb-4 inline-block">
             Scientific Roadmap
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-slate-900 leading-tight">
+          <h2 className="font-soro-display !font-normal text-3xl sm:text-4xl lg:text-[42px] font-black text-slate-900 leading-tight">
             Our E-commerce SEO Service Process
           </h2>
           <p className="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
@@ -1244,11 +1244,11 @@ export default function EcommerceSeoAgencyClient() {
           {processSteps.map((step, idx) => (
             <div
               key={idx}
-              className="p-6 rounded-3xl bg-slate-50 border border-slate-200/90 shadow-sm hover:shadow-xl hover:bg-white hover:border-[#2258FF] transition-all flex flex-col justify-between group"
+              className="p-6 rounded-3xl bg-slate-50 border border-slate-200/90 shadow-sm hover:shadow-xl hover:bg-white hover:border-[#4353FF] transition-all flex flex-col justify-between group"
             >
               <div>
                 <div className="flex justify-between items-center mb-4">
-                  <span className="text-xs font-mono font-black text-[#2258FF] bg-[#2258FF]/10 px-2.5 py-1 rounded-full">
+                  <span className="text-xs font-mono font-black text-[#4353FF] bg-[#4353FF]/10 px-2.5 py-1 rounded-full">
                     {step.badge}
                   </span>
                   <span className="text-xl font-black text-slate-300 font-mono">
@@ -1272,7 +1272,7 @@ export default function EcommerceSeoAgencyClient() {
         ========================================================================= */}
         <div className="max-w-5xl mx-auto p-8 rounded-[36px] bg-slate-50 border border-slate-200 mb-12">
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <span className="px-3 py-1 rounded-full bg-blue-100 text-[#2258FF] font-bold text-xs uppercase tracking-wider mb-2 inline-block">
+            <span className="px-3 py-1 rounded-full bg-blue-100 text-[#4353FF] font-bold text-xs uppercase tracking-wider mb-2 inline-block">
               Deliverable Preview
             </span>
             <h3 className="text-2xl sm:text-3xl font-black text-slate-900">
@@ -1289,7 +1289,7 @@ export default function EcommerceSeoAgencyClient() {
               onClick={() => setActiveAuditTab("merchant")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeAuditTab === "merchant"
-                  ? "bg-[#2258FF] text-white shadow-sm"
+                  ? "bg-[#4353FF] text-white shadow-sm"
                   : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
               }`}
             >
@@ -1299,7 +1299,7 @@ export default function EcommerceSeoAgencyClient() {
               onClick={() => setActiveAuditTab("schema")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeAuditTab === "schema"
-                  ? "bg-[#2258FF] text-white shadow-sm"
+                  ? "bg-[#4353FF] text-white shadow-sm"
                   : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
               }`}
             >
@@ -1309,7 +1309,7 @@ export default function EcommerceSeoAgencyClient() {
               onClick={() => setActiveAuditTab("speed")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeAuditTab === "speed"
-                  ? "bg-[#2258FF] text-white shadow-sm"
+                  ? "bg-[#4353FF] text-white shadow-sm"
                   : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
               }`}
             >
@@ -1319,7 +1319,7 @@ export default function EcommerceSeoAgencyClient() {
               onClick={() => setActiveAuditTab("keywords")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeAuditTab === "keywords"
-                  ? "bg-[#2258FF] text-white shadow-sm"
+                  ? "bg-[#4353FF] text-white shadow-sm"
                   : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
               }`}
             >
@@ -1332,7 +1332,7 @@ export default function EcommerceSeoAgencyClient() {
             {activeAuditTab === "merchant" && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#2258FF] uppercase">Feed Diagnostics</span>
+                  <span className="text-xs font-mono font-bold text-[#4353FF] uppercase">Feed Diagnostics</span>
                   <h4 className="text-lg font-black text-slate-900 mt-1 mb-2">
                     Google Merchant Center Feed Disapproval &amp; Free Listing Audit
                   </h4>
@@ -1354,7 +1354,7 @@ export default function EcommerceSeoAgencyClient() {
                   <div className="text-slate-400 font-bold">// Sample Feed Audit Output</div>
                   <div className="text-emerald-600 font-bold">✓ 842 Active SKUs Inspected</div>
                   <div className="text-rose-500 font-bold">✗ 124 SKUs Suppressed (Missing GTIN/Shipping Policy)</div>
-                  <div className="text-[#2258FF] font-bold">→ Estimated Free Shopping Traffic Recovery: +28%</div>
+                  <div className="text-[#4353FF] font-bold">→ Estimated Free Shopping Traffic Recovery: +28%</div>
                 </div>
               </div>
             )}
@@ -1454,7 +1454,7 @@ export default function EcommerceSeoAgencyClient() {
         {/* Audit Callout Bar */}
         <div className="p-6 sm:p-7 rounded-2xl bg-blue-50/50 border border-blue-200/80 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#2258FF]/10 text-[#2258FF] flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#4353FF]/10 text-[#4353FF] flex items-center justify-center flex-shrink-0">
               <ShieldCheck size={22} />
             </div>
             <div>
@@ -1468,7 +1468,7 @@ export default function EcommerceSeoAgencyClient() {
           </div>
           <button
             onClick={() => openAudit()}
-            className="px-6 py-3 rounded-xl bg-[#2258FF] hover:bg-[#1240e3] text-white font-black text-xs transition-all flex items-center gap-2 cursor-pointer flex-shrink-0"
+            className="px-6 py-3 rounded-xl bg-[#4353FF] hover:bg-[#3444EB] text-white font-black text-xs transition-all flex items-center gap-2 cursor-pointer flex-shrink-0"
           >
             <span>Book a Free SEO Audit →</span>
           </button>
@@ -1480,10 +1480,10 @@ export default function EcommerceSeoAgencyClient() {
       ========================================================================= */}
       <section className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="px-4 py-1.5 rounded-full bg-[#2258FF]/10 text-[#2258FF] font-black text-xs uppercase tracking-wider mb-4 inline-block">
+          <span className="px-4 py-1.5 rounded-full bg-[#4353FF]/10 text-[#4353FF] font-black text-xs uppercase tracking-wider mb-4 inline-block">
             Transparent Investment
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-slate-900 leading-tight">
+          <h2 className="font-soro-display !font-normal text-3xl sm:text-4xl lg:text-[42px] font-black text-slate-900 leading-tight">
             Our Ecommerce SEO Pricing Packages
           </h2>
           <p className="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
@@ -1498,12 +1498,12 @@ export default function EcommerceSeoAgencyClient() {
               key={idx}
               className={`rounded-3xl p-6 transition-all flex flex-col justify-between relative ${
                 pkg.highlight
-                  ? "bg-white border-2 border-[#2258FF] shadow-[0_20px_50px_rgba(34,88,255,0.16)] ring-4 ring-[#2258FF]/10"
+                  ? "bg-white border-2 border-[#4353FF] shadow-[0_20px_50px_rgba(67,83,255,0.16)] ring-4 ring-[#4353FF]/10"
                   : "bg-white border border-slate-200/90 shadow-sm hover:shadow-md hover:border-slate-300"
               }`}
             >
               {pkg.tag && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#2258FF] text-white text-[10px] font-black tracking-wider uppercase whitespace-nowrap shadow-sm">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#4353FF] text-white text-[10px] font-black tracking-wider uppercase whitespace-nowrap shadow-sm">
                   {pkg.tag}
                 </span>
               )}
@@ -1514,7 +1514,7 @@ export default function EcommerceSeoAgencyClient() {
                 </strong>
 
                 <div className="mb-4">
-                  <div className="text-lg sm:text-xl font-black text-[#2258FF] font-mono leading-tight">
+                  <div className="text-lg sm:text-xl font-black text-[#4353FF] font-mono leading-tight">
                     {pkg.price}
                   </div>
                   <span className="text-[11px] text-slate-500 font-medium block mt-0.5">{pkg.period}</span>
@@ -1538,7 +1538,7 @@ export default function EcommerceSeoAgencyClient() {
                 onClick={() => openAudit(pkg.service)}
                 className={`w-full py-3.5 rounded-xl font-black text-xs transition-all cursor-pointer ${
                   pkg.highlight
-                    ? "bg-[#2258FF] hover:bg-[#1240e3] text-white shadow-lg"
+                    ? "bg-[#4353FF] hover:bg-[#3444EB] text-white shadow-lg"
                     : "bg-slate-100 hover:bg-slate-200 text-slate-900"
                 }`}
               >
@@ -1554,10 +1554,10 @@ export default function EcommerceSeoAgencyClient() {
       ========================================================================= */}
       <section className="py-20 sm:py-24 bg-white border-y border-slate-200">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <span className="px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#2258FF] font-bold text-xs uppercase tracking-wider mb-4 inline-block">
+          <span className="px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#4353FF] font-bold text-xs uppercase tracking-wider mb-4 inline-block">
             Commerce Authority
           </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 mb-5">
+          <h2 className="font-soro-display !font-normal text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 mb-5">
             Why ChyWeb Academy as Your Ecommerce SEO Agency in Nigeria
           </h2>
           <p className="text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed mb-8 max-w-3xl mx-auto">
@@ -1566,7 +1566,7 @@ export default function EcommerceSeoAgencyClient() {
               href="https://chyweb.com.ng/blog/best-ai-seo-agency-in-nigeria-rank-in-ai-overviews"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#2258FF] font-bold underline hover:text-[#1040e6]"
+              className="text-[#4353FF] font-bold underline hover:text-[#3444EB]"
             >
               AI-powered SEO
             </a>{" "}
@@ -1575,12 +1575,12 @@ export default function EcommerceSeoAgencyClient() {
               href="https://chyweb.com.ng/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#2258FF] font-bold underline hover:text-[#1040e6]"
+              className="text-[#4353FF] font-bold underline hover:text-[#3444EB]"
             >
               digital marketing training in Nigeria
             </a>{" "}
             covers the same fundamentals, or go deeper specifically on the technical side through our{" "}
-            <Link href="/seo-training-lagos-nigeria" prefetch={false} className="text-[#2258FF] font-bold underline hover:text-[#1040e6]">
+            <Link href="/seo-training-lagos-nigeria" prefetch={false} className="text-[#4353FF] font-bold underline hover:text-[#3444EB]">
               SEO training in Nigeria
             </Link>{" "}
             program.
@@ -1589,7 +1589,7 @@ export default function EcommerceSeoAgencyClient() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
               onClick={() => openAudit()}
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#2258FF] hover:bg-[#1240e3] text-white font-black text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#4353FF] hover:bg-[#3444EB] text-white font-black text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Book a Free SEO Audit →</span>
             </button>
@@ -1620,17 +1620,17 @@ export default function EcommerceSeoAgencyClient() {
           FINAL CTA BANNER: STOP LOSING SALES TO COMPETITORS
       ========================================================================= */}
       <section className="py-20 sm:py-28 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="relative rounded-[40px] overflow-hidden shadow-2xl border-2 border-[#2258FF]/30 text-white p-10 sm:p-16 lg:p-20 bg-gradient-to-br from-[#2258FF] via-[#1240e3] to-[#0a1e64]">
+        <div className="relative rounded-[40px] overflow-hidden shadow-2xl border-2 border-[#4353FF]/30 text-white p-10 sm:p-16 lg:p-20 bg-gradient-to-br from-[#4353FF] via-[#3444EB] to-[#0B0F19]">
           {/* Ambient Glow */}
           <div className="absolute top-0 right-1/4 w-96 h-96 bg-amber-400/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-[#2258FF]/40 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-[#4353FF]/40 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-3xl mx-auto">
             <span className="px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-amber-300 font-black text-xs uppercase tracking-wider mb-6 inline-block">
               Immediate Growth Opportunity
             </span>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight mb-6">
+            <h2 className="font-soro-display !font-normal text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight mb-6">
               Stop Losing Sales to Competitors With Better Visibility, Not Better Products
             </h2>
 
@@ -1641,7 +1641,7 @@ export default function EcommerceSeoAgencyClient() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <button
                 onClick={() => openAudit()}
-                className="w-full sm:w-auto px-10 py-5 rounded-2xl bg-white text-[#1040E6] hover:bg-slate-100 font-black text-base shadow-[0_15px_35px_rgba(0,0,0,0.2)] hover:scale-105 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-10 py-5 rounded-2xl bg-white text-[#3444EB] hover:bg-slate-100 font-black text-base shadow-[0_15px_35px_rgba(0,0,0,0.2)] hover:scale-105 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Book a Free SEO Audit →</span>
                 <ArrowRight size={18} />

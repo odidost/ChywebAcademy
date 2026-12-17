@@ -106,7 +106,7 @@ export default function HospitalityAuditModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0a1e64]/80 backdrop-blur-md transition-opacity"
+            className="fixed inset-0 bg-[#0B0F19]/80 backdrop-blur-md transition-opacity"
           />
 
           {/* Modal Card */}
@@ -118,7 +118,7 @@ export default function HospitalityAuditModal({
             className="relative w-full max-w-4xl bg-white border-2 border-slate-200/90 rounded-[28px] sm:rounded-[36px] shadow-[0_25px_70px_rgba(11,15,25,0.35)] overflow-hidden z-10 my-auto max-h-[92vh] flex flex-col"
           >
             {/* Top Urgency Ribbon */}
-            <div className="bg-gradient-to-r from-[#0a1e64] via-[#1240e3] to-[#2258FF] text-white text-[11px] sm:text-xs font-black py-2.5 px-5 flex items-center justify-between border-b border-white/15 flex-shrink-0">
+            <div className="bg-gradient-to-r from-[#0B0F19] via-[#3444EB] to-[#4353FF] text-white text-[11px] sm:text-xs font-black py-2.5 px-5 flex items-center justify-between border-b border-white/15 flex-shrink-0">
               <div className="flex items-center gap-2">
                 <span className="flex h-2 w-2 relative">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -149,7 +149,7 @@ export default function HospitalityAuditModal({
               {!submitted ? (
                 <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[520px]">
                   {/* LEFT COLUMN: Sleek Value Sidebar (4 Cols) */}
-                  <div className="lg:col-span-4 bg-gradient-to-br from-[#2258FF] via-[#1240e3] to-[#091b5c] text-white p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+                  <div className="lg:col-span-4 bg-gradient-to-br from-[#4353FF] via-[#3444EB] to-[#091b5c] text-white p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
                     {/* Background image overlay */}
                     <img
                       src="/images/luxury_hotel_suite.jpg"
@@ -220,13 +220,13 @@ export default function HospitalityAuditModal({
                   </div>
 
                   {/* RIGHT COLUMN: The High-Converting Short Form (8 Cols - Main Attraction) */}
-                  <div className="lg:col-span-8 bg-[#FAF8F5] p-6 sm:p-8 flex flex-col justify-between">
+                  <div className="lg:col-span-8 bg-[#F7F8FC] p-6 sm:p-8 flex flex-col justify-between">
                     <form onSubmit={handleSubmit} className="space-y-4">
                       {/* Section 1: Business Identity */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div>
                           <label className="block text-xs font-black text-slate-900 mb-1.5 flex items-center gap-1.5">
-                            <Building size={14} className="text-[#2258FF]" />
+                            <Building size={14} className="text-[#4353FF]" />
                             <span>Property / Business Name <span className="text-rose-500">*</span></span>
                           </label>
                           <input
@@ -235,7 +235,7 @@ export default function HospitalityAuditModal({
                             placeholder="e.g., Eko Pearl Suites or Lekki Bistro"
                             value={formData.businessName}
                             onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                            className="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-xs sm:text-sm placeholder:text-slate-400 focus:border-[#2258FF] focus:ring-4 focus:ring-[#2258FF]/10 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-slate-400 transition-all outline-none"
+                            className="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-xs sm:text-sm placeholder:text-slate-400 focus:border-[#4353FF] focus:ring-4 focus:ring-[#4353FF]/10 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-slate-400 transition-all outline-none"
                           />
                         </div>
 
@@ -264,7 +264,7 @@ export default function HospitalityAuditModal({
                             placeholder="e.g. Lagos (Victoria Island), Abuja, Port Harcourt"
                             value={formData.city}
                             onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                            className="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-xs sm:text-sm placeholder:text-slate-400 focus:border-[#2258FF] focus:ring-4 focus:ring-[#2258FF]/10 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-slate-400 transition-all outline-none"
+                            className="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-xs sm:text-sm placeholder:text-slate-400 focus:border-[#4353FF] focus:ring-4 focus:ring-[#4353FF]/10 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-slate-400 transition-all outline-none"
                           />
                         </div>
 
@@ -279,7 +279,7 @@ export default function HospitalityAuditModal({
                             placeholder="0906 762 3555"
                             value={formData.phoneOrWhatsApp}
                             onChange={(e) => setFormData({ ...formData, phoneOrWhatsApp: e.target.value })}
-                            className="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-xs sm:text-sm placeholder:text-slate-400 focus:border-[#2258FF] focus:ring-4 focus:ring-[#2258FF]/10 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-slate-400 transition-all outline-none"
+                            className="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-xs sm:text-sm placeholder:text-slate-400 focus:border-[#4353FF] focus:ring-4 focus:ring-[#4353FF]/10 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-slate-400 transition-all outline-none"
                           />
                         </div>
                       </div>
@@ -288,7 +288,7 @@ export default function HospitalityAuditModal({
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div>
                           <label className="block text-xs font-black text-slate-900 mb-1.5 flex items-center gap-1.5">
-                            <Globe size={14} className="text-[#2258FF]" />
+                            <Globe size={14} className="text-[#4353FF]" />
                             <span>Website or Google Maps Link</span>
                           </label>
                           <input
@@ -296,7 +296,7 @@ export default function HospitalityAuditModal({
                             placeholder="https://... or Google Maps Profile"
                             value={formData.websiteOrMapLink}
                             onChange={(e) => setFormData({ ...formData, websiteOrMapLink: e.target.value })}
-                            className="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-xs sm:text-sm placeholder:text-slate-400 focus:border-[#2258FF] focus:ring-4 focus:ring-[#2258FF]/10 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-slate-400 transition-all outline-none"
+                            className="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-xs sm:text-sm placeholder:text-slate-400 focus:border-[#4353FF] focus:ring-4 focus:ring-[#4353FF]/10 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-slate-400 transition-all outline-none"
                           />
                         </div>
 
@@ -326,7 +326,7 @@ export default function HospitalityAuditModal({
                       <div className="pt-2">
                         <button
                           type="submit"
-                          className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#2258FF] via-[#1d4be8] to-[#1240e3] hover:from-[#1b4ae8] hover:to-[#0c33be] text-white font-black text-sm sm:text-base shadow-[0_12px_32px_rgba(34,88,255,0.32)] transition-all flex items-center justify-center gap-2.5 hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+                          className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#4353FF] via-[#1d4be8] to-[#3444EB] hover:from-[#3444EB] hover:to-[#0c33be] text-white font-black text-sm sm:text-base shadow-[0_12px_32px_rgba(34,88,255,0.32)] transition-all flex items-center justify-center gap-2.5 hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
                         >
                           <Send size={18} />
                           <span>Claim Free ₦150k Audit & Roadmap on WhatsApp →</span>
@@ -338,7 +338,7 @@ export default function HospitalityAuditModal({
                           </span>
                           <span>•</span>
                           <span className="flex items-center gap-1 text-slate-600">
-                            <Lock size={12} className="text-[#2258FF]" /> No Obligation
+                            <Lock size={12} className="text-[#4353FF]" /> No Obligation
                           </span>
                           <span>•</span>
                           <span className="text-slate-800 font-semibold">Direct WhatsApp: 0906 762 3555</span>
@@ -349,7 +349,7 @@ export default function HospitalityAuditModal({
                 </div>
               ) : (
                 /* SUCCESS SCREEN */
-                <div className="p-8 sm:p-14 text-center bg-[#FAF8F5] my-auto">
+                <div className="p-8 sm:p-14 text-center bg-[#F7F8FC] my-auto">
                   <div className="w-20 h-20 rounded-3xl bg-emerald-100 border-2 border-emerald-300 text-emerald-600 flex items-center justify-center mx-auto mb-5 shadow-lg">
                     <CheckCircle2 size={44} />
                   </div>

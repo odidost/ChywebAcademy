@@ -67,49 +67,49 @@ export default function HealthcareSeoClient() {
 
   const services = [
     {
-      icon: <Search className="text-[#2258FF]" size={24} />,
+      icon: <Search className="text-[#4353FF]" size={24} />,
       title: "Healthcare Keyword Research",
       desc: "We map search demand across symptoms, conditions, specialties, and locations; 'pediatrician near me' behaves completely differently from 'child fever treatment', and both matter depending on where a patient is in their decision process.",
       highlight: "Symptom & specialty intent mapping",
     },
     {
-      icon: <MapPin className="text-[#2258FF]" size={24} />,
+      icon: <MapPin className="text-[#4353FF]" size={24} />,
       title: "Local SEO for Hospitals, Clinics & Pharmacies",
       desc: "Google Business Profile optimization, consistent listings across health directories like Nigeria Healthcare Directory, and location-specific content built to capture 'near me' searches at the neighborhood level.",
       highlight: "Google 3-Pack neighborhood lock",
     },
     {
-      icon: <Cpu className="text-[#2258FF]" size={24} />,
+      icon: <Cpu className="text-[#4353FF]" size={24} />,
       title: "Technical Healthcare SEO",
       desc: "Site speed, mobile optimization, and crawlability fixes built for facility sites with multiple departments, specialists, and service pages, so patients and search engines alike can navigate your full clinical offering.",
       highlight: "Multi-department indexation",
     },
     {
-      icon: <FileCheck2 className="text-[#2258FF]" size={24} />,
+      icon: <FileCheck2 className="text-[#4353FF]" size={24} />,
       title: "Compliant Healthcare Content Strategy",
       desc: "Accurate, patient-friendly condition and treatment guides that build topical authority and answer real patient questions, written carefully to inform without crossing into medical claims that create regulatory risk.",
       highlight: "Topical clinical authority",
     },
     {
-      icon: <Bot className="text-[#2258FF]" size={24} />,
+      icon: <Bot className="text-[#4353FF]" size={24} />,
       title: "Healthcare AEO (Answer Engine Optimization)",
       desc: "Structuring content to directly answer questions patients ask AI assistants—'what are the symptoms of malaria' or 'is [condition] treatable in Nigeria'—so your facility becomes a cited, trusted source in ChatGPT and Google AI Overviews.",
       highlight: "ChatGPT & Gemini entity citation",
     },
     {
-      icon: <Globe className="text-[#2258FF]" size={24} />,
+      icon: <Globe className="text-[#4353FF]" size={24} />,
       title: "Healthcare GEO (Generative Engine Optimization)",
       desc: "Building comprehensive, well-organized service and specialty content that AI systems can accurately summarize when a patient asks for a broader comparison of care options in their area.",
       highlight: "Generative comparison inclusion",
     },
     {
-      icon: <Award className="text-[#2258FF]" size={24} />,
+      icon: <Award className="text-[#4353FF]" size={24} />,
       title: "Off-Page SEO and Medical PR",
       desc: "Earned mentions on recognized Nigerian health and business publications, directory consistency, and backlinks that build the entity trust both Google and AI systems weigh heavily for healthcare sources specifically.",
       highlight: "Institutional backlink authority",
     },
     {
-      icon: <BarChart3 className="text-[#2258FF]" size={24} />,
+      icon: <BarChart3 className="text-[#4353FF]" size={24} />,
       title: "Analytics & Appointment Attribution",
       desc: "Monthly reporting on organic traffic, keyword rankings by specialty and location, appointment inquiries, and AI referral traffic, tied to actual patient volume, not just page views.",
       highlight: "Patient booking attribution",
@@ -234,16 +234,12 @@ export default function HealthcareSeoClient() {
   ];
 
   return (
-    <div className="relative overflow-hidden bg-dot-grid bg-line-grid bg-noise bg-[#F5F4F0] min-h-screen text-[#0b0f19]">
-      {/* Decorative Orbs - ChyWeb Brand Blue & Golden Amber */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#2258FF]/10 blur-[130px] pointer-events-none" />
-      <div className="absolute top-1/4 left-0 w-[550px] h-[550px] bg-amber-500/10 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/3 right-10 w-[500px] h-[500px] bg-emerald-500/8 blur-[120px] pointer-events-none" />
+    <div className="relative overflow-hidden bg-[#F7F8FC] min-h-screen text-[#0b0f19]">
 
       {/* Live Marquee Ticker */}
-      <div className="w-full bg-[#2258FF] text-white py-2.5 overflow-hidden border-b border-blue-600 relative z-20 shadow-sm">
+      <div className="w-full bg-[#0B0F19] text-white py-2.5 overflow-hidden border-b border-white/10 relative z-20 shadow-sm">
         <div className="flex items-center gap-8 animate-marquee whitespace-nowrap text-xs font-semibold">
-          <span className="flex items-center gap-2 text-amber-300 font-black">
+          <span className="flex items-center gap-2 text-[#93C5FD] font-extrabold tracking-wide">
             <Flame size={14} className="animate-pulse" />
             LIVE SYMPTOM &amp; CARE SEARCH DEMAND:
           </span>
@@ -259,62 +255,46 @@ export default function HealthcareSeoClient() {
       {/* =========================================================================
           HERO SECTION: Consistent with previous flagship pages
       ========================================================================= */}
-      <section className="relative pt-16 sm:pt-20 pb-20 sm:pb-24 bg-gradient-to-b from-[#FAF8F5] via-[#F3F0E6] to-[#E9E5D9] text-slate-800 rounded-b-[48px] sm:rounded-b-[60px] overflow-hidden border-b border-slate-300/50 shadow-[0_12px_45px_rgba(0,0,0,0.04)] z-10">
-        <div className="absolute -top-28 left-1/2 -translate-x-1/2 w-[1100px] h-[580px] bg-gradient-to-b from-[#2258FF]/12 via-amber-400/10 to-transparent blur-[140px] pointer-events-none z-0" />
-        <div className="absolute inset-0 bg-dot-grid opacity-50 pointer-events-none z-0" />
-
+      <section className="relative pt-16 sm:pt-20 pb-20 sm:pb-24 bg-gradient-to-br from-[#4353FF] via-[#3444EB] to-[#2332D0] text-white rounded-b-[40px] sm:rounded-b-[52px] overflow-hidden shadow-xl z-10">
+        <div className="absolute -top-28 left-1/2 -translate-x-1/2 w-[1000px] h-[520px] bg-white/10 blur-[140px] pointer-events-none z-0" />
+        
         <div className="max-w-5xl mx-auto px-6 text-center relative z-10 flex flex-col items-center">
           {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/90 text-slate-800 text-xs font-bold mb-7 shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:border-[#2258FF]/40 transition-colors">
+          <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-bold mb-7 shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:border-[#4353FF]/40 transition-colors">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
             </span>
-            <span className="text-slate-900 font-black tracking-wide uppercase text-[11px] sm:text-xs">
+            <span className="text-white font-extrabold tracking-wide uppercase text-[11px] sm:text-xs">
               ChyWeb Healthcare SEO Suite
             </span>
-            <span className="text-slate-300">|</span>
-            <span className="inline-flex items-center gap-1 text-[#2258FF] font-black text-[11px] sm:text-xs">
-              <Sparkles size={13} className="text-amber-500" />
+            <span className="text-white/40">|</span>
+            <span className="inline-flex items-center gap-1 text-[#93C5FD] font-extrabold text-[11px] sm:text-xs">
+              <Sparkles size={13} className="text-[#93C5FD]" />
               Symptom-Driven Search
             </span>
           </div>
 
           {/* Centered H1 Headline - Main Target Keyword */}
-          <h1 className="text-3xl sm:text-5xl lg:text-[62px] font-black tracking-tight leading-[1.12] mb-4 sm:mb-5 text-slate-900 max-w-5xl mx-auto">
+          <h1 className="font-soro-display !font-normal !text-white text-3xl sm:text-5xl lg:text-[62px] tracking-[-0.025em] leading-[1.12] mb-4 sm:mb-5  max-w-5xl mx-auto">
             SEO for Healthcare{" "}
             <span className="relative inline-block mt-1 sm:mt-0">
-              <span className="bg-gradient-to-r from-[#2258FF] via-[#1a4de0] to-[#1040e6] bg-clip-text text-transparent">
+              <span className="text-[#93C5FD]">
                 in Nigeria
               </span>
-              {/* Hand-drawn luxury curve accent in amber */}
-              <svg
-                className="absolute -bottom-2 sm:-bottom-3 left-0 w-full h-3.5 sm:h-4 text-amber-400/80 -z-10 overflow-visible"
-                viewBox="0 0 300 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M3 14C80 4 220 3 297 12"
-                  stroke="currentColor"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                />
-              </svg>
             </span>
           </h1>
 
           {/* Value Subheadline (H2) */}
-          <h2 className="text-xl sm:text-3xl lg:text-[32px] font-extrabold text-slate-800 tracking-tight leading-snug mb-5 max-w-4xl mx-auto">
+          <h2 className="text-xl sm:text-2xl lg:text-[28px] font-semibold !text-[#E0E7FF] tracking-tight leading-snug mb-5 max-w-4xl mx-auto">
             Rank When Patients Search for Care,{" "}
-            <span className="text-[#2258FF] font-black">
+            <span className="text-[#93C5FD] font-extrabold">
               Not Just When They Search for You
             </span>
           </h2>
 
           {/* Subtitle & Value Proposition */}
-          <p className="text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed mb-6 font-medium max-w-3xl mx-auto">
+          <p className="text-[#E0E7FF] text-base sm:text-lg lg:text-xl leading-relaxed mb-6 font-medium max-w-3xl mx-auto">
             Nigeria&apos;s healthcare SEO agency, built around symptoms and medical conditions, so hurting patients find your doctors at the exact moment of decision.
           </p>
 
@@ -322,7 +302,7 @@ export default function HealthcareSeoClient() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mb-4">
             <button
               onClick={() => openAudit("Healthcare SEO Audit")}
-              className="w-full sm:w-auto px-9 py-4 rounded-2xl bg-gradient-to-r from-[#2258FF] to-[#1442e6] hover:from-[#1b4ae8] hover:to-[#0d34c2] text-white font-black text-base shadow-[0_14px_34px_rgba(34,88,255,0.36)] transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(34,88,255,0.45)] flex items-center justify-center gap-2.5 group cursor-pointer"
+              className="w-full sm:w-auto px-9 py-4 rounded-full bg-white hover:bg-[#F7F8FC] text-[#0B0F19] font-extrabold text-base shadow-xl transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(67,83,255,0.45)] flex items-center justify-center gap-2.5 group cursor-pointer"
             >
               <span>Book a Free Healthcare SEO Audit</span>
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
@@ -332,38 +312,38 @@ export default function HealthcareSeoClient() {
               href="https://wa.me/2349067623555?text=Hello%20ChyWeb%20Academy%2C%20I%20want%20to%20audit%20our%20healthcare%20symptom%20search%20rankings."
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-300/90 text-slate-900 font-extrabold text-base hover:bg-slate-50 hover:border-[#2258FF]/50 transition-all flex items-center justify-center gap-2.5 shadow-sm hover:-translate-y-0.5"
+              className="w-full sm:w-auto px-8 py-4 rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-white font-bold text-base hover:bg-white/20 transition-all flex items-center justify-center gap-2.5 shadow-sm hover:-translate-y-0.5"
             >
               <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <PhoneCall size={18} className="text-[#2258FF]" />
+              <PhoneCall size={18} className="text-[#93C5FD]" />
               <span>WhatsApp: 0906 762 3555</span>
             </a>
           </div>
 
-          <div className="text-xs text-slate-500 font-medium mb-8">
+          <div className="text-xs text-[#E0E7FF]/85 font-medium mb-7">
             Free SEO audit • Zero obligation • Direct strategy line
           </div>
 
           {/* Micro-Trust Badges */}
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-slate-700 font-bold mb-12">
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-slate-200/90 shadow-xs">
-              <Zap size={16} className="text-[#2258FF]" />
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-white font-bold mb-10">
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-sm border border-white/20 text-white">
+              <Zap size={16} className="text-[#93C5FD]" />
               <span>Symptom-Driven Query Optimization</span>
             </div>
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-slate-200/90 shadow-xs">
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-sm border border-white/20 text-white">
               <ShieldCheck size={16} className="text-emerald-500" />
               <span>Google Maps 3-Pack Neighborhood Dominance</span>
             </div>
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-slate-200/90 shadow-xs">
-              <Bot size={16} className="text-amber-500" />
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-sm border border-white/20 text-white">
+              <Bot size={16} className="text-[#93C5FD]" />
               <span>ChatGPT &amp; Gemini AI Citations</span>
             </div>
           </div>
 
           {/* Centered Single-Column Visual Showcase: Luxury Digital Terminal Frame */}
-          <div className="w-full max-w-5xl rounded-[32px] overflow-hidden shadow-[0_25px_65px_rgba(34,88,255,0.18)] border-4 border-white/90 relative group bg-[#1040E6]">
+          <div className="w-full max-w-5xl rounded-[32px] overflow-hidden shadow-2xl border-4 border-white/20 relative group bg-[#0B0F19]">
             {/* High-End App/Browser Control Bar */}
-            <div className="bg-[#2258FF] px-4 sm:px-6 py-3 border-b border-white/20 flex items-center justify-between z-20 relative">
+            <div className="bg-[#0B0F19] px-4 sm:px-6 py-3 border-b border-white/15 flex items-center justify-between z-20 relative">
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-rose-500/80 inline-block" />
                 <span className="w-3 h-3 rounded-full bg-amber-500/80 inline-block" />
@@ -380,9 +360,9 @@ export default function HealthcareSeoClient() {
             </div>
 
             {/* Visual Showcase Media: High-End Clinical Terminal Canvas */}
-            <div className="relative h-[380px] sm:h-[500px] overflow-hidden flex items-end p-6 sm:p-8 bg-gradient-to-br from-[#0a1e64] via-[#091b5c] to-[#040e2d]">
-              <div className="absolute inset-0 bg-dot-grid opacity-30 pointer-events-none" />
-              <div className="absolute -top-12 right-10 w-96 h-96 bg-[#2258FF]/20 blur-[100px] pointer-events-none" />
+            <div className="relative h-[380px] sm:h-[500px] overflow-hidden flex items-end p-6 sm:p-8 bg-gradient-to-br from-[#0B0F19] via-[#091b5c] to-[#040e2d]">
+              <div className="absolute inset-0 opacity-30 pointer-events-none" />
+              <div className="absolute -top-12 right-10 w-96 h-96 bg-[#4353FF]/20 blur-[100px] pointer-events-none" />
               <div className="absolute bottom-10 left-10 w-80 h-80 bg-emerald-500/15 blur-[90px] pointer-events-none" />
 
               {/* Dynamic Live Ranking Alert */}
@@ -393,7 +373,7 @@ export default function HealthcareSeoClient() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 20, scale: 0.96 }}
                   transition={{ duration: 0.4, ease: "easeOut" }}
-                  className="absolute top-4 left-4 right-4 sm:left-6 sm:right-auto bg-[#2258FF]/95 backdrop-blur-xl border border-white/30 rounded-2xl p-4 shadow-[0_15px_35px_rgba(34,88,255,0.35)] flex items-center gap-3.5 text-white max-w-md text-left z-20"
+                  className="absolute top-4 left-4 right-4 sm:left-6 sm:right-auto bg-[#4353FF]/95 backdrop-blur-xl border border-white/30 rounded-2xl p-4 shadow-[0_15px_35px_rgba(67,83,255,0.35)] flex items-center gap-3.5 text-white max-w-md text-left z-20"
                 >
                   <div className="relative flex-shrink-0">
                     <div className="w-3.5 h-3.5 rounded-full bg-emerald-400 animate-ping" />
@@ -424,7 +404,7 @@ export default function HealthcareSeoClient() {
               {/* Floating Verified Medical SEO Authority Badge */}
               <div className="hidden sm:flex absolute top-4 right-6 bg-white/95 backdrop-blur-xl rounded-2xl p-3.5 shadow-2xl border border-white/80 items-center gap-3 text-left z-20">
                 <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center flex-shrink-0 text-amber-600">
-                  <Star size={18} className="fill-amber-500 text-amber-500" />
+                  <Star size={18} className="fill-amber-500 text-[#93C5FD]" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1 text-slate-900 font-black text-xs">
@@ -438,8 +418,8 @@ export default function HealthcareSeoClient() {
               </div>
 
               {/* Floating Mini Growth Indicator (Bottom Right of Media) */}
-              <div className="hidden md:flex absolute bottom-6 right-6 bg-[#2258FF]/95 backdrop-blur-md border border-white/30 text-white rounded-2xl p-3 shadow-xl items-center gap-2.5 z-20 text-left">
-                <div className="w-8 h-8 rounded-xl bg-[#2258FF]/30 border border-[#2258FF]/50 flex items-center justify-center text-[#2258FF]">
+              <div className="hidden md:flex absolute bottom-6 right-6 bg-[#4353FF]/95 backdrop-blur-md border border-white/30 text-white rounded-2xl p-3 shadow-xl items-center gap-2.5 z-20 text-left">
+                <div className="w-8 h-8 rounded-xl bg-[#4353FF]/30 border border-[#4353FF]/50 flex items-center justify-center text-white font-extrabold">
                   <TrendingUp size={16} className="text-blue-300" />
                 </div>
                 <div>
@@ -465,7 +445,7 @@ export default function HealthcareSeoClient() {
                 <span className="text-[10px] text-slate-500 font-black block uppercase tracking-wider mb-0.5">
                   Condition Rankings
                 </span>
-                <strong className="text-base sm:text-xl font-black text-[#2258FF]">
+                <strong className="text-base sm:text-xl font-black text-white font-extrabold">
                   85+ Page 1
                 </strong>
                 <span className="text-[10px] text-blue-600 font-bold block mt-0.5">Symptom &amp; urgency terms</span>
@@ -494,7 +474,7 @@ export default function HealthcareSeoClient() {
               <div className="col-span-2 sm:col-span-1 flex items-center justify-end">
                 <button
                   onClick={() => openAudit("Healthcare SEO Audit")}
-                  className="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#2258FF] to-[#1240e3] hover:from-[#1b4ae8] hover:to-[#0c33be] text-white font-black text-xs sm:text-sm shadow-[0_8px_20px_rgba(34,88,255,0.3)] transition-all hover:scale-[1.02] cursor-pointer text-center flex items-center justify-center gap-2"
+                  className="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#4353FF] to-[#3444EB] hover:from-[#3444EB] hover:to-[#0c33be] text-white font-black text-xs sm:text-sm shadow-[0_8px_20px_rgba(67,83,255,0.3)] transition-all hover:scale-[1.02] cursor-pointer text-center flex items-center justify-center gap-2"
                 >
                   <span>Claim Free Audit</span>
                   <ArrowRight size={15} />
@@ -511,10 +491,10 @@ export default function HealthcareSeoClient() {
       <section className="py-20 px-6 max-w-7xl mx-auto">
         <div className="text-center space-y-4 max-w-4xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-bold uppercase tracking-wider shadow-xs">
-            <HeartPulse size={14} className="text-[#2258FF]" />
+            <HeartPulse size={14} className="text-[#4353FF]" />
             <span>Search Behavior</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+          <h2 className="font-soro-display !font-normal text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Patients Are Searching for Symptoms and Solutions, Not Just Facility Names
           </h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -525,8 +505,8 @@ export default function HealthcareSeoClient() {
         <div className="bg-white border border-slate-200/90 rounded-3xl p-7 sm:p-9 shadow-sm space-y-4 mb-12">
           <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
             That means the search happening before a patient reaches your website isn&apos;t &ldquo;Lagos General Hospital&rdquo;;
-            it&apos;s <code className="text-[#2258FF] bg-blue-50 font-bold px-2 py-0.5 rounded">&ldquo;why does my child have a fever at night&rdquo;</code> or{" "}
-            <code className="text-[#2258FF] bg-blue-50 font-bold px-2 py-0.5 rounded">&ldquo;affordable dental clinic near Yaba&rdquo;</code>.
+            it&apos;s <code className="text-[#4353FF] bg-blue-50 font-bold px-2 py-0.5 rounded">&ldquo;why does my child have a fever at night&rdquo;</code> or{" "}
+            <code className="text-[#4353FF] bg-blue-50 font-bold px-2 py-0.5 rounded">&ldquo;affordable dental clinic near Yaba&rdquo;</code>.
             If your SEO strategy only targets your facility&apos;s name and generic service pages, you&apos;re invisible during the exact moment a patient is deciding where to go.
           </p>
         </div>
@@ -534,7 +514,7 @@ export default function HealthcareSeoClient() {
         {/* 3 Pillars of Healthcare SEO */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-3">
-            <div className="w-11 h-11 rounded-2xl bg-blue-50 text-[#2258FF] font-black flex items-center justify-center text-sm">
+            <div className="w-11 h-11 rounded-2xl bg-blue-50 text-[#4353FF] font-black flex items-center justify-center text-sm">
               01
             </div>
             <h3 className="text-base font-bold text-slate-900">Symptom-Driven Queries</h3>
@@ -544,7 +524,7 @@ export default function HealthcareSeoClient() {
           </div>
 
           <div className="p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-3">
-            <div className="w-11 h-11 rounded-2xl bg-blue-50 text-[#2258FF] font-black flex items-center justify-center text-sm">
+            <div className="w-11 h-11 rounded-2xl bg-blue-50 text-[#4353FF] font-black flex items-center justify-center text-sm">
               02
             </div>
             <h3 className="text-base font-bold text-slate-900">Deep E-E-A-T Standards</h3>
@@ -554,7 +534,7 @@ export default function HealthcareSeoClient() {
           </div>
 
           <div className="p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-3">
-            <div className="w-11 h-11 rounded-2xl bg-blue-50 text-[#2258FF] font-black flex items-center justify-center text-sm">
+            <div className="w-11 h-11 rounded-2xl bg-blue-50 text-[#4353FF] font-black flex items-center justify-center text-sm">
               03
             </div>
             <h3 className="text-base font-bold text-slate-900">Strict Medical Guardrails</h3>
@@ -571,10 +551,10 @@ export default function HealthcareSeoClient() {
       <section className="py-20 px-6 max-w-7xl mx-auto border-t border-slate-200">
         <div className="text-center space-y-3 max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-bold uppercase tracking-wider shadow-xs">
-            <Sparkles size={13} className="text-[#2258FF]" />
+            <Sparkles size={13} className="text-[#4353FF]" />
             <span>Clinical Search Methodology</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+          <h2 className="font-soro-display !font-normal text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Our SEO Services for Healthcare Facilities
           </h2>
           <p className="text-slate-600 text-xs sm:text-sm">
@@ -586,7 +566,7 @@ export default function HealthcareSeoClient() {
           {services.map((svc, idx) => (
             <div
               key={idx}
-              className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#2258FF]/40 transition-all flex flex-col justify-between"
+              className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#4353FF]/40 transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -620,7 +600,7 @@ export default function HealthcareSeoClient() {
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-bold uppercase tracking-wider shadow-xs">
             <span>Transparent Medical Retainers</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+          <h2 className="font-soro-display !font-normal text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
             SEO Packages for Healthcare in Nigeria
           </h2>
           <p className="text-slate-600 text-xs sm:text-sm">
@@ -634,18 +614,18 @@ export default function HealthcareSeoClient() {
               key={idx}
               className={`p-7 rounded-3xl border flex flex-col justify-between relative transition-all ${
                 pkg.highlight
-                  ? "bg-white border-2 border-[#2258FF] shadow-[0_15px_40px_rgba(34,88,255,0.12)] scale-[1.02]"
+                  ? "bg-white border-2 border-[#4353FF] shadow-[0_15px_40px_rgba(67,83,255,0.12)] scale-[1.02]"
                   : "bg-white border border-slate-200/90 shadow-sm hover:shadow-md"
               }`}
             >
               {pkg.badge && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#2258FF] text-white text-[10px] font-black uppercase tracking-wider shadow-sm">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#4353FF] text-white text-[10px] font-black uppercase tracking-wider shadow-sm">
                   {pkg.badge}
                 </div>
               )}
 
               <div>
-                <div className="text-xs font-black uppercase tracking-wider text-[#2258FF] mb-1">
+                <div className="text-xs font-black uppercase tracking-wider text-[#4353FF] mb-1">
                   {pkg.name}
                 </div>
                 <div className="text-xs text-slate-500 mb-2">{pkg.bestFor}</div>
@@ -660,7 +640,7 @@ export default function HealthcareSeoClient() {
                 <div className="space-y-2.5 mb-6">
                   {pkg.features.map((feat, fIdx) => (
                     <div key={fIdx} className="flex items-start gap-2 text-xs text-slate-700">
-                      <CheckCircle2 size={14} className="text-[#2258FF] flex-shrink-0 mt-0.5" />
+                      <CheckCircle2 size={14} className="text-[#4353FF] flex-shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -671,7 +651,7 @@ export default function HealthcareSeoClient() {
                 onClick={() => openAudit(`Healthcare SEO: ${pkg.name}`)}
                 className={`w-full py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer ${
                   pkg.highlight
-                    ? "bg-[#2258FF] hover:bg-[#1442e6] text-white shadow-md shadow-[#2258FF]/20"
+                    ? "bg-[#4353FF] hover:bg-[#3444EB] text-white shadow-md shadow-[#4353FF]/20"
                     : "bg-slate-100 hover:bg-slate-200 text-slate-900"
                 }`}
               >
@@ -687,11 +667,11 @@ export default function HealthcareSeoClient() {
           <div>
             <h4 className="text-base font-bold text-slate-900">Healthcare SEO Audit (One-Time)</h4>
             <p className="text-xs text-slate-600 mt-1">Full technical, content, local, and AI-visibility audit with a prioritized roadmap.</p>
-            <div className="text-[#2258FF] font-mono font-bold text-lg mt-2">₦100,000 – ₦350,000</div>
+            <div className="text-[#4353FF] font-mono font-bold text-lg mt-2">₦100,000 – ₦350,000</div>
           </div>
           <button
             onClick={() => openAudit("One-Time Healthcare SEO Audit")}
-            className="px-5 py-2.5 rounded-xl bg-[#2258FF] hover:bg-[#1442e6] text-white text-xs font-bold transition-all cursor-pointer flex-shrink-0 ml-4 shadow-sm"
+            className="px-5 py-2.5 rounded-xl bg-[#4353FF] hover:bg-[#3444EB] text-white text-xs font-bold transition-all cursor-pointer flex-shrink-0 ml-4 shadow-sm"
           >
             Claim Audit
           </button>
@@ -718,7 +698,7 @@ export default function HealthcareSeoClient() {
       ========================================================================= */}
       <section className="py-20 px-6 max-w-7xl mx-auto border-t border-slate-200">
         <div className="text-center space-y-3 max-w-xl mx-auto mb-14">
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+          <h2 className="font-soro-display !font-normal text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Why Choose ChyWeb Academy
           </h2>
           <p className="text-slate-600 text-xs sm:text-sm">
@@ -729,7 +709,7 @@ export default function HealthcareSeoClient() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {differentiators.map((diff, idx) => (
             <div key={idx} className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-2">
-              <div className="flex items-center gap-2 text-[#2258FF] font-bold text-sm sm:text-base">
+              <div className="flex items-center gap-2 text-[#4353FF] font-bold text-sm sm:text-base">
                 <CheckCircle2 size={17} className="flex-shrink-0 text-emerald-500" />
                 <span className="text-slate-900">{diff.title}</span>
               </div>
@@ -756,8 +736,8 @@ export default function HealthcareSeoClient() {
           FINAL CTA BANNER
       ========================================================================= */}
       <section className="py-20 px-6 max-w-5xl mx-auto">
-        <div className="bg-gradient-to-r from-[#0a1e64] via-[#1040e6] to-[#2258FF] text-white rounded-3xl sm:rounded-[36px] p-8 sm:p-12 text-center relative z-10 shadow-xl space-y-6">
-          <h2 className="text-2xl sm:text-4xl font-black !text-white tracking-tight">
+        <div className="bg-gradient-to-r from-[#0B0F19] via-[#3444EB] to-[#4353FF] text-white rounded-3xl sm:rounded-[36px] p-8 sm:p-12 text-center relative z-10 shadow-xl space-y-6">
+          <h2 className="font-soro-display !font-normal text-2xl sm:text-4xl font-black !text-white tracking-tight">
             Stop Losing Patients to Facilities That Simply Show Up First in Search
           </h2>
           <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-2xl mx-auto">

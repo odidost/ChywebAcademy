@@ -115,7 +115,7 @@ export default function EcommerceAuditModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0a1e64]/80 backdrop-blur-md transition-opacity"
+            className="fixed inset-0 bg-[#0B0F19]/80 backdrop-blur-md transition-opacity"
           />
 
           {/* Modal Card */}
@@ -127,7 +127,7 @@ export default function EcommerceAuditModal({
             className="relative w-full max-w-3xl bg-white border-2 border-slate-200/90 rounded-[28px] sm:rounded-[36px] shadow-[0_25px_70px_rgba(11,15,25,0.35)] overflow-hidden z-10 my-auto max-h-[92vh] flex flex-col"
           >
             {/* Top Urgency Ribbon */}
-            <div className="bg-gradient-to-r from-[#2258FF] via-[#1546e5] to-[#0c2e9e] text-white px-5 sm:px-8 py-3 text-xs sm:text-sm font-bold flex items-center justify-between border-b border-white/10 shrink-0">
+            <div className="bg-gradient-to-r from-[#4353FF] via-[#1546e5] to-[#0c2e9e] text-white px-5 sm:px-8 py-3 text-xs sm:text-sm font-bold flex items-center justify-between border-b border-white/10 shrink-0">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                 <span className="text-amber-300 font-mono uppercase text-[11px] tracking-wider">
@@ -151,7 +151,7 @@ export default function EcommerceAuditModal({
               {!submitted ? (
                 <div>
                   <div className="mb-6 sm:mb-8 text-center sm:text-left">
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#2258FF] text-xs font-bold mb-3">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#4353FF] text-xs font-bold mb-3">
                       <Sparkles size={13} className="text-amber-500" />
                       <span>Zero-Obligation • Tailored to Nigerian Shopper Behavior</span>
                     </div>
@@ -167,7 +167,7 @@ export default function EcommerceAuditModal({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                          <ShoppingBag size={14} className="text-[#2258FF]" />
+                          <ShoppingBag size={14} className="text-[#4353FF]" />
                           <span>Store / Brand Name *</span>
                         </label>
                         <input
@@ -176,13 +176,13 @@ export default function EcommerceAuditModal({
                           value={formData.storeName}
                           onChange={(e) => setFormData({ ...formData, storeName: e.target.value })}
                           placeholder="e.g., Kemi Glow Beauty, GadgetHub Lagos"
-                          className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#2258FF] focus:bg-white focus:outline-none text-slate-900 text-sm font-medium transition-all"
+                          className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#4353FF] focus:bg-white focus:outline-none text-slate-900 text-sm font-medium transition-all"
                         />
                       </div>
 
                       <div>
                         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                          <Globe size={14} className="text-[#2258FF]" />
+                          <Globe size={14} className="text-[#4353FF]" />
                           <span>Store Website URL</span>
                         </label>
                         <input
@@ -190,7 +190,7 @@ export default function EcommerceAuditModal({
                           value={formData.storeUrl}
                           onChange={(e) => setFormData({ ...formData, storeUrl: e.target.value })}
                           placeholder="e.g., https://yourstore.com.ng"
-                          className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#2258FF] focus:bg-white focus:outline-none text-slate-900 text-sm font-medium transition-all"
+                          className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#4353FF] focus:bg-white focus:outline-none text-slate-900 text-sm font-medium transition-all"
                         />
                       </div>
                     </div>
@@ -227,7 +227,7 @@ export default function EcommerceAuditModal({
 
                       <div>
                         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                          <Phone size={14} className="text-[#2258FF]" />
+                          <Phone size={14} className="text-[#4353FF]" />
                           <span>WhatsApp / Phone Number *</span>
                         </label>
                         <input
@@ -236,7 +236,7 @@ export default function EcommerceAuditModal({
                           value={formData.phoneOrWhatsApp}
                           onChange={(e) => setFormData({ ...formData, phoneOrWhatsApp: e.target.value })}
                           placeholder="e.g., 0803 123 4567"
-                          className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#2258FF] focus:bg-white focus:outline-none text-slate-900 text-sm font-medium transition-all"
+                          className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#4353FF] focus:bg-white focus:outline-none text-slate-900 text-sm font-medium transition-all"
                         />
                       </div>
                     </div>
@@ -252,7 +252,7 @@ export default function EcommerceAuditModal({
 
                     {/* Security & Free Guarantee Note */}
                     <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100 flex items-start gap-3 text-slate-700 text-xs leading-relaxed">
-                      <ShieldCheck size={18} className="text-[#2258FF] shrink-0 mt-0.5" />
+                      <ShieldCheck size={18} className="text-[#4353FF] shrink-0 mt-0.5" />
                       <div>
                         <strong className="text-slate-900 font-bold block">
                           100% Free • No Obligation • Delivered in 48 Hours
@@ -264,7 +264,7 @@ export default function EcommerceAuditModal({
                     {/* Submit CTA */}
                     <button
                       type="submit"
-                      className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#2258FF] to-[#1240e3] hover:from-[#1b4ae8] hover:to-[#0d34c2] text-white font-black text-base shadow-[0_12px_28px_rgba(34,88,255,0.32)] hover:shadow-[0_16px_36px_rgba(34,88,255,0.42)] transition-all flex items-center justify-center gap-2.5 cursor-pointer hover:-translate-y-0.5"
+                      className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#4353FF] to-[#3444EB] hover:from-[#3444EB] hover:to-[#2332D0] text-white font-black text-base shadow-[0_12px_28px_rgba(34,88,255,0.32)] hover:shadow-[0_16px_36px_rgba(34,88,255,0.42)] transition-all flex items-center justify-center gap-2.5 cursor-pointer hover:-translate-y-0.5"
                     >
                       <span>Claim Free Ecommerce Audit Roadmap →</span>
                       <Send size={16} />

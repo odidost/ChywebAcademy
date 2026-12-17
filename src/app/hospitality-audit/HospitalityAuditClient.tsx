@@ -112,18 +112,14 @@ export default function HospitalityAuditClient() {
   ];
 
   return (
-    <div className="relative overflow-hidden bg-dot-grid bg-line-grid bg-noise bg-[#F5F4F0] min-h-screen text-[#0b0f19] flex flex-col font-sans selection:bg-[#2258FF] selection:text-white">
-      {/* Decorative Orbs - ChyWeb Brand Blue & Golden Amber */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#2258FF]/10 blur-[130px] pointer-events-none" />
-      <div className="absolute top-1/4 left-0 w-[550px] h-[550px] bg-amber-500/10 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/3 right-10 w-[500px] h-[500px] bg-emerald-500/8 blur-[120px] pointer-events-none" />
+    <div className="relative overflow-hidden bg-[#F7F8FC] min-h-screen text-[#0b0f19] flex flex-col font-sans selection:bg-[#4353FF] selection:text-white">
 
       <Header />
 
       {/* Live Marquee Ticker of Real Searches - Vibrant ChyWeb Electric Blue */}
-      <div className="w-full bg-[#2258FF] text-white py-2.5 overflow-hidden border-b border-blue-600 relative z-20 shadow-sm mt-16 sm:mt-20">
+      <div className="w-full bg-[#0B0F19] text-white py-2.5 overflow-hidden border-b border-white/10 relative z-20 shadow-sm mt-16 sm:mt-20">
         <div className="flex items-center gap-8 animate-marquee whitespace-nowrap text-xs font-semibold">
-          <span className="flex items-center gap-2 text-amber-300 font-black">
+          <span className="flex items-center gap-2 text-[#93C5FD] font-extrabold tracking-wide">
             <Flame size={14} className="animate-pulse" />
             LIVE NIGERIAN SEARCH DEMAND:
           </span>
@@ -136,84 +132,67 @@ export default function HospitalityAuditClient() {
         </div>
       </div>
 
-      <main className="flex-grow pt-8 sm:pt-12 pb-20 sm:pb-28 relative z-10">
-        {/* Breadcrumb & Quick Anchor */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-6">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-            <Link href="/" prefetch={false} className="hover:text-[#2258FF] transition-colors">Home</Link>
-            <ChevronRight size={13} />
-            <Link href="/hospitality-digital-marketing-agency-nigeria" prefetch={false} className="hover:text-[#2258FF] transition-colors">
-              Hospitality Agency
-            </Link>
-            <ChevronRight size={13} />
-            <span className="text-slate-900 font-bold">Free 48-Hour Property Audit</span>
+      <main className="flex-grow pb-20 sm:pb-28 relative z-10">
+        {/* Unified #4353FF Hero Header */}
+        <section className="bg-gradient-to-br from-[#4353FF] via-[#3444EB] to-[#2332D0] text-white pt-10 pb-16 sm:pt-14 sm:pb-20 mb-10 sm:mb-14 rounded-b-[40px] shadow-xl">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#E0E7FF] mb-6">
+              <Link href="/" prefetch={false} className="hover:text-white transition-colors">Home</Link>
+              <ChevronRight size={13} />
+              <Link href="/hospitality-digital-marketing-agency-nigeria" prefetch={false} className="hover:text-white transition-colors">
+                Hospitality Agency
+              </Link>
+              <ChevronRight size={13} />
+              <span className="text-white font-bold">Free 48-Hour Property Audit</span>
+            </div>
+
+            <div className="max-w-4xl mx-auto text-center">
+              <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-bold mb-5">
+                <span className="flex h-2.5 w-2.5 relative">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+                </span>
+                <span className="font-extrabold tracking-wide uppercase text-[11px] sm:text-xs">
+                  Zero Risk · 100% Done-For-You Analysis
+                </span>
+                <span className="text-white/40">|</span>
+                <span className="inline-flex items-center gap-1 text-[#93C5FD] font-extrabold text-[11px] sm:text-xs">
+                  <Sparkles size={13} />
+                  ₦150,000 Waived 100%
+                </span>
+              </div>
+
+              <h1 className="font-soro-display text-3xl sm:text-5xl lg:text-6xl !font-normal !text-white tracking-[-0.025em] leading-[1.1] mb-5">
+                Turn Empty Rooms &amp; Tables Into{" "}
+                <span className="text-[#93C5FD]">Direct Bookings</span>
+              </h1>
+
+              <p className="text-base sm:text-xl text-[#E0E7FF] max-w-2xl mx-auto leading-relaxed font-medium">
+                Lock in your <strong>Free 48-Hour Property Audit</strong>. We will uncover exactly where your booking funnel is leaking, how much you are losing to OTAs, and how to rank #1 in Google Maps and AI search.
+              </p>
+            </div>
           </div>
-        </div>
+        </section>
 
-        {/* Hero Header */}
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/90 text-slate-800 text-xs font-bold mb-5 shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:border-[#2258FF]/40 transition-colors">
-            <span className="flex h-2.5 w-2.5 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-            </span>
-            <span className="text-slate-900 font-black tracking-wide uppercase text-[11px] sm:text-xs">
-              Zero Risk • 100% Done-For-You Analysis
-            </span>
-            <span className="text-slate-300">|</span>
-            <span className="inline-flex items-center gap-1 text-[#2258FF] font-black text-[11px] sm:text-xs">
-              <Sparkles size={13} className="text-amber-500" />
-              ₦150,000 Waived 100%
-            </span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.12] mb-5">
-            Turn Empty Rooms & Tables Into{" "}
-            <span className="relative inline-block mt-1 sm:mt-0">
-              <span className="bg-gradient-to-r from-[#2258FF] via-[#1a4de0] to-[#1040e6] bg-clip-text text-transparent">
-                Direct Bookings
-              </span>
-              <svg
-                className="absolute -bottom-2 sm:-bottom-3 left-0 w-full h-3.5 sm:h-4 text-amber-400/80 -z-10 overflow-visible"
-                viewBox="0 0 300 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M3 14C80 4 220 3 297 12"
-                  stroke="currentColor"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
-          </h1>
-
-          <p className="text-base sm:text-xl text-slate-700 max-w-2xl mx-auto leading-relaxed font-medium">
-            Lock in your <strong>Free 48-Hour Property Audit</strong>. We will uncover exactly where your booking funnel is leaking, how much you are losing to OTAs, and how to rank #1 in Google Maps and AI search.
-          </p>
-        </div>
-
-        {/* Centerpiece 2-Column Luxury Form Canvas */}
+        {/* Centerpiece 2-Column Form Canvas */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 mb-20">
           <div className="bg-white border-2 border-slate-200/90 rounded-[32px] sm:rounded-[40px] shadow-[0_30px_90px_rgba(15,23,42,0.12)] overflow-hidden">
             {/* Top Urgency Ribbon */}
-            <div className="bg-gradient-to-r from-[#0a1e64] via-[#1240e3] to-[#2258FF] text-white text-xs sm:text-sm font-black py-3 px-6 flex items-center justify-between border-b border-white/15">
+            <div className="bg-[#0B0F19] text-white text-xs sm:text-sm font-black py-3 px-6 flex items-center justify-between border-b border-white/15">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-2.5 w-2.5 relative">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
                 </span>
-                <span className="text-amber-300 uppercase tracking-wider font-mono font-bold">₦150,000 Audit Waived 100%</span>
+                <span className="text-[#93C5FD] uppercase tracking-wider font-mono font-bold">₦150,000 Audit Waived 100%</span>
                 <span className="hidden sm:inline text-white/50">•</span>
                 <span className="hidden sm:inline text-white/90">Free 48-Hour Comprehensive Property Diagnosis</span>
               </div>
 
               <div className="flex items-center gap-2 text-white/90 text-xs font-mono font-semibold">
-                <Clock size={14} className="text-amber-300" />
+                <Clock size={14} className="text-[#93C5FD]" />
                 <span className="hidden md:inline">Current Capacity:</span>
-                <span className="text-amber-300 font-black">3 Audits Per City / Mo</span>
+                <span className="text-[#93C5FD] font-black">3 Audits Per City / Mo</span>
               </div>
             </div>
 
@@ -221,7 +200,7 @@ export default function HospitalityAuditClient() {
             {!submitted ? (
               <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
                 {/* LEFT COLUMN: Sleek Value Sidebar (4 Cols) */}
-                <div className="lg:col-span-4 bg-gradient-to-br from-[#2258FF] via-[#1240e3] to-[#0a1b5c] text-white p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+                <div className="lg:col-span-4 bg-gradient-to-br from-[#4353FF] via-[#3444EB] to-[#2332D0] text-white p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
                   {/* Photo Overlay */}
                   <img
                     src="/images/luxury_hotel_suite.jpg"
@@ -230,13 +209,13 @@ export default function HospitalityAuditClient() {
                   />
 
                   {/* Ambient Glow */}
-                  <div className="absolute top-0 right-0 w-48 h-48 bg-amber-400/20 rounded-full blur-3xl pointer-events-none" />
+                  <div className="absolute top-0 right-0 w-48 h-48 bg-[#4353FF]/10 rounded-full blur-3xl pointer-events-none" />
                   <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-300/25 rounded-full blur-3xl pointer-events-none" />
 
                   <div className="relative z-10 space-y-5">
                     <div>
                       <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-white text-[10px] font-black uppercase tracking-wider mb-2.5">
-                        <Sparkles size={11} className="text-amber-300" />
+                        <Sparkles size={11} className="text-[#93C5FD]" />
                         <span>Zero Risk • 100% Free</span>
                       </div>
                       <h2 className="text-xl sm:text-2xl font-black !text-white leading-tight" style={{ color: "#ffffff" }}>
@@ -251,10 +230,10 @@ export default function HospitalityAuditClient() {
                     <div className="space-y-2">
                       <div className="px-3.5 py-2.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <CheckCircle2 size={15} className="text-amber-300 flex-shrink-0" />
+                          <CheckCircle2 size={15} className="text-[#93C5FD] flex-shrink-0" />
                           <span className="text-xs font-bold text-white">Funnel & Speed Audit</span>
                         </div>
-                        <span className="text-[10px] font-mono font-bold text-amber-300 bg-amber-400/20 px-2 py-0.5 rounded">₦50k</span>
+                        <span className="text-[10px] font-mono font-bold text-[#93C5FD] bg-[#4353FF]/10 px-2 py-0.5 rounded">₦50k</span>
                       </div>
 
                       <div className="px-3.5 py-2.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-between">
@@ -277,7 +256,7 @@ export default function HospitalityAuditClient() {
 
                   {/* Trust Footer */}
                   <div className="relative z-10 pt-5 border-t border-white/15 flex items-center justify-between text-xs text-white/80">
-                    <div className="flex items-center gap-1.5 text-amber-300">
+                    <div className="flex items-center gap-1.5 text-[#93C5FD]">
                       <div className="flex">
                         {[...Array(5)].map((_, i) => (
                           <Star key={i} size={12} className="fill-amber-400" />
@@ -290,11 +269,11 @@ export default function HospitalityAuditClient() {
                 </div>
 
                 {/* RIGHT COLUMN: The High-Converting Short Form (8 Cols - Main Attraction) */}
-                <div className="lg:col-span-8 bg-[#FAF8F5] p-7 sm:p-9 lg:p-10 flex flex-col justify-between">
+                <div className="lg:col-span-8 bg-[#F7F8FC] p-7 sm:p-9 lg:p-10 flex flex-col justify-between">
                   <div className="mb-4">
                     <div className="flex items-center justify-between">
                       <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                        <Lock size={12} className="text-[#2258FF]" /> Confidential Property Submission
+                        <Lock size={12} className="text-[#4353FF]" /> Confidential Property Submission
                       </span>
                       <span className="text-[11px] font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">
                         Takes ~90 seconds
@@ -307,7 +286,7 @@ export default function HospitalityAuditClient() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-black text-slate-900 mb-1.5 flex items-center gap-1.5">
-                          <Building size={14} className="text-[#2258FF]" />
+                          <Building size={14} className="text-[#4353FF]" />
                           <span>Property / Business Name <span className="text-rose-500">*</span></span>
                         </label>
                         <input
@@ -316,7 +295,7 @@ export default function HospitalityAuditClient() {
                           placeholder="e.g., Eko Pearl Suites or Lekki Bistro"
                           value={formData.businessName}
                           onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-sm placeholder:text-slate-400 focus:border-[#2258FF] focus:ring-4 focus:ring-[#2258FF]/10 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-slate-400 transition-all outline-none"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-sm placeholder:text-slate-400 focus:border-[#4353FF] focus:ring-4 focus:ring-[#4353FF]/10 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-slate-400 transition-all outline-none"
                         />
                       </div>
 
@@ -345,7 +324,7 @@ export default function HospitalityAuditClient() {
                           placeholder="Lagos"
                           value={formData.city}
                           onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-sm placeholder:text-slate-400 focus:border-[#2258FF] focus:ring-4 focus:ring-[#2258FF]/10 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-slate-400 transition-all outline-none"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-sm placeholder:text-slate-400 focus:border-[#4353FF] focus:ring-4 focus:ring-[#4353FF]/10 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-slate-400 transition-all outline-none"
                         />
                       </div>
 
@@ -360,7 +339,7 @@ export default function HospitalityAuditClient() {
                           placeholder="0906 762 3555"
                           value={formData.phoneOrWhatsApp}
                           onChange={(e) => setFormData({ ...formData, phoneOrWhatsApp: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-sm placeholder:text-slate-400 focus:border-[#2258FF] focus:ring-4 focus:ring-[#2258FF]/10 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-slate-400 transition-all outline-none"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-sm placeholder:text-slate-400 focus:border-[#4353FF] focus:ring-4 focus:ring-[#4353FF]/10 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-slate-400 transition-all outline-none"
                         />
                       </div>
                     </div>
@@ -369,7 +348,7 @@ export default function HospitalityAuditClient() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-black text-slate-900 mb-1.5 flex items-center gap-1.5">
-                          <Globe size={14} className="text-[#2258FF]" />
+                          <Globe size={14} className="text-[#4353FF]" />
                           <span>Website or Google Maps Link</span>
                         </label>
                         <input
@@ -377,7 +356,7 @@ export default function HospitalityAuditClient() {
                           placeholder="https://... or Google Maps Profile"
                           value={formData.websiteOrMapLink}
                           onChange={(e) => setFormData({ ...formData, websiteOrMapLink: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-sm placeholder:text-slate-400 focus:border-[#2258FF] focus:ring-4 focus:ring-[#2258FF]/10 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-slate-400 transition-all outline-none"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-sm placeholder:text-slate-400 focus:border-[#4353FF] focus:ring-4 focus:ring-[#4353FF]/10 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:border-slate-400 transition-all outline-none"
                         />
                       </div>
 
@@ -407,7 +386,7 @@ export default function HospitalityAuditClient() {
                     <div className="pt-3">
                       <button
                         type="submit"
-                        className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#2258FF] to-[#1240e3] hover:from-[#1b4ae8] hover:to-[#0c33be] text-white font-black text-sm sm:text-base shadow-[0_12px_28px_rgba(34,88,255,0.3)] transition-all flex items-center justify-center gap-2.5 hover:scale-[1.01] cursor-pointer"
+                        className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#4353FF] to-[#3444EB] hover:from-[#3444EB] hover:to-[#0c33be] text-white font-black text-sm sm:text-base shadow-[0_12px_28px_rgba(67,83,255,0.3)] transition-all flex items-center justify-center gap-2.5 hover:scale-[1.01] cursor-pointer"
                       >
                         <Send size={18} />
                         <span>Claim Free ₦150k Audit & Roadmap on WhatsApp →</span>
@@ -428,7 +407,7 @@ export default function HospitalityAuditClient() {
               </div>
             ) : (
               /* SUBMISSION CONFIRMATION SCREEN */
-              <div className="p-8 sm:p-16 text-center bg-[#FAF8F5]">
+              <div className="p-8 sm:p-16 text-center bg-[#F7F8FC]">
                 <div className="w-20 h-20 rounded-3xl bg-emerald-100 border-2 border-emerald-300 text-emerald-600 flex items-center justify-center mx-auto mb-5 shadow-lg">
                   <CheckCircle2 size={44} />
                 </div>
@@ -483,13 +462,13 @@ export default function HospitalityAuditClient() {
         {/* 4-Step Process Strip */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 mb-20">
           <div className="text-center mb-10">
-            <span className="text-xs font-mono font-bold text-[#2258FF] uppercase tracking-wider">Transparent Protocol</span>
+            <span className="text-xs font-mono font-bold text-[#4353FF] uppercase tracking-wider">Transparent Protocol</span>
             <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">What Happens in the Next 48 Hours</h3>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <span className="text-xs font-mono font-black text-[#2258FF] bg-blue-50 px-2.5 py-1 rounded-md">HOUR 0 - 6</span>
+              <span className="text-xs font-mono font-black text-[#4353FF] bg-blue-50 px-2.5 py-1 rounded-md">HOUR 0 - 6</span>
               <h4 className="font-black text-slate-900 text-sm mt-3 mb-1">Receipt & Intake</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Our Senior Hospitality Director acknowledges your request via WhatsApp and clarifies your current OTA commission rate.
@@ -525,7 +504,7 @@ export default function HospitalityAuditClient() {
         {/* FAQ Section */}
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-8">
-            <span className="text-xs font-mono font-bold text-[#2258FF] uppercase tracking-wider">Frequently Asked Questions</span>
+            <span className="text-xs font-mono font-bold text-[#4353FF] uppercase tracking-wider">Frequently Asked Questions</span>
             <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">Audit Details & Clarity</h3>
           </div>
 
@@ -533,7 +512,7 @@ export default function HospitalityAuditClient() {
             {faqs.map((faq, index) => (
               <div key={index} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                 <h4 className="font-black text-slate-900 text-sm sm:text-base mb-2 flex items-start gap-2">
-                  <HelpCircle size={18} className="text-[#2258FF] flex-shrink-0 mt-0.5" />
+                  <HelpCircle size={18} className="text-[#4353FF] flex-shrink-0 mt-0.5" />
                   <span>{faq.q}</span>
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-600 pl-6 leading-relaxed">{faq.a}</p>

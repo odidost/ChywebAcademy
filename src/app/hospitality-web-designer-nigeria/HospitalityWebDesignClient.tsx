@@ -67,37 +67,37 @@ export default function HospitalityWebDesignClient() {
   // What We Build for Hotels (6 items as requested)
   const hotelFeatures = [
     {
-      icon: <Smartphone className="text-[#2258FF]" size={22} />,
+      icon: <Smartphone className="text-[#4353FF]" size={22} />,
       title: "Mobile-First Booking Flows",
       desc: "With mobile accounting for the majority of hotel traffic and bookings, we design the entire reservation journey, room selection, date picker, guest details, payment, for a thumb on a small screen first, then scale up to tablet and desktop. This single shift alone is one of the biggest differentiators between a 1% and a 3%+ conversion rate.",
       highlight: "Thumb-first reservation journey",
     },
     {
-      icon: <Layers className="text-[#2258FF]" size={22} />,
+      icon: <Layers className="text-[#4353FF]" size={22} />,
       title: "Native Booking Engine Integration",
       desc: "No clunky redirects to a third-party page that looks nothing like your brand. We integrate your booking engine directly and smoothly into your site's design, keeping guests inside a consistent, trustworthy experience from search to confirmation.",
       highlight: "Zero redirect drop-off",
     },
     {
-      icon: <Zap className="text-[#2258FF]" size={22} />,
+      icon: <Zap className="text-[#4353FF]" size={22} />,
       title: "Speed-Optimized Builds",
       desc: "Every 100 milliseconds of extra load time costs roughly 1% in conversions. We build lean, fast-loading sites from the ground up, not bloated templates weighed down by unnecessary plugins and scripts.",
       highlight: "Sub-second Nigerian mobile loads",
     },
     {
-      icon: <CreditCard className="text-[#2258FF]" size={22} />,
+      icon: <CreditCard className="text-[#4353FF]" size={22} />,
       title: "Transparent, Dynamic Pricing Display",
       desc: "Guests shouldn't have to dig through multiple pages to see your rates. We pull real-time pricing and availability directly onto your homepage and room pages, reducing the friction that sends guests straight to a booking platform instead.",
       highlight: "Live rates & availability upfront",
     },
     {
-      icon: <ShieldCheck className="text-[#2258FF]" size={22} />,
+      icon: <ShieldCheck className="text-[#4353FF]" size={22} />,
       title: "Trust and Review Integration",
       desc: "Reviews, security badges, and clear policies displayed prominently across your site, not buried, build the confidence that convinces a guest to book direct instead of defaulting to an OTA they already trust.",
       highlight: "Verified reviews & security badges",
     },
     {
-      icon: <Sparkles className="text-[#2258FF]" size={22} />,
+      icon: <Sparkles className="text-[#4353FF]" size={22} />,
       title: "AI and Search-Ready Structure",
       desc: "AI systems are already summarizing hotel websites before a guest clicks through at all. We structure your site's content and data so it's understood, trusted, and recommended by both traditional search engines and AI assistants like ChatGPT and Gemini.",
       highlight: "Google Maps & AI assistant ready",
@@ -178,8 +178,8 @@ export default function HospitalityWebDesignClient() {
       stat: "+23%",
       title: "Higher Conversion Rates",
       desc: "Up to 23% higher conversion rates from mobile-optimized booking engines alone.",
-      accent: "from-[#2258FF]/15 to-[#2258FF]/5 text-[#2258FF] border-[#2258FF]/20",
-      bar: "bg-[#2258FF]",
+      accent: "from-[#4353FF]/15 to-[#4353FF]/5 text-[#4353FF] border-[#4353FF]/20",
+      bar: "bg-[#4353FF]",
     },
     {
       stat: "18%–25%",
@@ -263,16 +263,12 @@ export default function HospitalityWebDesignClient() {
   ];
 
   return (
-    <div className="relative overflow-hidden bg-dot-grid bg-line-grid bg-noise bg-[#F5F4F0] min-h-screen text-[#0b0f19]">
-      {/* Decorative Orbs - ChyWeb Brand Blue & Golden Amber */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#2258FF]/10 blur-[130px] pointer-events-none" />
-      <div className="absolute top-1/4 left-0 w-[550px] h-[550px] bg-amber-500/10 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/3 right-10 w-[500px] h-[500px] bg-emerald-500/8 blur-[120px] pointer-events-none" />
+    <div className="relative overflow-hidden bg-[#F7F8FC] min-h-screen text-[#0b0f19]">
 
       {/* Live Marquee Ticker of Real Searches - Vibrant ChyWeb Electric Blue */}
-      <div className="w-full bg-[#2258FF] text-white py-2.5 overflow-hidden border-b border-blue-600 relative z-20 shadow-sm">
+      <div className="w-full bg-[#0B0F19] text-white py-2.5 overflow-hidden border-b border-white/10 relative z-20 shadow-sm">
         <div className="flex items-center gap-8 animate-marquee whitespace-nowrap text-xs font-semibold">
-          <span className="flex items-center gap-2 text-amber-300 font-black">
+          <span className="flex items-center gap-2 text-[#93C5FD] font-extrabold tracking-wide">
             <Flame size={14} className="animate-pulse" />
             LIVE NIGERIAN SEARCH DEMAND:
           </span>
@@ -288,63 +284,47 @@ export default function HospitalityWebDesignClient() {
       {/* =========================================================================
           HERO SECTION: Centered H1, value subheadline, pushed-up CTAs & luxury terminal frame
       ========================================================================= */}
-      <section className="relative pt-16 sm:pt-20 pb-20 sm:pb-24 bg-gradient-to-b from-[#FAF8F5] via-[#F3F0E6] to-[#E9E5D9] text-slate-800 rounded-b-[48px] sm:rounded-b-[60px] overflow-hidden border-b border-slate-300/50 shadow-[0_12px_45px_rgba(0,0,0,0.04)] z-10">
+      <section className="relative pt-16 sm:pt-20 pb-20 sm:pb-24 bg-gradient-to-br from-[#4353FF] via-[#3444EB] to-[#2332D0] text-white rounded-b-[40px] sm:rounded-b-[52px] overflow-hidden shadow-xl z-10">
         {/* Ambient Architectural Lighting & Dot Matrix */}
-        <div className="absolute -top-28 left-1/2 -translate-x-1/2 w-[1100px] h-[580px] bg-gradient-to-b from-[#2258FF]/12 via-amber-400/10 to-transparent blur-[140px] pointer-events-none z-0" />
-        <div className="absolute inset-0 bg-dot-grid opacity-50 pointer-events-none z-0" />
-
+        <div className="absolute -top-28 left-1/2 -translate-x-1/2 w-[1000px] h-[520px] bg-white/10 blur-[140px] pointer-events-none z-0" />
+        
         <div className="max-w-5xl mx-auto px-6 text-center relative z-10 flex flex-col items-center">
           {/* Status Capsule / Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/90 text-slate-800 text-xs font-bold mb-7 shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:border-[#2258FF]/40 transition-colors">
+          <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-bold mb-7 shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:border-[#4353FF]/40 transition-colors">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
             </span>
-            <span className="text-slate-900 font-black tracking-wide uppercase text-[11px] sm:text-xs">
+            <span className="text-white font-extrabold tracking-wide uppercase text-[11px] sm:text-xs">
               ChyWeb Hospitality Web Suite
             </span>
-            <span className="text-slate-300">|</span>
-            <span className="inline-flex items-center gap-1 text-[#2258FF] font-black text-[11px] sm:text-xs">
-              <Sparkles size={13} className="text-amber-500" />
+            <span className="text-white/40">|</span>
+            <span className="inline-flex items-center gap-1 text-[#93C5FD] font-extrabold text-[11px] sm:text-xs">
+              <Sparkles size={13} className="text-[#93C5FD]" />
               Lagos • Abuja • Port Harcourt
             </span>
           </div>
 
           {/* Centered H1 Headline - Main Target Keyword */}
-          <h1 className="text-3xl sm:text-5xl lg:text-[62px] font-black tracking-tight leading-[1.12] mb-4 sm:mb-5 text-slate-900 max-w-5xl mx-auto">
+          <h1 className="font-soro-display !font-normal !text-white text-3xl sm:text-5xl lg:text-[62px] tracking-[-0.025em] leading-[1.12] mb-4 sm:mb-5  max-w-5xl mx-auto">
             Hospitality Web Designer{" "}
             <span className="relative inline-block mt-1 sm:mt-0">
-              <span className="bg-gradient-to-r from-[#2258FF] via-[#1a4de0] to-[#1040e6] bg-clip-text text-transparent">
+              <span className="text-[#93C5FD]">
                 in Nigeria
               </span>
-              {/* Hand-drawn luxury curve accent in amber */}
-              <svg
-                className="absolute -bottom-2 sm:-bottom-3 left-0 w-full h-3.5 sm:h-4 text-amber-400/80 -z-10 overflow-visible"
-                viewBox="0 0 300 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M3 14C80 4 220 3 297 12"
-                  stroke="currentColor"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                />
-              </svg>
             </span>
           </h1>
 
           {/* Value Subheadline (H2): Websites Built to Book, Not Just Look Good */}
-          <h2 className="text-xl sm:text-3xl lg:text-[32px] font-extrabold text-slate-800 tracking-tight leading-snug mb-5 max-w-4xl mx-auto">
+          <h2 className="text-xl sm:text-2xl lg:text-[28px] font-semibold !text-[#E0E7FF] tracking-tight leading-snug mb-5 max-w-4xl mx-auto">
             Websites Built to Book,{" "}
-            <span className="text-[#2258FF] font-black">
+            <span className="text-[#93C5FD] font-extrabold">
               Not Just Look Good
             </span>
           </h2>
 
           {/* Subtitle & Value Proposition */}
-          <p className="text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed mb-6 font-medium max-w-3xl mx-auto">
+          <p className="text-[#E0E7FF] text-base sm:text-lg lg:text-xl leading-relaxed mb-6 font-medium max-w-3xl mx-auto">
             Nigeria&apos;s specialist hospitality web designer. Fast, conversion-engineered sites for hotels and restaurants, not just pretty brochures.
           </p>
 
@@ -352,7 +332,7 @@ export default function HospitalityWebDesignClient() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mb-4">
             <button
               onClick={() => setIsModalOpen(true)}
-              className="w-full sm:w-auto px-9 py-4 rounded-2xl bg-gradient-to-r from-[#2258FF] to-[#1442e6] hover:from-[#1b4ae8] hover:to-[#0d34c2] text-white font-black text-base shadow-[0_14px_34px_rgba(34,88,255,0.36)] transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(34,88,255,0.45)] flex items-center justify-center gap-2.5 group cursor-pointer"
+              className="w-full sm:w-auto px-9 py-4 rounded-full bg-white hover:bg-[#F7F8FC] text-[#0B0F19] font-extrabold text-base shadow-xl transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(67,83,255,0.45)] flex items-center justify-center gap-2.5 group cursor-pointer"
             >
               <span>Get a Free Website Audit</span>
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
@@ -362,30 +342,30 @@ export default function HospitalityWebDesignClient() {
               href="https://wa.me/2349067623555?text=Hello%20ChyWeb%20Academy%2C%20I%20want%20to%20audit%20my%20hospitality%20website%20design."
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-300/90 text-slate-900 font-extrabold text-base hover:bg-slate-50 hover:border-[#2258FF]/50 transition-all flex items-center justify-center gap-2.5 shadow-sm hover:-translate-y-0.5"
+              className="w-full sm:w-auto px-8 py-4 rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-white font-bold text-base hover:bg-white/20 transition-all flex items-center justify-center gap-2.5 shadow-sm hover:-translate-y-0.5"
             >
               <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <PhoneCall size={18} className="text-[#2258FF]" />
+              <PhoneCall size={18} className="text-[#93C5FD]" />
               <span>WhatsApp: 0906 762 3555</span>
             </a>
           </div>
 
-          <div className="text-xs text-slate-500 font-medium mb-8">
+          <div className="text-xs text-[#E0E7FF]/85 font-medium mb-7">
             Free audit. No obligation.
           </div>
 
           {/* Micro-Trust Badges with Verified Client Benchmarks */}
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-slate-700 font-bold mb-12">
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-slate-200/90 shadow-xs">
-              <Zap size={16} className="text-[#2258FF]" />
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-white font-bold mb-10">
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-sm border border-white/20 text-white">
+              <Zap size={16} className="text-[#93C5FD]" />
               <span>Mobile-Optimized Booking Engines Convert 23% Better</span>
             </div>
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-slate-200/90 shadow-xs">
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-sm border border-white/20 text-white">
               <TrendingUp size={16} className="text-emerald-500" />
               <span>0.8s Sub-Second Nigerian Mobile Load</span>
             </div>
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-slate-200/90 shadow-xs">
-              <ShieldCheck size={16} className="text-amber-500" />
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-sm border border-white/20 text-white">
+              <ShieldCheck size={16} className="text-[#93C5FD]" />
               <span>Direct 1-Tap Card &amp; Bank Transfer Pay</span>
             </div>
           </div>
@@ -396,9 +376,9 @@ export default function HospitalityWebDesignClient() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Desktop Browser Display (7 cols) */}
-              <div className="lg:col-span-7 rounded-[32px] sm:rounded-[36px] border-4 border-white shadow-[0_20px_50px_rgba(11,15,25,0.12)] overflow-hidden bg-[#0a1e64] relative group order-2 lg:order-1">
+              <div className="lg:col-span-7 rounded-[32px] sm:rounded-[36px] border-4 border-white shadow-[0_20px_50px_rgba(11,15,25,0.12)] overflow-hidden bg-[#0B0F19] relative group order-2 lg:order-1">
                 {/* Browser window top bar */}
-                <div className="px-5 py-3 bg-[#2258FF] border-b border-white/20 flex items-center justify-between">
+                <div className="px-5 py-3 bg-[#4353FF] border-b border-white/20 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <div className="w-3 h-3 rounded-full bg-rose-500/80" />
                     <div className="w-3 h-3 rounded-full bg-amber-500/80" />
@@ -420,7 +400,7 @@ export default function HospitalityWebDesignClient() {
                     alt="Luxury Suite Desktop View"
                     className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-[0.85]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a1e64] via-[#0a1e64]/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19] via-[#0B0F19]/30 to-transparent" />
 
                   {/* Dynamic Live Booking Alert Notification on Desktop Canvas */}
                   <AnimatePresence mode="wait">
@@ -430,7 +410,7 @@ export default function HospitalityWebDesignClient() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 20, scale: 0.96 }}
                       transition={{ duration: 0.4, ease: "easeOut" }}
-                      className="absolute top-4 left-4 right-4 sm:left-6 sm:right-auto bg-[#2258FF]/95 backdrop-blur-xl border border-white/30 rounded-2xl p-3.5 shadow-xl flex items-center gap-3 text-white max-w-sm text-left z-20"
+                      className="absolute top-4 left-4 right-4 sm:left-6 sm:right-auto bg-[#4353FF]/95 backdrop-blur-xl border border-white/30 rounded-2xl p-3.5 shadow-xl flex items-center gap-3 text-white max-w-sm text-left z-20"
                     >
                       <div className="relative flex-shrink-0">
                         <div className="w-3 h-3 rounded-full bg-emerald-400 animate-ping" />
@@ -457,7 +437,7 @@ export default function HospitalityWebDesignClient() {
                   <div className="relative z-10 w-full bg-slate-900/90 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/15 text-white">
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                       <div>
-                        <div className="text-[10px] text-[#2258FF] font-black uppercase tracking-wider">Dynamic Direct Engine</div>
+                        <div className="text-[10px] text-[#93C5FD] font-extrabold uppercase tracking-wider">Dynamic Direct Engine</div>
                         <h4 className="text-lg font-black !text-white" style={{ color: "#ffffff" }}>Executive Suite — Lekki</h4>
                         <p className="text-xs text-slate-300">Live calendar availability • Instant Paystack confirmation</p>
                       </div>
@@ -472,7 +452,7 @@ export default function HospitalityWebDesignClient() {
 
               {/* Smartphone Thumb-First Mockup (5 cols) */}
               <div className="lg:col-span-5 flex justify-center order-1 lg:order-2">
-                <div className="w-full max-w-[320px] sm:max-w-[340px] rounded-[44px] border-[6px] border-slate-800 bg-[#0a1e64] shadow-[0_24px_60px_rgba(34,88,255,0.22)] overflow-hidden relative text-white">
+                <div className="w-full max-w-[320px] sm:max-w-[340px] rounded-[44px] border-[6px] border-slate-800 bg-[#0B0F19] shadow-[0_24px_60px_rgba(67,83,255,0.22)] overflow-hidden relative text-white">
                   {/* Dynamic Island / Speaker Notch */}
                   <div className="pt-3 pb-2 px-6 bg-slate-900 flex justify-center items-center border-b border-slate-800">
                     <div className="w-24 h-4 rounded-full bg-black border border-slate-800 flex items-center justify-end px-2">
@@ -481,7 +461,7 @@ export default function HospitalityWebDesignClient() {
                   </div>
 
                   {/* Phone screen content */}
-                  <div className="p-4 sm:p-5 space-y-3.5 bg-[#081530]">
+                  <div className="p-4 sm:p-5 space-y-3.5 bg-[#0B0F19]">
                     <div className="flex justify-between items-center text-xs">
                       <span className="font-mono text-emerald-400 font-bold">⚡ 0.8s Instant Load</span>
                       <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
@@ -496,7 +476,7 @@ export default function HospitalityWebDesignClient() {
                         alt="Mobile Suite Preview"
                         className="w-full h-32 object-cover"
                       />
-                      <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#2258FF] text-white text-[9px] font-black uppercase">
+                      <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#4353FF] text-white text-[9px] font-black uppercase">
                         Direct Rate
                       </div>
                       <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-slate-900/90 text-amber-400 text-[10px] font-black">
@@ -507,7 +487,7 @@ export default function HospitalityWebDesignClient() {
                     {/* Date & Guest Tap Selectors */}
                     <div className="grid grid-cols-2 gap-2 text-[11px]">
                       <div className="p-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-1.5">
-                        <Calendar size={12} className="text-[#2258FF]" />
+                        <Calendar size={12} className="text-[#93C5FD]" />
                         <span>Tonight, 1 Night</span>
                       </div>
                       <div className="p-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-1.5">
@@ -519,7 +499,7 @@ export default function HospitalityWebDesignClient() {
                     {/* 1-Tap Paystack CTA */}
                     <button
                       onClick={() => setIsModalOpen(true)}
-                      className="w-full py-3 rounded-xl bg-gradient-to-r from-[#2258FF] to-[#1240e3] hover:from-[#1b4ae8] hover:to-[#0c33be] text-white font-black text-xs shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 rounded-xl bg-gradient-to-r from-[#4353FF] to-[#3444EB] hover:from-[#3444EB] hover:to-[#0c33be] text-white font-black text-xs shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <span>1-Tap Pay with Paystack</span>
                       <ArrowRight size={13} />
@@ -540,7 +520,7 @@ export default function HospitalityWebDesignClient() {
                 <span className="text-[10px] text-slate-500 font-black block uppercase tracking-wider mb-0.5">
                   Commissions Saved
                 </span>
-                <strong className="text-base sm:text-xl font-black text-[#2258FF]">
+                <strong className="text-base sm:text-xl font-black text-white font-extrabold">
                   ₦{otaSavings.toLocaleString("en-NG")}
                 </strong>
                 <span className="text-[10px] text-blue-600 font-bold block mt-0.5">Kept in your account</span>
@@ -569,7 +549,7 @@ export default function HospitalityWebDesignClient() {
               <div className="col-span-2 sm:col-span-1 flex items-center justify-end">
                 <button
                   onClick={() => setIsModalOpen(true)}
-                  className="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#2258FF] to-[#1240e3] hover:from-[#1b4ae8] hover:to-[#0d34c2] text-white font-black text-xs sm:text-sm shadow-[0_8px_20px_rgba(34,88,255,0.3)] transition-all hover:scale-[1.02] cursor-pointer text-center flex items-center justify-center gap-2"
+                  className="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#4353FF] to-[#3444EB] hover:from-[#3444EB] hover:to-[#2332D0] text-white font-black text-xs sm:text-sm shadow-[0_8px_20px_rgba(67,83,255,0.3)] transition-all hover:scale-[1.02] cursor-pointer text-center flex items-center justify-center gap-2"
                 >
                   <span>Claim Free Audit</span>
                   <ArrowRight size={15} />
@@ -586,10 +566,10 @@ export default function HospitalityWebDesignClient() {
       <section className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
         <div className="p-8 sm:p-12 lg:p-14 rounded-[36px] bg-white/95 backdrop-blur-xl border-2 border-slate-200/90 shadow-[0_20px_50px_rgba(11,15,25,0.05)]">
           <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
-            <span className="px-4 py-1.5 rounded-full bg-[#2258FF]/10 border border-[#2258FF]/20 text-[#2258FF] font-black text-xs uppercase tracking-wider mb-3 inline-block">
+            <span className="px-4 py-1.5 rounded-full bg-[#4353FF]/10 border border-[#4353FF]/20 text-[#4353FF] font-black text-xs uppercase tracking-wider mb-3 inline-block">
               Websites Built to Book, Not Just Look Good
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 leading-tight mb-4">
+            <h2 className="font-soro-display !font-normal text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 leading-tight mb-4">
               Why 85% of Hotel Website Visitors Leave Without Booking
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -642,8 +622,8 @@ export default function HospitalityWebDesignClient() {
                 className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000"
               />
               {/* High-Contrast Dual-Layer Blue Gradient Scrim */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[#0a1e64]/95 via-[#1040E6]/88 to-[#2258FF]/82 backdrop-blur-[0.5px]" />
-              <div className="absolute inset-0 bg-[#0a1e64]/20" />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#0B0F19]/95 via-[#3444EB]/88 to-[#4353FF]/82 backdrop-blur-[0.5px]" />
+              <div className="absolute inset-0 bg-[#0B0F19]/20" />
               <div className="absolute top-0 right-0 w-72 h-72 bg-amber-400/15 rounded-full blur-3xl pointer-events-none" />
 
               <div className="relative z-10">
@@ -695,10 +675,10 @@ export default function HospitalityWebDesignClient() {
       ========================================================================= */}
       <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-          <span className="px-4 py-1.5 rounded-full bg-[#2258FF]/10 border border-[#2258FF]/20 text-[#2258FF] font-black text-xs uppercase tracking-wider mb-4 inline-block">
+          <span className="px-4 py-1.5 rounded-full bg-[#4353FF]/10 border border-[#4353FF]/20 text-[#4353FF] font-black text-xs uppercase tracking-wider mb-4 inline-block">
             The Specialist Difference
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black text-slate-900 leading-tight">
+          <h2 className="font-soro-display !font-normal text-3xl sm:text-4xl lg:text-[44px] font-black text-slate-900 leading-tight">
             Why Hospitality Websites Need a Specialist Web Designer.
           </h2>
         </div>
@@ -714,8 +694,8 @@ export default function HospitalityWebDesignClient() {
               decoding="async"
               className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000"
             />
-            <div className="absolute inset-0 bg-gradient-to-br from-[#0a1e64]/95 via-[#1040E6]/88 to-[#2258FF]/82 backdrop-blur-[0.5px]" />
-            <div className="absolute inset-0 bg-[#0a1e64]/25" />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#0B0F19]/95 via-[#3444EB]/88 to-[#4353FF]/82 backdrop-blur-[0.5px]" />
+            <div className="absolute inset-0 bg-[#0B0F19]/25" />
             <div className="relative z-10">
               <span className="px-3.5 py-1.5 rounded-full bg-white/15 text-amber-300 text-xs font-black uppercase tracking-wider mb-6 inline-block border border-white/20 backdrop-blur-md">
                 Not a Corporate Brochure
@@ -733,7 +713,7 @@ export default function HospitalityWebDesignClient() {
           {/* Card 2: Hospitality-Specific Design Mechanics */}
           <div className="lg:col-span-7 rounded-[32px] bg-white p-8 sm:p-10 border border-slate-200 shadow-sm flex flex-col justify-between">
             <div>
-              <span className="text-xs font-black uppercase tracking-wider text-[#2258FF] bg-[#2258FF]/10 px-3 py-1 rounded-full border border-[#2258FF]/20 mb-4 inline-block">
+              <span className="text-xs font-black uppercase tracking-wider text-[#4353FF] bg-[#4353FF]/10 px-3 py-1 rounded-full border border-[#4353FF]/20 mb-4 inline-block">
                 Industry-Specific Mechanics
               </span>
               <p className="text-slate-700 text-base sm:text-lg leading-relaxed mb-6 font-medium">
@@ -743,23 +723,23 @@ export default function HospitalityWebDesignClient() {
               {/* 5 Industry Mechanics Chips */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                 <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5 text-xs font-bold text-slate-800">
-                  <CheckCircle2 size={16} className="text-[#2258FF] flex-shrink-0" />
+                  <CheckCircle2 size={16} className="text-[#4353FF] flex-shrink-0" />
                   <span>Real-Time Availability &amp; Pricing</span>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5 text-xs font-bold text-slate-800">
-                  <CheckCircle2 size={16} className="text-[#2258FF] flex-shrink-0" />
+                  <CheckCircle2 size={16} className="text-[#4353FF] flex-shrink-0" />
                   <span>Smooth Booking Engine Integration</span>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5 text-xs font-bold text-slate-800">
-                  <CheckCircle2 size={16} className="text-[#2258FF] flex-shrink-0" />
+                  <CheckCircle2 size={16} className="text-[#4353FF] flex-shrink-0" />
                   <span>Mobile-First Checkout Flows</span>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5 text-xs font-bold text-slate-800">
-                  <CheckCircle2 size={16} className="text-[#2258FF] flex-shrink-0" />
+                  <CheckCircle2 size={16} className="text-[#4353FF] flex-shrink-0" />
                   <span>Trust-Building Review Displays</span>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5 text-xs font-bold text-slate-800 sm:col-span-2">
-                  <CheckCircle2 size={16} className="text-[#2258FF] flex-shrink-0" />
+                  <CheckCircle2 size={16} className="text-[#4353FF] flex-shrink-0" />
                   <span>Content Structured for Seconds, Not Paragraphs</span>
                 </div>
               </div>
@@ -794,10 +774,10 @@ export default function HospitalityWebDesignClient() {
       <section className="py-20 sm:py-24 bg-white border-y border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="px-4 py-1.5 rounded-full bg-[#2258FF]/10 text-[#2258FF] font-black text-xs uppercase tracking-wider mb-4 inline-block">
+            <span className="px-4 py-1.5 rounded-full bg-[#4353FF]/10 text-[#4353FF] font-black text-xs uppercase tracking-wider mb-4 inline-block">
               Engineered Capabilities
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-slate-900 leading-tight">
+            <h2 className="font-soro-display !font-normal text-3xl sm:text-4xl lg:text-[42px] font-black text-slate-900 leading-tight">
               What We Build for Hotels &amp; Restaurants
             </h2>
             <p className="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
@@ -810,7 +790,7 @@ export default function HospitalityWebDesignClient() {
                 onClick={() => setActivePropertyTab("hotel")}
                 className={`px-6 sm:px-8 py-3 rounded-xl font-black text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer ${
                   activePropertyTab === "hotel"
-                    ? "bg-[#2258FF] text-white shadow-md"
+                    ? "bg-[#4353FF] text-white shadow-md"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -839,7 +819,7 @@ export default function HospitalityWebDesignClient() {
                 {hotelFeatures.map((feat, idx) => (
                   <div
                     key={idx}
-                    className="p-7 sm:p-9 rounded-[32px] bg-[#FAF8F5] border border-slate-200/90 shadow-sm hover:shadow-[0_16px_36px_rgba(34,88,255,0.08)] hover:border-[#2258FF] transition-all duration-300 flex flex-col justify-between"
+                    className="p-7 sm:p-9 rounded-[32px] bg-[#F7F8FC] border border-slate-200/90 shadow-sm hover:shadow-[0_16px_36px_rgba(67,83,255,0.08)] hover:border-[#4353FF] transition-all duration-300 flex flex-col justify-between"
                   >
                     <div>
                       <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center mb-6 shadow-sm">
@@ -848,7 +828,7 @@ export default function HospitalityWebDesignClient() {
                       <h3 className="text-xl font-black text-slate-900 mb-3 leading-snug">{feat.title}</h3>
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">{feat.desc}</p>
                     </div>
-                    <div className="pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs font-bold text-[#2258FF]">
+                    <div className="pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs font-bold text-[#4353FF]">
                       <span>{feat.highlight}</span>
                       <CheckCircle2 size={16} className="text-emerald-500" />
                     </div>
@@ -861,7 +841,7 @@ export default function HospitalityWebDesignClient() {
           {/* TAB 2: WHAT WE BUILD FOR RESTAURANTS (4 Items) */}
           {activePropertyTab === "restaurant" && (
             <div className="space-y-10 animate-in fade-in duration-300">
-              <div className="p-8 sm:p-12 rounded-[36px] bg-[#FAF8F5] border-2 border-amber-500/20 shadow-lg overflow-hidden">
+              <div className="p-8 sm:p-12 rounded-[36px] bg-[#F7F8FC] border-2 border-amber-500/20 shadow-lg overflow-hidden">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                   <div className="lg:col-span-6">
                     <span className="px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-600 font-black text-xs uppercase tracking-widest inline-block mb-3">
@@ -892,7 +872,7 @@ export default function HospitalityWebDesignClient() {
                       decoding="async"
                       className="w-full h-[380px] object-cover group-hover:scale-105 transition-transform duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a1e64]/90 via-[#0a1e64]/20 to-transparent flex items-end p-6 text-white">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/90 via-[#0B0F19]/20 to-transparent flex items-end p-6 text-white">
                       <div>
                         <span className="px-3 py-1 rounded-full bg-amber-500 text-slate-900 text-xs font-black uppercase tracking-wider block w-fit mb-2">
                           Packed Tables Every Weekend
@@ -971,10 +951,10 @@ export default function HospitalityWebDesignClient() {
       ========================================================================= */}
       <section className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="px-4 py-1.5 rounded-full bg-[#2258FF]/10 text-[#2258FF] font-black text-xs uppercase tracking-wider mb-4 inline-block">
+          <span className="px-4 py-1.5 rounded-full bg-[#4353FF]/10 text-[#4353FF] font-black text-xs uppercase tracking-wider mb-4 inline-block">
             Proven Methodology
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-slate-900 leading-tight">
+          <h2 className="font-soro-display !font-normal text-3xl sm:text-4xl lg:text-[42px] font-black text-slate-900 leading-tight">
             Our Design Process
           </h2>
           <p className="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
@@ -987,11 +967,11 @@ export default function HospitalityWebDesignClient() {
           {designProcess.map((step, idx) => (
             <div
               key={idx}
-              className="p-7 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_rgba(34,88,255,0.08)] hover:border-[#2258FF] transition-all flex flex-col justify-between group"
+              className="p-7 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-[0_12px_32px_rgba(67,83,255,0.08)] hover:border-[#4353FF] transition-all flex flex-col justify-between group"
             >
               <div>
                 <div className="flex justify-between items-center mb-4">
-                  <span className="text-xs font-mono font-black text-[#2258FF] bg-[#2258FF]/10 px-3 py-1 rounded-full">
+                  <span className="text-xs font-mono font-black text-[#4353FF] bg-[#4353FF]/10 px-3 py-1 rounded-full">
                     {step.badge}
                   </span>
                   <span className="text-2xl font-black text-slate-300 font-mono">
@@ -1022,7 +1002,7 @@ export default function HospitalityWebDesignClient() {
           </div>
           <button
             onClick={() => setIsModalOpen(true)}
-            className="px-6 py-3 rounded-xl bg-[#2258FF] hover:bg-[#1240e3] text-white font-black text-xs transition-all flex items-center gap-2 cursor-pointer flex-shrink-0"
+            className="px-6 py-3 rounded-xl bg-[#4353FF] hover:bg-[#3444EB] text-white font-black text-xs transition-all flex items-center gap-2 cursor-pointer flex-shrink-0"
           >
             <span>Start With a Free Audit</span>
             <ArrowRight size={14} />
@@ -1038,7 +1018,7 @@ export default function HospitalityWebDesignClient() {
           <span className="px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-black text-xs uppercase tracking-wider mb-4 inline-block">
             Measurable Impact
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black text-slate-900 leading-tight">
+          <h2 className="font-soro-display !font-normal text-3xl sm:text-4xl lg:text-[44px] font-black text-slate-900 leading-tight">
             The Results a Properly Built Hospitality Website Delivers
           </h2>
           <p className="text-slate-600 text-sm sm:text-base mt-4 leading-relaxed">
@@ -1051,7 +1031,7 @@ export default function HospitalityWebDesignClient() {
           {deliverableResults.map((item, idx) => (
             <div
               key={idx}
-              className="p-7 sm:p-9 rounded-[32px] bg-white border border-slate-200/90 shadow-[0_4px_20px_rgba(11,15,25,0.04)] hover:shadow-[0_16px_36px_rgba(34,88,255,0.1)] hover:border-[#2258FF] transition-all duration-300 flex flex-col justify-between group"
+              className="p-7 sm:p-9 rounded-[32px] bg-white border border-slate-200/90 shadow-[0_4px_20px_rgba(11,15,25,0.04)] hover:shadow-[0_16px_36px_rgba(67,83,255,0.1)] hover:border-[#4353FF] transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 <div className={`w-14 h-1.5 ${item.bar} rounded-full mb-6 sm:mb-7`} />
@@ -1081,7 +1061,7 @@ export default function HospitalityWebDesignClient() {
           SECTION 6: Why ChyWeb Academy as Your Hospitality Web Designer in Nigeria
       ========================================================================= */}
       <section className="py-20 max-w-5xl mx-auto px-6">
-        <div className="p-10 sm:p-14 rounded-[36px] shadow-[0_20px_50px_rgba(34,88,255,0.22)] border-4 border-white relative overflow-hidden text-center text-white group">
+        <div className="p-10 sm:p-14 rounded-[36px] shadow-[0_20px_50px_rgba(67,83,255,0.22)] border-4 border-white relative overflow-hidden text-center text-white group">
           {/* High-visibility Photographic Backdrop */}
           <img
             src="/images/luxury_hotel_suite.jpg"
@@ -1091,13 +1071,13 @@ export default function HospitalityWebDesignClient() {
             className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000"
           />
           {/* Royal ChyWeb Blue to Deep Indigo Gradient Scrim */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0a1e64]/92 via-[#1040E6]/85 to-[#2258FF]/80 backdrop-blur-[0.5px]" />
-          <div className="absolute inset-0 bg-[#0a1e64]/25" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#0B0F19]/92 via-[#3444EB]/85 to-[#4353FF]/80 backdrop-blur-[0.5px]" />
+          <div className="absolute inset-0 bg-[#0B0F19]/25" />
 
           {/* Ambient Lighting Accents */}
           <div className="absolute top-0 right-0 w-72 h-72 bg-amber-400/20 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-72 h-72 bg-emerald-400/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute inset-0 bg-dot-grid opacity-30 pointer-events-none" />
+          <div className="absolute inset-0 opacity-30 pointer-events-none" />
 
           <div className="relative z-10 max-w-3xl mx-auto">
             <span className="px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-amber-300 font-black text-xs uppercase tracking-wider mb-5 inline-flex items-center gap-2 shadow-sm">
@@ -1174,19 +1154,19 @@ export default function HospitalityWebDesignClient() {
           FINAL CTA SECTION: Stop Watching Guests Bounce Off Your Website
       ========================================================================= */}
       <section className="py-20 sm:py-28 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="relative rounded-[40px] overflow-hidden shadow-2xl border-2 border-[#2258FF]/30 text-white p-10 sm:p-16 lg:p-20 group">
+        <div className="relative rounded-[40px] overflow-hidden shadow-2xl border-2 border-[#4353FF]/30 text-white p-10 sm:p-16 lg:p-20 group">
           {/* High-visibility Photographic Background */}
           <img
             src="/images/luxury_resort_lagos.jpg"
             alt="Luxury Resort and Hotel Guests in Lagos"
             className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000 brightness-50"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0a1e64]/92 via-[#1040E6]/84 to-[#2258FF]/80 backdrop-blur-[0.5px]" />
-          <div className="absolute inset-0 bg-[#0a1e64]/25" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#0B0F19]/92 via-[#3444EB]/84 to-[#4353FF]/80 backdrop-blur-[0.5px]" />
+          <div className="absolute inset-0 bg-[#0B0F19]/25" />
 
           {/* Ambient Glow Orbs */}
           <div className="absolute top-0 right-1/4 w-96 h-96 bg-amber-400/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-[#2258FF]/40 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-[#4353FF]/40 rounded-full blur-3xl pointer-events-none" />
 
           <div className="max-w-3xl mx-auto relative z-10">
             <span className="px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-amber-300 font-black text-xs uppercase tracking-widest mb-6 inline-block">

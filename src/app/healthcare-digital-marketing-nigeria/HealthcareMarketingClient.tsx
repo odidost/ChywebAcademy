@@ -1,793 +1,1549 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity,
-  HeartPulse,
-  Search,
-  ShieldCheck,
-  CheckCircle2,
-  Clock,
-  Sparkles,
-  Zap,
-  Building,
+  AlertCircle,
   ArrowRight,
-  PhoneCall,
-  Lock,
+  ArrowUpRight,
+  Building,
+  Check,
+  CheckCircle2,
   Globe,
-  Users,
-  AlertTriangle,
-  Megaphone,
+  HeartPulse,
+  Layers,
+  Lock,
   MapPin,
+  Megaphone,
+  MessageCircle,
+  Monitor,
+  PhoneCall,
+  Search,
+  Send,
   Share2,
-  Flame,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
   Star,
   TrendingUp,
+  Users,
+  Zap,
 } from "lucide-react";
 import FaqSection from "@/components/FaqSection";
+import CallSlotPicker from "@/components/CallSlotPicker";
 import HealthcareAuditModal from "@/components/HealthcareAuditModal";
 import HealthcareVisibilityChecker from "@/components/HealthcareVisibilityChecker";
 import HealthcareClusterNav from "@/components/HealthcareClusterNav";
 import HealthcareMobileStickyBar from "@/components/HealthcareMobileStickyBar";
+import { CHYWEB_LOCATION } from "@/lib/location";
+import { sendFormNotification } from "@/lib/notify";
+import { supabase } from "@/lib/supabase";
+import {
+  CLINICAL_EXECUTION_ADVANTAGES,
+  CLINICAL_PROCESS_STEPS,
+  GENERIC_AGENCY_RISKS,
+  HEALTHCARE_FACILITY_TYPES,
+  HEALTHCARE_FAQS,
+  HEALTHCARE_PACKAGES,
+  HEALTHCARE_SEARCH_TICKER,
+  HEALTHCARE_SERVICES,
+  LIVE_APPOINTMENTS,
+} from "./healthcareData";
+
+const SERVICE_ICONS = [Globe, Search, Megaphone, MapPin, Share2];
+const FACILITY_ICONS = [HeartPulse, Building, Activity];
+
+function PaperGrain() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 opacity-[0.035] mix-blend-overlay"
+      style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+      }}
+    />
+  );
+}
+
+function NairaPrice({
+  amount,
+  dark = false,
+}: {
+  amount: string;
+  dark?: boolean;
+}) {
+  return (
+    <div
+      className={`inline-flex items-start tabular-nums tracking-[-0.025em] ${
+        dark ? "text-white" : "text-[#141C4D]"
+      }`}
+    >
+      <span
+        className={`text-base font-bold mr-1 mt-1 ${
+          dark ? "text-[#93C5FD]" : "text-[#64748B]"
+        }`}
+      >
+        ₦
+      </span>
+      <span className="text-[32px] font-extrabold leading-none">{amount}</span>
+    </div>
+  );
+}
 
 export default function HealthcareMarketingClient() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [modalService, setModalService] = useState("Healthcare Digital Marketing (Full Stack)");
+  const [modalService, setModalService] = useState(
+    "Healthcare Digital Marketing Audit"
+  );
   const [currentNotificationIndex, setCurrentNotificationIndex] = useState(0);
+  const [moraView, setMoraView] = useState<"desktop" | "treatments" | "mobile">(
+    "desktop"
+  );
 
-  const liveAppointments = [
-    { title: "Urgent Pediatric Consultation", facility: "Specialist Children Clinic, Lekki", status: "Confirmed via Mobile", time: "Just now", patient: "Parent in Victoria Island" },
-    { title: "Prescription Delivery Dispensing", facility: "Community Pharmacy, Maitama Abuja", status: "2026 E-Pharmacy Verified", time: "3 mins ago", patient: "Chronic Refill Order" },
-    { title: "Cardiology Specialist Session", facility: "Multi-Department Hospital, Ikeja", status: "Booked via Google Maps", time: "6 mins ago", patient: "New Diagnostic Patient" },
-    { title: "Emergency Maternity Intake", facility: "Maternity Care Centre, Port Harcourt", status: "Direct Phone Dispatch", time: "10 mins ago", patient: "Emergency Referral" },
-  ];
+  const [selectedPlan, setSelectedPlan] = useState<string>(
+    "Free Clinical Visibility Audit"
+  );
+  const [preferredSlot, setPreferredSlot] = useState<string>(
+    "Flexible · Anytime Mon–Sat (WAT)"
+  );
+  const [formState, setFormState] = useState({
+    name: "",
+    facilityName: "",
+    facilityType: "Specialist / Private Clinic",
+    email: "",
+    phone: "",
+    cityOrSite: "",
+    goals: "",
+  });
+  const [submitting, setSubmitting] = useState(false);
+  const [submittedBrief, setSubmittedBrief] = useState<{
+    name: string;
+    facility: string;
+    plan: string;
+    phone: string;
+    slot: string;
+  } | null>(null);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentNotificationIndex((prev) => (prev + 1) % liveAppointments.length);
+      setCurrentNotificationIndex(
+        (prev) => (prev + 1) % LIVE_APPOINTMENTS.length
+      );
     }, 4500);
     return () => clearInterval(timer);
-  }, [liveAppointments.length]);
+  }, []);
 
-  const openAudit = (service = "Healthcare Digital Marketing (Full Stack)") => {
+  const openAudit = (service = "Healthcare Digital Marketing Audit") => {
     setModalService(service);
     setIsModalOpen(true);
   };
 
-  const searchTicker = [
-    "🏥 'urgent care clinic near me open now Lekki'",
-    "💊 'pharmacy delivering prescription medication tonight Abuja'",
-    "🩺 'best pediatrician in Ikeja with online appointment booking'",
-    "⚖️ 'NDPA compliant medical records & patient inquiry system'",
-    "🌐 '2026 Electronic Pharmacy Regulations licensed digital dispensing'",
-  ];
+  const selectPackageAndScroll = (planLabel: string) => {
+    setSelectedPlan(planLabel);
+    setSubmittedBrief(null);
+    const el = document.getElementById("audit-form");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
-  const services = [
-    {
-      icon: <Globe className="text-[#2258FF]" size={24} />,
-      title: "Healthcare Web Design",
-      desc: "Fast, mobile-first websites built for how patients actually search under stress or urgency: clear service listings, easy appointment booking, and trust signals like doctor credentials, accreditations, and genuine patient reviews displayed prominently.",
-      highlight: "Sub-second emergency load",
-    },
-    {
-      icon: <Search className="text-[#2258FF]" size={24} />,
-      title: "Healthcare SEO & AEO",
-      desc: "Local and service-specific search optimization so your facility ranks for 'hospital near me', 'pediatric clinic Lagos', or '24-hour pharmacy Abuja', backed by entity SEO and Answer Engine Optimization (AEO) so patients asking AI assistants find you too.",
-      highlight: "Google 3-Pack & AI citations",
-    },
-    {
-      icon: <Megaphone className="text-[#2258FF]" size={24} />,
-      title: "Compliant Paid Search Ads",
-      desc: "Precision-targeted campaigns for high-intent searches, urgent care needs, specific specialties, or pharmacy services, built strictly within advertising guidelines that apply to healthcare and pharmaceutical marketing in Nigeria.",
-      highlight: "High-intent patient acquisition",
-    },
-    {
-      icon: <MapPin className="text-[#2258FF]" size={24} />,
-      title: "Google Business Profile Optimization",
-      desc: "Accurate operating hours, verified emergency location, specialty services, and consistent citations across directories like Nigeria Healthcare Directory, since Google Maps visibility is often the first thing an urgent patient sees.",
-      highlight: "Maps emergency visibility",
-    },
-    {
-      icon: <Share2 className="text-[#2258FF]" size={24} />,
-      title: "Compliant Social Media & Patient Education",
-      desc: "Content that builds trust and educates: health awareness posts, facility updates, consultant introductions, and patient-friendly information, managed with the clinical accuracy and care healthcare communication demands.",
-      highlight: "Ethical medical branding",
-    },
-  ];
+  const buildWhatsAppLink = (text: string) =>
+    `https://wa.me/2349067623555?text=${encodeURIComponent(text)}`;
 
-  const whoWeWorkWith = [
-    {
-      title: "Specialist & Group Clinics",
-      desc: "From single-doctor practices to multi-specialty group clinics, we build visibility for the specific services and specialties that bring patients through your door.",
-      badge: "Clinics",
-      icon: <HeartPulse className="text-[#2258FF]" size={22} />,
-    },
-    {
-      title: "Multi-Department Hospitals",
-      desc: "Larger facilities with multiple departments and specialties need coordinated visibility across dozens of service lines simultaneously—from emergency care to specialist consultations, all findable and clearly communicated.",
-      badge: "Hospitals",
-      icon: <Building className="text-[#2258FF]" size={22} />,
-    },
-    {
-      title: "Community & Online Pharmacies",
-      desc: "With Nigeria's 2026 Electronic Pharmacy Regulations now governing online dispensing and requiring PCN registration for digital platforms, pharmacies need marketing that's both visible and fully compliant, covering local search and delivery promotion.",
-      badge: "Pharmacies (2026 Regs)",
-      icon: <Activity className="text-[#2258FF]" size={22} />,
-    },
-  ];
+  const handleAuditSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (
+      !formState.name.trim() ||
+      !formState.email.trim() ||
+      !formState.facilityName.trim()
+    ) {
+      return;
+    }
+    setSubmitting(true);
 
-  const packages = [
-    {
-      name: "Clinic Starter",
-      bestFor: "Single-doctor or small specialist clinics",
-      price: "₦150,000 – ₦300,000",
-      period: "per month",
-      desc: "Essential local search and Google Maps optimization to capture patients in your immediate neighborhood.",
-      features: [
-        "Google Business Profile weekly optimization",
-        "Basic local SEO for primary specialty",
-        "Mobile-friendly website health & speed audit",
-        "Patient review management workflow",
-        "Monthly discovery and call tracking report",
-      ],
-      highlight: false,
-    },
-    {
-      name: "Clinic Growth",
-      bestFor: "Multi-specialty clinics with several service lines",
-      price: "₦350,000 – ₦700,000",
-      period: "per month",
-      desc: "Complete digital growth engine with service-specific pages and compliant social media management.",
-      features: [
-        "Everything in Clinic Starter",
-        "Full website design or performance refresh",
-        "Service-specific SEO pages (Pediatrics, Dental, ObGyn)",
-        "Compliant social media management & health awareness",
-        "AEO structured schema for AI search visibility",
-        "Monthly lead attribution & appointment metrics",
-      ],
-      highlight: true,
-      badge: "Most Popular for Clinics",
-    },
-    {
-      name: "Hospital / Multi-Department",
-      bestFor: "Hospitals with multiple departments and specialties",
-      price: "₦800,000 – ₦2,000,000+",
-      period: "per month",
-      desc: "Coordinated digital patient acquisition across all clinical departments and emergency services.",
-      features: [
-        "Everything in Clinic Growth",
-        "Coordinated SEO across dozens of departments",
-        "Compliant paid search for high-intent specialties",
-        "Generative Engine Optimization (GEO) for AI comparisons",
-        "Dedicated account strategist & hospital liaison",
-        "NDPA data compliance monitoring across all forms",
-      ],
-      highlight: false,
-    },
-    {
-      name: "Pharmacy Visibility",
-      bestFor: "Single or multi-location community pharmacies",
-      price: "₦200,000 – ₦500,000",
-      period: "per month",
-      desc: "Local search and delivery-service marketing compliant with 2026 Electronic Pharmacy Regulations.",
-      features: [
-        "Local SEO & Google Business Profile per branch",
-        "Online prescription consultation & delivery promotion",
-        "PCN 2026 compliant OTC product visibility",
-        "Local 'pharmacy near me' 3-pack dominance",
-        "Compliant paid ads within NAFDAC advertising guidelines",
-      ],
-      highlight: false,
-    },
-  ];
+    const facilityDisplay = `${formState.facilityName.trim()} (${formState.facilityType})`;
+    try {
+      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const subject = `[Healthcare Marketing] ${selectedPlan}`;
+      const messageBody = `Package / Audit: ${selectedPlan}\nFacility: ${facilityDisplay}\nPreferred Call Slot: ${preferredSlot}\nCity / Website: ${
+        formState.cityOrSite.trim() || "Not provided"
+      }\nWhatsApp: ${formState.phone.trim() || "Not provided"}\nGoals: ${
+        formState.goals.trim() || "Requesting confidential clinical visibility audit"
+      }`;
 
-  const faqs = [
-    {
-      question: "Can you help us advertise prescription medications?",
-      answer:
-        "No, and any agency claiming otherwise is putting your facility at regulatory risk. Nigerian advertising rules strictly restrict direct-to-consumer marketing of prescription drugs. We focus on facility visibility, clinical services, over-the-counter offerings where applicable, and general health information rather than prescription drug promotion.",
-    },
-    {
-      question: "How do you handle patient data and privacy in marketing campaigns?",
-      answer:
-        "We build every campaign with the Nigeria Data Protection Act (NDPA) in mind, avoiding the collection or use of sensitive medical records or condition history in public marketing databases, and ensuring inquiry forms have explicit data consent notices.",
-    },
-    {
-      question: "How long does it take to see results for a clinic or hospital?",
-      answer:
-        "Google Business Profile and local SEO improvements can show movement within 4-8 weeks. Broader organic visibility and paid campaign results typically build over 2-4 months depending on your specialty, bed capacity, and local competition.",
-    },
-    {
-      question: "Do you work with pharmacies specifically, given the new 2026 regulations?",
-      answer:
-        "Yes. We build marketing strategies that stay aligned with the Electronic Pharmacy Regulations 2026, including how online dispensing and delivery services can be promoted compliantly while respecting Pharmacy Council of Nigeria guidelines.",
-    },
-    {
-      question: "How much does healthcare digital marketing cost in Nigeria?",
-      answer:
-        "Pricing ranges from ₦150,000 monthly for a single clinic to ₦2,000,000+ for multi-department hospitals, with website design and one-off audits available separately. We'll recommend the right package and provide an exact quote after a free audit of your current online presence.",
-    },
-  ];
+      await Promise.allSettled([
+        supabaseUrl && !supabaseUrl.includes("placeholder.supabase.co")
+          ? supabase.from("contact_messages").insert([
+              {
+                name: formState.name.trim(),
+                email: formState.email.trim(),
+                phone: formState.phone.trim() || null,
+                subject,
+                message: messageBody,
+                status: "new",
+              },
+            ])
+          : Promise.resolve(),
+        sendFormNotification({
+          kind: "proposal",
+          name: `${formState.name.trim()} — ${formState.facilityName.trim()}`,
+          email: formState.email.trim(),
+          phone: formState.phone.trim(),
+          subject,
+          courseOrService: selectedPlan,
+          message: messageBody,
+          page: "/healthcare-digital-marketing-nigeria",
+        }),
+      ]);
+    } catch {
+      // Fall back gracefully to confirmation panel
+    } finally {
+      setSubmitting(false);
+      setSubmittedBrief({
+        name: formState.name.trim(),
+        facility: formState.facilityName.trim(),
+        plan: selectedPlan,
+        phone: formState.phone.trim(),
+        slot: preferredSlot,
+      });
+      setFormState({
+        name: "",
+        facilityName: "",
+        facilityType: "Specialist / Private Clinic",
+        email: "",
+        phone: "",
+        cityOrSite: "",
+        goals: "",
+      });
+    }
+  };
 
   return (
-    <div className="relative overflow-hidden bg-dot-grid bg-line-grid bg-noise bg-[#F5F4F0] min-h-screen text-[#0b0f19]">
-      {/* Decorative Orbs - ChyWeb Brand Blue & Golden Amber */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#2258FF]/10 blur-[130px] pointer-events-none" />
-      <div className="absolute top-1/4 left-0 w-[550px] h-[550px] bg-amber-500/10 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/3 right-10 w-[500px] h-[500px] bg-emerald-500/8 blur-[120px] pointer-events-none" />
+    <div className="min-h-screen bg-[#F7F8FC] text-[#141C4D]">
+      {/* ================================================================
+          SECTION 1: COBALT FLAGSHIP HERO
+      ================================================================ */}
+      <section className="relative overflow-hidden bg-[#4353FF] text-white pt-10 pb-12 sm:pt-12 sm:pb-16 border-b border-white/15">
+        <PaperGrain />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff24_1px,transparent_1px)] [background-size:24px_24px] opacity-35"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-1/4 w-[540px] h-[280px] rounded-full bg-white/10 blur-3xl"
+        />
 
-      {/* Live Marquee Ticker */}
-      <div className="w-full bg-[#2258FF] text-white py-2.5 overflow-hidden border-b border-blue-600 relative z-20 shadow-sm">
-        <div className="flex items-center gap-8 animate-marquee whitespace-nowrap text-xs font-semibold">
-          <span className="flex items-center gap-2 text-amber-300 font-black">
-            <Flame size={14} className="animate-pulse" />
-            LIVE NIGERIAN HEALTHCARE SEARCH INTENT:
-          </span>
-          {searchTicker.concat(searchTicker).map((query, idx) => (
-            <span key={idx} className="flex items-center gap-2 text-white/90">
-              <span>{query}</span>
-              <span className="text-blue-300">•</span>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10 text-center flex flex-col items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+            className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/15 border border-white/25 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white mb-4 backdrop-blur-md"
+          >
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span>ChyWeb Healthcare Growth</span>
+            <span className="text-white/40">|</span>
+            <span className="text-[#DBEAFE] inline-flex items-center gap-1">
+              <ShieldCheck size={12} />
+              <span>NDPA &amp; PCN 2026 Compliant</span>
             </span>
-          ))}
-        </div>
-      </div>
+          </motion.div>
 
-      {/* =========================================================================
-          HERO SECTION: Consistent with previous flagship pages
-      ========================================================================= */}
-      <section className="relative pt-16 sm:pt-20 pb-20 sm:pb-24 bg-gradient-to-b from-[#FAF8F5] via-[#F3F0E6] to-[#E9E5D9] text-slate-800 rounded-b-[48px] sm:rounded-b-[60px] overflow-hidden border-b border-slate-300/50 shadow-[0_12px_45px_rgba(0,0,0,0.04)] z-10">
-        <div className="absolute -top-28 left-1/2 -translate-x-1/2 w-[1100px] h-[580px] bg-gradient-to-b from-[#2258FF]/12 via-amber-400/10 to-transparent blur-[140px] pointer-events-none z-0" />
-        <div className="absolute inset-0 bg-dot-grid opacity-50 pointer-events-none z-0" />
+          <motion.h1
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.05 }}
+            className="font-soro-display text-3xl sm:text-5xl lg:text-[54px] !font-normal !text-white leading-[1.08] tracking-[-0.025em] mb-3.5 max-w-3xl text-balance"
+          >
+            Healthcare Digital Marketing Across Nigeria
+          </motion.h1>
 
-        <div className="max-w-5xl mx-auto px-6 text-center relative z-10 flex flex-col items-center">
-          {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/90 text-slate-800 text-xs font-bold mb-7 shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:border-[#2258FF]/40 transition-colors">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-            </span>
-            <span className="text-slate-900 font-black tracking-wide uppercase text-[11px] sm:text-xs">
-              ChyWeb Healthcare Digital Marketing
-            </span>
-            <span className="text-slate-300">|</span>
-            <span className="inline-flex items-center gap-1 text-[#2258FF] font-black text-[11px] sm:text-xs">
-              <Sparkles size={13} className="text-amber-500" />
-              NDPA &amp; PCN 2026 Compliant
-            </span>
-          </div>
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="text-base sm:text-lg font-semibold text-[#DBEAFE] mb-2.5 max-w-2xl"
+          >
+            Get found by patients searching for urgent and specialist care right now.
+          </motion.p>
 
-          {/* Centered H1 Headline - Main Target Keyword */}
-          <h1 className="text-3xl sm:text-5xl lg:text-[62px] font-black tracking-tight leading-[1.12] mb-4 sm:mb-5 text-slate-900 max-w-5xl mx-auto">
-            Healthcare Digital Marketing{" "}
-            <span className="relative inline-block mt-1 sm:mt-0">
-              <span className="bg-gradient-to-r from-[#2258FF] via-[#1a4de0] to-[#1040e6] bg-clip-text text-transparent">
-                in Nigeria
-              </span>
-              {/* Hand-drawn luxury curve accent in amber */}
-              <svg
-                className="absolute -bottom-2 sm:-bottom-3 left-0 w-full h-3.5 sm:h-4 text-amber-400/80 -z-10 overflow-visible"
-                viewBox="0 0 300 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M3 14C80 4 220 3 297 12"
-                  stroke="currentColor"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
-          </h1>
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.14 }}
+            className="text-sm text-[#E0E7FF] max-w-2xl leading-relaxed mb-6"
+          >
+            Built for Nigerian clinics, multi-department hospitals, and licensed
+            pharmacies across Lagos, Abuja, Port Harcourt, and nationwide—engineered
+            for patient trust, Google Maps 3-Pack discovery, and regulatory safety.
+          </motion.p>
 
-          {/* Value Subheadline (H2) */}
-          <h2 className="text-xl sm:text-3xl lg:text-[32px] font-extrabold text-slate-800 tracking-tight leading-snug mb-5 max-w-4xl mx-auto">
-            Get Found by Patients Searching for{" "}
-            <span className="text-[#2258FF] font-black">
-              Care Right Now
-            </span>
-          </h2>
-
-          {/* Subtitle & Value Proposition */}
-          <p className="text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed mb-6 font-medium max-w-3xl mx-auto">
-            Nigeria&apos;s healthcare digital marketing agency, for clinics, hospitals, and pharmacies, built for patient trust, urgent intent, and regulatory compliance across Lagos, Abuja, Port Harcourt, and nationwide.
-          </p>
-
-          {/* Centered Action CTAs - PUSHED UP IMMEDIATELY BELOW LEAD */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mb-4">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.18 }}
+            className="flex flex-wrap items-center justify-center gap-3 mb-5"
+          >
             <button
-              onClick={() => openAudit("Healthcare Marketing Audit")}
-              className="w-full sm:w-auto px-9 py-4 rounded-2xl bg-gradient-to-r from-[#2258FF] to-[#1442e6] hover:from-[#1b4ae8] hover:to-[#0d34c2] text-white font-black text-base shadow-[0_14px_34px_rgba(34,88,255,0.36)] transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(34,88,255,0.45)] flex items-center justify-center gap-2.5 group cursor-pointer"
+              type="button"
+              onClick={() =>
+                selectPackageAndScroll("Free Clinical Visibility Audit")
+              }
+              className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-[#F7F8FC] text-[#141C4D] px-7 py-3 text-sm font-extrabold shadow-lg hover:-translate-y-0.5 transition-all cursor-pointer"
             >
-              <span>Book a Free Healthcare Audit</span>
-              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+              <span>Book a Free Clinical Audit</span>
+              <ArrowRight size={15} className="text-[#4353FF]" />
             </button>
 
             <a
-              href="https://wa.me/2349067623555?text=Hello%20ChyWeb%20Academy%2C%20I%20represent%20a%20healthcare%20facility%20and%20want%20to%20audit%20our%20patient%20search%20visibility."
+              href="#pricing"
+              className="inline-flex items-center gap-2 rounded-full bg-white/12 hover:bg-white/20 border border-white/25 text-white px-6 py-3 text-sm font-bold backdrop-blur-md transition-all"
+            >
+              <span>Packages From ₦500,000</span>
+            </a>
+
+            <a
+              href={buildWhatsAppLink(
+                "Hello ChyWeb Digital! I represent a healthcare facility in Nigeria and want to audit our patient search visibility."
+              )}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-300/90 text-slate-900 font-extrabold text-base hover:bg-slate-50 hover:border-[#2258FF]/50 transition-all flex items-center justify-center gap-2.5 shadow-sm hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white px-5 py-3 text-sm font-bold transition-all"
             >
-              <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <PhoneCall size={18} className="text-[#2258FF]" />
-              <span>WhatsApp: 0906 762 3555</span>
+              <PhoneCall size={15} className="text-[#93C5FD]" />
+              <span>WhatsApp: {CHYWEB_LOCATION.phoneDisplay}</span>
             </a>
+          </motion.div>
+
+          <a
+            href={CHYWEB_LOCATION.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 px-4 py-1.5 text-xs font-medium text-white mb-6 transition-colors"
+          >
+            <MapPin size={13} className="text-[#93C5FD] flex-shrink-0" />
+            <span>Lagos Agency HQ &middot; {CHYWEB_LOCATION.fullAddress}</span>
+          </a>
+
+          {/* 4-Item Quick Proof Strip */}
+          <div className="w-full max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-5 border-t border-white/20 mb-7">
+            {[
+              { label: "National Reach", value: "109M+ Online NG" },
+              { label: "E-Pharmacy Rules", value: "PCN 2026 Aligned" },
+              { label: "Patient Privacy", value: "NDPA Safe Forms" },
+              { label: "One-Time Build", value: "From ₦500,000" },
+            ].map((spec) => (
+              <div
+                key={spec.label}
+                className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-center flex flex-col justify-center"
+              >
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[#E0E7FF]">
+                  {spec.label}
+                </div>
+                <div className="text-xs sm:text-[13px] font-extrabold text-white mt-0.5">
+                  {spec.value}
+                </div>
+              </div>
+            ))}
           </div>
 
-          <div className="text-xs text-slate-500 font-medium mb-8">
-            Free facility audit • Zero obligation • Direct strategy line
-          </div>
-
-          {/* Micro-Trust Badges */}
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-slate-700 font-bold mb-12">
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-slate-200/90 shadow-xs">
-              <Zap size={16} className="text-[#2258FF]" />
-              <span>109M Internet Population (2026 Data)</span>
-            </div>
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-slate-200/90 shadow-xs">
-              <ShieldCheck size={16} className="text-emerald-500" />
-              <span>Electronic Pharmacy Regulations 2026 Aligned</span>
-            </div>
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-slate-200/90 shadow-xs">
-              <Lock size={16} className="text-amber-500" />
-              <span>NDPA Patient Privacy Standards</span>
-            </div>
-          </div>
-
-          {/* Centered Single-Column Visual Showcase: Luxury Digital Terminal Frame */}
-          <div className="w-full max-w-5xl rounded-[32px] overflow-hidden shadow-[0_25px_65px_rgba(34,88,255,0.18)] border-4 border-white/90 relative group bg-[#1040E6]">
-            {/* High-End App/Browser Control Bar */}
-            <div className="bg-[#2258FF] px-4 sm:px-6 py-3 border-b border-white/20 flex items-center justify-between z-20 relative">
+          {/* Interactive Patient Discovery Cockpit Showcase */}
+          <div className="w-full max-w-5xl rounded-[28px] overflow-hidden shadow-2xl border border-white/30 bg-[#1B258F] text-left">
+            <div className="bg-[#182182] px-4 sm:px-6 py-2.5 border-b border-white/15 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-rose-500/80 inline-block" />
-                <span className="w-3 h-3 rounded-full bg-amber-500/80 inline-block" />
-                <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block" />
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
               </div>
-              <div className="hidden sm:flex items-center gap-2 px-4 py-1 rounded-full bg-white/10 text-white/70 text-[11px] font-mono border border-white/10">
+              <div className="hidden sm:flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 text-white/75 text-[11px] font-mono border border-white/10">
                 <Lock size={11} className="text-emerald-400" />
-                <span>chyweb.agency/healthcare/patient-discovery-cockpit • Lagos, NG</span>
+                <span>chyweb.com.ng/healthcare/patient-discovery-cockpit</span>
               </div>
-              <div className="flex items-center gap-2 text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
+              <div className="flex items-center gap-2 text-[11px] font-bold text-emerald-300 bg-emerald-500/15 px-2.5 py-1 rounded-full border border-emerald-500/25">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                <span>Urgent Care Triage Live</span>
+                <span>Patient Discovery Live</span>
               </div>
             </div>
 
-            {/* Visual Showcase Media: High-End Clinical Terminal Canvas */}
-            <div className="relative h-[380px] sm:h-[500px] overflow-hidden flex items-end p-6 sm:p-8 bg-gradient-to-br from-[#0a1e64] via-[#091b5c] to-[#040e2d]">
-              <div className="absolute inset-0 bg-dot-grid opacity-30 pointer-events-none" />
-              <div className="absolute -top-12 right-10 w-96 h-96 bg-[#2258FF]/20 blur-[100px] pointer-events-none" />
-              <div className="absolute bottom-10 left-10 w-80 h-80 bg-emerald-500/15 blur-[90px] pointer-events-none" />
+            <div className="relative p-5 sm:p-7 bg-gradient-to-br from-[#2332D0] via-[#1D289E] to-[#162080]">
+              <PaperGrain />
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div className="lg:col-span-7 space-y-3">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#93C5FD]">
+                    Local Google 3-Pack &middot; Symptom Intent &middot; AI Overviews
+                  </div>
+                  <h2 className="font-soro-display text-2xl sm:text-[28px] !font-normal !text-white leading-tight">
+                    Guiding worried patients to your doctors when every minute counts.
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#E0E7FF] leading-relaxed">
+                    Patients rarely type your hospital&apos;s legal name first—they search symptoms, emergency hours, and &ldquo;near me&rdquo; maps pins.
+                  </p>
+                  {/* Calm In-Cockpit Search Intent Chips */}
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {HEALTHCARE_SEARCH_TICKER.slice(0, 3).map((q) => (
+                      <span
+                        key={q}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-[10.5px] font-medium text-white/90"
+                      >
+                        <Search size={10} className="text-[#93C5FD]" />
+                        <span>&ldquo;{q}&rdquo;</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
 
-              {/* Dynamic Live Appointment Notification */}
+                <div className="lg:col-span-5 space-y-3">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={currentNotificationIndex}
+                      initial={{ opacity: 0, y: -12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 12 }}
+                      transition={{ duration: 0.3 }}
+                      className="rounded-2xl bg-[#4353FF] border border-white/25 p-4 text-white shadow-lg"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#DBEAFE] mb-1">
+                        <span>{LIVE_APPOINTMENTS[currentNotificationIndex].status}</span>
+                        <span className="font-mono text-white/80">
+                          {LIVE_APPOINTMENTS[currentNotificationIndex].time}
+                        </span>
+                      </div>
+                      <div className="text-sm font-extrabold text-white">
+                        {LIVE_APPOINTMENTS[currentNotificationIndex].title}
+                      </div>
+                      <div className="text-[11px] text-[#E0E7FF] mt-0.5">
+                        {LIVE_APPOINTMENTS[currentNotificationIndex].facility}
+                      </div>
+                      <div className="mt-2 pt-2 border-t border-white/15 flex items-center justify-between text-[10px] font-bold text-emerald-300">
+                        <span>Source: {LIVE_APPOINTMENTS[currentNotificationIndex].channel}</span>
+                        <span>Confirmed</span>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+
+                  <div className="rounded-2xl bg-white/8 border border-white/15 p-3 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-[#93C5FD]">
+                        <Star size={14} className="fill-[#93C5FD]" />
+                      </div>
+                      <div>
+                        <div className="text-xs font-extrabold text-white">
+                          Maps + AEO Visibility
+                        </div>
+                        <div className="text-[10px] text-[#DBEAFE]/80">
+                          Google 3-Pack &amp; AI Assistants
+                        </div>
+                      </div>
+                    </div>
+                    <span className="text-xs font-extrabold text-emerald-300">
+                      4–8 Weeks
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Clean Divided Porcelain Metrics Dock */}
+              <div className="relative z-10 mt-5 rounded-2xl bg-white border border-slate-200 grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0] items-center text-[#141C4D] overflow-hidden shadow-md">
+                <div className="p-3.5 sm:p-4">
+                  <span className="text-[10px] text-[#4353FF] font-extrabold block uppercase tracking-wider mb-0.5">
+                    Nigerian Web Market
+                  </span>
+                  <strong className="text-base sm:text-lg font-extrabold text-[#141C4D] font-mono">
+                    109M+ Users
+                  </strong>
+                  <span className="text-[10px] text-[#64748B] font-semibold block mt-0.5">
+                    2026 digital patient base
+                  </span>
+                </div>
+
+                <div className="p-3.5 sm:p-4">
+                  <span className="text-[10px] text-[#4353FF] font-extrabold block uppercase tracking-wider mb-0.5">
+                    Local Maps Focus
+                  </span>
+                  <strong className="text-base sm:text-lg font-extrabold text-[#141C4D] font-mono">
+                    Google 3-Pack
+                  </strong>
+                  <span className="text-[10px] text-[#64748B] font-semibold block mt-0.5">
+                    Urgent &ldquo;near me&rdquo; search
+                  </span>
+                </div>
+
+                <div className="p-3.5 sm:p-4">
+                  <span className="text-[10px] text-[#4353FF] font-extrabold block uppercase tracking-wider mb-0.5">
+                    Regulatory Posture
+                  </span>
+                  <strong className="text-base sm:text-lg font-extrabold text-[#141C4D] font-mono">
+                    NDPA &amp; PCN
+                  </strong>
+                  <span className="text-[10px] text-[#64748B] font-semibold block mt-0.5">
+                    2026 E-Pharmacy aligned
+                  </span>
+                </div>
+
+                <div className="col-span-2 sm:col-span-1 p-3 sm:p-3.5 bg-[#F8FAFF]">
+                  <button
+                    type="button"
+                    onClick={() => openAudit("Healthcare Marketing Audit")}
+                    className="w-full py-3 px-4 rounded-xl bg-[#4353FF] hover:bg-[#3242EE] text-white font-bold text-xs sm:text-sm shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2"
+                  >
+                    <span>Claim Audit</span>
+                    <ArrowRight size={14} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          SECTION 2: DIGITAL SHIFT & ARCHITECTURAL BENTO STRIP
+      ================================================================ */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E2E8F0] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#4353FF] shadow-2xs mb-3">
+            <Users size={12} />
+            <span>01 / Nigerian Digital Healthcare Shift</span>
+          </span>
+          <h2 className="font-soro-display text-3xl sm:text-4xl !font-normal text-[#141C4D] leading-tight mb-4">
+            Patients are searching for care online—whether your facility shows up or not
+          </h2>
+          <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+            DataReportal&apos;s Digital 2026 report places Nigeria&apos;s internet
+            population at around <strong>109 million people</strong>, backed by
+            over <strong>142 million active internet subscriptions</strong> recorded
+            by the NCC. Coupled with the{" "}
+            <strong>Electronic Pharmacy Regulations 2026</strong>{" "}
+            permitting online consultations and licensed dispensing, digital
+            discovery is now the front door to Nigeria&apos;s healthcare market.
+          </p>
+        </div>
+
+        {/* Single Architectural 3-Column Bento Strip */}
+        <div className="rounded-[28px] bg-white border border-[#E2E8F0] shadow-[0_14px_40px_-24px_rgba(20,28,77,0.12)] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E2E8F0] mb-12 overflow-hidden">
+          {[
+            {
+              fig: "FIG 01",
+              stat: "2026 Regs",
+              title: "Electronic Pharmacy Laws",
+              desc: "Formally permitting prescriptions and dispensing tied to online consultations under PCN registration frameworks.",
+              accent: "text-[#4353FF]",
+            },
+            {
+              fig: "FIG 02",
+              stat: "142M+ Lines",
+              title: "Mobile-First Care Discovery",
+              desc: "Patients verify clinic hours, read doctor credentials, and tap call buttons directly from Google Maps on mobile.",
+              accent: "text-emerald-600",
+            },
+            {
+              fig: "FIG 03",
+              stat: "200M+ Pop",
+              title: "Africa's Largest Care Market",
+              desc: "Local search and AI answer engines increasingly decide which specialist hospital gets booked first.",
+              accent: "text-[#2332D0]",
+            },
+          ].map((card) => (
+            <div key={card.title} className="p-7 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#64748B] mb-2">
+                  {card.fig}
+                </div>
+                <div className={`text-2xl font-extrabold font-mono ${card.accent} mb-2`}>
+                  {card.stat}
+                </div>
+                <h3 className="font-soro-display text-xl !font-normal text-[#141C4D] mb-2">
+                  {card.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                  {card.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Contrasting 2-Card Editorial Comparison (Slate vs Cobalt White) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7 mb-8 items-stretch">
+          {/* Card 01: Cool Slate Wash for Vendor Risks */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.35 }}
+            className="relative rounded-[28px] bg-[#F1F4FA] border border-[#CBD5E1] p-7 sm:p-8 overflow-hidden flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-start justify-between gap-4 mb-5">
+                <div>
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#2332D0] text-white text-[10.5px] font-extrabold uppercase tracking-wider mb-3">
+                    Scenario 01 &middot; Generic Vendors
+                  </span>
+                  <h3 className="font-soro-display text-2xl !font-normal text-[#141C4D] leading-tight">
+                    Why retail tactics fail clinics:
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#475569] mt-1">
+                    Treating a hospital or pharmacy like an e-commerce store creates regulatory exposure.
+                  </p>
+                </div>
+                <div className="w-11 h-11 rounded-2xl bg-[#2332D0] text-white flex items-center justify-center flex-shrink-0">
+                  <AlertCircle size={20} />
+                </div>
+              </div>
+
+              <ul className="space-y-2.5">
+                {GENERIC_AGENCY_RISKS.map((item, idx) => (
+                  <li
+                    key={item}
+                    className="rounded-2xl bg-white border border-[#E2E8F0] px-4 py-3.5 flex items-center gap-3.5"
+                  >
+                    <span className="w-6 h-6 rounded-lg bg-[#2332D0] text-white flex items-center justify-center flex-shrink-0 text-[11px] font-extrabold">
+                      0{idx + 1}
+                    </span>
+                    <span className="text-xs sm:text-sm font-medium text-[#1E293B] leading-snug">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="pt-4 mt-6 border-t border-[#CBD5E1]/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-semibold text-[#475569]">
+                Outcome: Wasted budget &amp; license risk
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#2332D0] text-white text-[10px] font-extrabold uppercase tracking-wider">
+                Compliance Exposure
+              </span>
+            </div>
+          </motion.div>
+
+          {/* Card 02: Pure White + Cobalt Top Bar for ChyWeb Clinical Standard */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.35, delay: 0.08 }}
+            className="relative rounded-[28px] bg-white border border-[#4353FF]/30 p-7 sm:p-8 shadow-[0_18px_46px_-22px_rgba(67,83,255,0.22)] overflow-hidden flex flex-col justify-between"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute top-0 left-0 right-0 h-1.5 bg-[#4353FF]"
+            />
+            <div>
+              <div className="flex items-start justify-between gap-4 mb-5">
+                <div>
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EEF2FF] border border-[#4353FF]/25 text-[#4353FF] text-[10.5px] font-extrabold uppercase tracking-wider mb-3">
+                    Scenario 02 &middot; ChyWeb Standard
+                  </span>
+                  <h3 className="font-soro-display text-2xl !font-normal text-[#141C4D] leading-tight">
+                    How we build patient acquisition:
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#475569] mt-1">
+                    Accurate clinical messaging, NDPA safeguards, and high-intent search capture.
+                  </p>
+                </div>
+                <div className="w-11 h-11 rounded-2xl bg-[#EEF2FF] border border-[#4353FF]/25 text-[#4353FF] flex items-center justify-center flex-shrink-0">
+                  <ShieldCheck size={20} />
+                </div>
+              </div>
+
+              <ul className="space-y-2.5">
+                {CLINICAL_EXECUTION_ADVANTAGES.map((item, idx) => (
+                  <li
+                    key={item}
+                    className="rounded-2xl bg-[#F8FAFF] border border-[#4353FF]/15 px-4 py-3.5 flex items-center gap-3.5"
+                  >
+                    <span className="w-6 h-6 rounded-lg bg-[#4353FF] text-white flex items-center justify-center flex-shrink-0 text-[11px] font-extrabold">
+                      0{idx + 1}
+                    </span>
+                    <span className="text-xs sm:text-sm font-medium text-[#141C4D] leading-snug">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="pt-4 mt-6 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-semibold text-[#475569]">
+                Outcome: Qualified bookings with zero compliance drift
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-[#4353FF] border border-[#4353FF]/25 text-[10px] font-extrabold uppercase tracking-wider">
+                NDPA &amp; PCN Safe
+              </span>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Real Healthcare Client Trust Anchor (Porcelain Restraint Bar) */}
+        <div className="rounded-[28px] bg-white border border-[#E2E8F0] p-6 sm:p-8 shadow-[0_14px_40px_-24px_rgba(20,28,77,0.12)] flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl px-4 py-3 flex items-center justify-center w-fit flex-shrink-0">
+              <Image
+                src="/images/clients/pinecrest-healthcare.webp"
+                alt="Pine Crest Healthcare Ltd."
+                width={110}
+                height={48}
+                unoptimized
+                className="h-9 w-auto object-contain"
+              />
+            </div>
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-[#4353FF] mb-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <span>Live Healthcare Client Delivery</span>
+              </div>
+              <h3 className="font-soro-display text-xl sm:text-2xl !font-normal text-[#141C4D]">
+                Trusted by Pine Crest Healthcare Ltd.
+              </h3>
+              <p className="text-xs sm:text-sm text-[#475569] mt-1 max-w-2xl">
+                We architect credible, patient-ready healthcare web platforms and
+                search infrastructure designed for trust from the very first tap.
+              </p>
+            </div>
+          </div>
+
+          <a
+            href="https://pinecrestng.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2332D0] hover:bg-[#4353FF] px-6 py-3 text-xs sm:text-sm font-bold text-white flex-shrink-0 transition-colors shadow-sm"
+          >
+            <span>Inspect Pine Crest Live</span>
+            <ArrowUpRight size={15} />
+          </a>
+        </div>
+
+        {/* Interactive Clinical UX Concept Showcase: Mora Dental */}
+        <div
+          id="mora-showcase"
+          className="mt-6 rounded-[28px] bg-white border border-[#E2E8F0] shadow-[0_18px_46px_-22px_rgba(20,28,77,0.12)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center"
+        >
+          <div className="lg:col-span-5 p-7 sm:p-9 space-y-5">
+            <div>
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FF] border border-[#4353FF]/20 px-3 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#4353FF] mb-3">
+                <span>Clinical UX Concept &middot; Interactive Reference</span>
+              </div>
+              <h3 className="font-soro-display text-2xl sm:text-[26px] !font-normal text-[#141C4D] leading-tight mb-2">
+                Mora Dental Clinic: Built-to-Convert Patient Flow
+              </h3>
+              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                Inspect how we structure specialist clinic websites for anxious
+                mobile patients—clear treatment navigation, calm clinical
+                hierarchy, and a multi-step visit-request flow.
+              </p>
+            </div>
+
+            {/* Interactive View Switcher */}
+            <div>
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#64748B] mb-2">
+                Switch Concept View
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { id: "desktop" as const, label: "Desktop", icon: Monitor },
+                  { id: "treatments" as const, label: "Treatments", icon: Layers },
+                  { id: "mobile" as const, label: "Mobile Flow", icon: Smartphone },
+                ].map((tab) => {
+                  const TabIcon = tab.icon;
+                  const active = moraView === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setMoraView(tab.id)}
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                        active
+                          ? "bg-[#4353FF] text-white shadow-sm"
+                          : "bg-[#F7F8FC] text-[#475569] border border-[#E2E8F0] hover:border-[#4353FF]/40"
+                      }`}
+                    >
+                      <TabIcon size={13} />
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <a
+                href="https://mora-dental.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#4353FF] hover:bg-[#3242EE] px-5 py-3 text-xs font-bold text-white shadow-sm transition-colors"
+              >
+                <span>Open Live Demo</span>
+                <ArrowUpRight size={14} />
+              </a>
+
+              <button
+                type="button"
+                onClick={() =>
+                  selectPackageAndScroll("Clinic Growth (₦650,000 One-Time)")
+                }
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F8FC] hover:bg-[#EEF2FF] border border-[#E2E8F0] px-5 py-3 text-xs font-bold text-[#141C4D] transition-colors cursor-pointer"
+              >
+                <span>Build This for Your Clinic</span>
+                <ArrowRight size={13} />
+              </button>
+            </div>
+          </div>
+
+          {/* Edge-to-Edge Framed Showcase Surface (Zero Double-Chrome) */}
+          <div className="lg:col-span-7 bg-[#F4F6FB] border-t lg:border-t-0 lg:border-l border-[#E2E8F0] p-4 sm:p-6">
+            <div className="rounded-2xl overflow-hidden border border-[#E2E8F0] bg-white shadow-lg">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={currentNotificationIndex}
-                  initial={{ opacity: 0, y: -20, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 20, scale: 0.96 }}
-                  transition={{ duration: 0.4, ease: "easeOut" }}
-                  className="absolute top-4 left-4 right-4 sm:left-6 sm:right-auto bg-[#2258FF]/95 backdrop-blur-xl border border-white/30 rounded-2xl p-4 shadow-[0_15px_35px_rgba(34,88,255,0.35)] flex items-center gap-3.5 text-white max-w-md text-left z-20"
+                  key={moraView}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22 }}
+                  className="flex items-center justify-center bg-white"
                 >
-                  <div className="relative flex-shrink-0">
-                    <div className="w-3.5 h-3.5 rounded-full bg-emerald-400 animate-ping" />
-                    <div className="w-3.5 h-3.5 rounded-full bg-emerald-500 absolute inset-0" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <span className="text-[10px] text-amber-300 font-black block uppercase tracking-wider">
-                      ⚡ {liveAppointments[currentNotificationIndex].status}
-                    </span>
-                    <strong className="text-xs sm:text-sm font-black truncate block text-white">
-                      {liveAppointments[currentNotificationIndex].title}
-                    </strong>
-                    <span className="text-[10px] text-slate-300 font-medium">
-                      {liveAppointments[currentNotificationIndex].facility}
-                    </span>
-                  </div>
-                  <div className="text-right flex-shrink-0 border-l border-white/15 pl-3">
-                    <span className="text-xs sm:text-sm font-black text-emerald-300 block font-mono">
-                      Confirmed
-                    </span>
-                    <span className="text-[9px] text-white/70 block">
-                      {liveAppointments[currentNotificationIndex].time}
-                    </span>
-                  </div>
+                  {moraView === "desktop" && (
+                    <Image
+                      src="/images/work/mora-desktop.webp"
+                      alt="Mora Dental Clinic desktop homepage showcase"
+                      width={1200}
+                      height={750}
+                      unoptimized
+                      className="w-full h-auto max-h-[380px] object-cover object-top"
+                    />
+                  )}
+                  {moraView === "treatments" && (
+                    <Image
+                      src="/images/work/mora-treatments.webp"
+                      alt="Mora Dental Clinic treatments grid interface"
+                      width={1200}
+                      height={750}
+                      unoptimized
+                      className="w-full h-auto max-h-[380px] object-cover object-top"
+                    />
+                  )}
+                  {moraView === "mobile" && (
+                    <div className="py-5 px-4 bg-[#F8FAFC] w-full flex justify-center">
+                      <Image
+                        src="/images/work/mora-mobile.webp"
+                        alt="Mora Dental Clinic mobile booking responsive view"
+                        width={520}
+                        height={820}
+                        unoptimized
+                        className="h-[340px] w-auto object-contain rounded-2xl border border-[#E2E8F0] shadow-md"
+                      />
+                    </div>
+                  )}
                 </motion.div>
               </AnimatePresence>
-
-              {/* Floating Verified Clinical Rating Badge */}
-              <div className="hidden sm:flex absolute top-4 right-6 bg-white/95 backdrop-blur-xl rounded-2xl p-3.5 shadow-2xl border border-white/80 items-center gap-3 text-left z-20">
-                <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center flex-shrink-0 text-amber-600">
-                  <Star size={18} className="fill-amber-500 text-amber-500" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-1 text-slate-900 font-black text-xs">
-                    <span>4.99 / 5.0 Patient Rating</span>
-                    <span className="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1 rounded">Verified</span>
-                  </div>
-                  <span className="text-[10px] text-slate-500 font-medium block">
-                    Top Ranked Clinics &amp; Hospitals
-                  </span>
-                </div>
-              </div>
-
-              {/* Floating Mini Growth Indicator (Bottom Right of Media) */}
-              <div className="hidden md:flex absolute bottom-6 right-6 bg-[#2258FF]/95 backdrop-blur-md border border-white/30 text-white rounded-2xl p-3 shadow-xl items-center gap-2.5 z-20 text-left">
-                <div className="w-8 h-8 rounded-xl bg-[#2258FF]/30 border border-[#2258FF]/50 flex items-center justify-center text-[#2258FF]">
-                  <TrendingUp size={16} className="text-blue-300" />
-                </div>
-                <div>
-                  <span className="text-[10px] text-slate-400 font-bold block uppercase">Patient Discovery</span>
-                  <strong className="text-xs font-black text-emerald-400">+3.4x Inbound Bookings</strong>
-                </div>
-              </div>
-
-              {/* Bottom Canvas Overlay Details */}
-              <div className="relative z-10 text-left text-white max-w-2xl">
-                <div className="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">
-                  Local Google 3-Pack • Symptom Intent • AI Overviews
-                </div>
-                <h3 className="text-lg sm:text-2xl font-black text-white leading-tight">
-                  Guiding Worried Patients to Your Doctors When Every Second Matters
-                </h3>
-              </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            {/* Integrated Bottom Performance Dock - Ultra-Clean Frosted Control Center */}
-            <div className="bg-white/95 backdrop-blur-xl border-t border-slate-200/80 p-5 sm:p-6 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 items-center text-left text-slate-900 shadow-xl z-20 relative">
-              <div className="p-3 rounded-2xl bg-blue-50/60 border border-blue-100/80">
-                <span className="text-[10px] text-slate-500 font-black block uppercase tracking-wider mb-0.5">
-                  Monthly Patients
-                </span>
-                <strong className="text-base sm:text-xl font-black text-[#2258FF]">
-                  1,420+ Bookings
-                </strong>
-                <span className="text-[10px] text-blue-600 font-bold block mt-0.5">Direct patient consultations</span>
-              </div>
+      {/* ================================================================
+          SECTION 3: OUR 5 CLINICAL GROWTH SERVICES (PURE WHITE BAND)
+      ================================================================ */}
+      <section className="bg-white border-y border-[#E2E8F0] py-16 sm:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FF] border border-[#4353FF]/20 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#4353FF] mb-3">
+                <Sparkles size={12} />
+                <span>02 / Full-Funnel Clinical Services</span>
+              </span>
+              <h2 className="font-soro-display text-3xl sm:text-4xl !font-normal text-[#141C4D]">
+                Our Healthcare Digital Marketing Services
+              </h2>
+            </div>
+            <p className="text-sm text-[#64748B] max-w-md">
+              Ethical, clinical-grade patient acquisition systems built strictly
+              within Nigerian medical and pharmacy regulations.
+            </p>
+          </div>
 
-              <div className="p-3 rounded-2xl bg-emerald-50/60 border border-emerald-100/80">
-                <span className="text-[10px] text-slate-500 font-black block uppercase tracking-wider mb-0.5">
-                  Google 3-Pack Rank
-                </span>
-                <strong className="text-base sm:text-xl font-black text-emerald-600">
-                  #1 Top 3 Rated
-                </strong>
-                <span className="text-[10px] text-emerald-700 font-bold block mt-0.5">Urgent &amp; local clinic search</span>
-              </div>
-
-              <div className="p-3 rounded-2xl bg-amber-50/60 border border-amber-100/80 hidden sm:block">
-                <span className="text-[10px] text-slate-500 font-black block uppercase tracking-wider mb-0.5">
-                  Regulatory Trust
-                </span>
-                <strong className="text-base sm:text-xl font-black text-amber-600">
-                  100% Compliant
-                </strong>
-                <span className="text-[10px] text-amber-700 font-bold block mt-0.5">NDPA &amp; PCN 2026 guidelines</span>
-              </div>
-
-              <div className="col-span-2 sm:col-span-1 flex items-center justify-end">
-                <button
-                  onClick={() => openAudit("Healthcare Marketing Audit")}
-                  className="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#2258FF] to-[#1240e3] hover:from-[#1b4ae8] hover:to-[#0c33be] text-white font-black text-xs sm:text-sm shadow-[0_8px_20px_rgba(34,88,255,0.3)] transition-all hover:scale-[1.02] cursor-pointer text-center flex items-center justify-center gap-2"
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {HEALTHCARE_SERVICES.map((svc, idx) => {
+              const Icon = SERVICE_ICONS[idx % SERVICE_ICONS.length];
+              return (
+                <motion.div
+                  key={svc.title}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.3, delay: idx * 0.05 }}
+                  className="group rounded-[26px] bg-[#F8FAFC] border border-[#E2E8F0] p-7 hover:bg-white hover:border-[#4353FF]/45 hover:shadow-[0_14px_34px_-18px_rgba(67,83,255,0.22)] transition-all flex flex-col justify-between"
                 >
-                  <span>Claim Free Audit</span>
-                  <ArrowRight size={15} />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION: Patients Are Searching For Care Online
-      ========================================================================= */}
-      <section className="py-20 px-6 max-w-7xl mx-auto">
-        <div className="text-center space-y-4 max-w-4xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-bold uppercase tracking-wider shadow-xs">
-            <Users size={14} className="text-[#2258FF]" />
-            <span>Digital Healthcare Shift</span>
-          </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Patients Are Searching for Care Online, Whether Your Facility Shows Up or Not
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Nigeria&apos;s digital footprint is enormous and still growing. DataReportal&apos;s Digital 2026 report puts the country&apos;s
-            internet population at around <strong>109 million people</strong>, with the Nigerian Communications Commission recording over{" "}
-            <strong>142 million active internet subscriptions</strong> as of October 2025. Healthcare specifically is shifting fast alongside it.
-            Nigeria&apos;s <strong>Electronic Pharmacy Regulations 2026</strong> now formally permit prescriptions and dispensing based on online consultations,
-            and telemedicine, electronic prescriptions, and online pharmaceutical services are actively reshaping how patients access care across the country.
-            Nigeria&apos;s healthcare market, serving over 200 million people, is already one of the largest in Africa, and digital discovery is becoming the front door to nearly all of it.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          <div className="p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-2">
-            <div className="text-3xl font-black text-[#2258FF] font-mono">2026 Regs</div>
-            <h3 className="text-base font-bold text-slate-900">Electronic Pharmacy Laws</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Formally permitting prescriptions and dispensing based on online consultations, requiring PCN-aligned digital frameworks.
-            </p>
-          </div>
-
-          <div className="p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-2">
-            <div className="text-3xl font-black text-emerald-600 font-mono">Telemedicine</div>
-            <h3 className="text-base font-bold text-slate-900">Virtual Health Front Door</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Electronic prescriptions and online health consultations are reshaping the entire patient journey from symptom to treatment.
-            </p>
-          </div>
-
-          <div className="p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-2">
-            <div className="text-3xl font-black text-amber-500 font-mono">200 Million+</div>
-            <h3 className="text-base font-bold text-slate-900">Patient Population</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Digital discovery on Google Maps and search engines is now the primary gateway before a patient ever sets foot in your clinic.
-            </p>
-          </div>
-        </div>
-
-        {/* Why Specialist is Needed */}
-        <div className="bg-white border border-slate-200/90 rounded-3xl p-7 sm:p-9 shadow-sm space-y-3">
-          <h3 className="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2">
-            <ShieldCheck className="text-[#2258FF]" size={22} />
-            <span>Why Healthcare Digital Marketing in Nigeria Needs a Specialist</span>
-          </h3>
-          <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-            Marketing a hospital or pharmacy carries real weight that marketing a retail store doesn&apos;t. Patient trust, data privacy under the <strong className="text-slate-900">Nigeria Data Protection Act (NDPA)</strong>, and advertising rules around pharmaceuticals and medical claims all shape what healthcare providers can and should say online. A generic digital marketing agency applying retail tactics to a clinic risks both poor results and compliance problems that put your license and reputation on the line.
-          </p>
-          <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-            As a specialist in healthcare digital marketing in Nigeria, we build strategies that respect these realities: accurate, non-misleading content, careful handling of patient data, and marketing that builds genuine trust rather than making claims that could land a facility in regulatory trouble.
-          </p>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION: Our Healthcare Digital Marketing Services
-      ========================================================================= */}
-      <section className="py-20 px-6 max-w-7xl mx-auto border-t border-slate-200">
-        <div className="text-center space-y-3 max-w-3xl mx-auto mb-14">
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Our Healthcare Digital Marketing Services
-          </h2>
-          <p className="text-slate-600 text-xs sm:text-sm">
-            Ethical, clinical-grade patient acquisition solutions built strictly within Nigerian health regulations:
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((svc, idx) => (
-            <div
-              key={idx}
-              className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#2258FF]/40 transition-all flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center">
-                    {svc.icon}
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-5">
+                      <div className="w-11 h-11 rounded-2xl bg-white border border-[#E2E8F0] text-[#4353FF] flex items-center justify-center group-hover:bg-[#4353FF] group-hover:text-white group-hover:border-[#4353FF] transition-colors">
+                        <Icon size={20} />
+                      </div>
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#475569] bg-white border border-[#E2E8F0] px-2.5 py-1 rounded-full">
+                        {svc.highlight}
+                      </span>
+                    </div>
+                    <h3 className="font-soro-display text-xl !font-normal text-[#141C4D] mb-2">
+                      {svc.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                      {svc.desc}
+                    </p>
                   </div>
-                  <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-                    {svc.highlight}
-                  </span>
+                </motion.div>
+              );
+            })}
+
+            {/* 6th Highlight Card: Compliance Guarantee */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.3, delay: 0.25 }}
+              className="rounded-[26px] bg-[#4353FF] text-white p-7 flex flex-col justify-between shadow-lg relative overflow-hidden"
+            >
+              <PaperGrain />
+              <div className="relative z-10">
+                <div className="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 text-white flex items-center justify-center mb-5">
+                  <ShieldCheck size={20} />
                 </div>
-                <h3 className="text-base font-bold text-slate-900 mb-2">{svc.title}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{svc.desc}</p>
+                <h3 className="font-soro-display text-xl !font-normal !text-white mb-2">
+                  NDPA &amp; NAFDAC Safeguards
+                </h3>
+                <p className="text-xs sm:text-sm text-[#E0E7FF] leading-relaxed">
+                  Patient data stays separated from clinical records, inquiry forms
+                  carry clear NDPA notices, and zero prescription-drug ads put
+                  your license at risk.
+                </p>
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* =========================================================================
-          WHO WE WORK WITH
-      ========================================================================= */}
-      <section className="py-20 px-6 max-w-7xl mx-auto border-t border-slate-200">
-        <div className="text-center space-y-3 max-w-xl mx-auto mb-14">
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Who We Work With
-          </h2>
-          <p className="text-slate-600 text-xs sm:text-sm">
-            Specialized digital frameworks tailored to your specific healthcare entity:
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {whoWeWorkWith.map((item, idx) => (
-            <div key={idx} className="p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-2xl bg-blue-50 flex items-center justify-center">
-                  {item.icon}
-                </div>
-                <span className="text-[10px] font-mono font-bold text-[#2258FF] bg-blue-50 px-2.5 py-0.5 rounded border border-blue-100">
-                  {item.badge}
-                </span>
+              <div className="relative z-10 pt-4 mt-4 border-t border-white/20 text-xs font-bold text-white">
+                Built for Nigerian health governance
               </div>
-              <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* =========================================================================
-          DIAGNOSTIC TOOL: Brand Dark Navy Contrast
-      ========================================================================= */}
-      <section id="diagnostic" className="py-20 px-6 max-w-7xl mx-auto">
-        <HealthcareVisibilityChecker onOpenAudit={openAudit} />
-      </section>
-
-      {/* =========================================================================
-          PRICING PACKAGES
-      ========================================================================= */}
-      <section className="py-20 px-6 max-w-7xl mx-auto border-t border-slate-200">
-        <div className="text-center space-y-3 max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-bold uppercase tracking-wider shadow-xs">
-            <span>Clinical Investment</span>
+            </motion.div>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+        </div>
+      </section>
+
+      {/* ================================================================
+          SECTION 4: WHO WE WORK WITH + DIAGNOSTIC (SOFT INDIGO CANVAS)
+      ================================================================ */}
+      <section className="bg-[#EFF3FD]/70 border-b border-[#E2E8F0] py-16 sm:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#4353FF]/20 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#4353FF] shadow-2xs mb-3">
+              <Building size={12} />
+              <span>03 / Facility Specialisations</span>
+            </span>
+            <h2 className="font-soro-display text-3xl sm:text-4xl !font-normal text-[#141C4D] mb-2">
+              Who We Work With
+            </h2>
+            <p className="text-sm text-[#475569]">
+              Specialised digital growth systems tailored to how each Nigerian
+              care provider operates.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+            {HEALTHCARE_FACILITY_TYPES.map((item, idx) => {
+              const Icon = FACILITY_ICONS[idx % FACILITY_ICONS.length];
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-[26px] bg-white border border-[#E2E8F0] p-7 shadow-2xs hover:border-[#4353FF]/50 hover:shadow-md transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-11 h-11 rounded-2xl bg-[#EEF2FF] text-[#4353FF] flex items-center justify-center">
+                        <Icon size={20} />
+                      </div>
+                      <span className="text-[10px] font-mono font-bold text-[#4353FF] bg-[#EEF2FF] px-2.5 py-1 rounded-full border border-[#4353FF]/20">
+                        {item.badge}
+                      </span>
+                    </div>
+                    <h3 className="font-soro-display text-xl !font-normal text-[#141C4D] mb-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                  <div className="mt-5 pt-4 border-t border-[#F1F5F9] text-[11px] font-bold text-[#4353FF]">
+                    Focus: {item.metrics}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Interactive Facility Visibility Checker */}
+          <div id="diagnostic">
+            <HealthcareVisibilityChecker onOpenAudit={openAudit} />
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          SECTION 5: 4-STEP CONNECTED CLINICAL LAUNCH ROADMAP
+      ================================================================ */}
+      <section className="bg-white border-b border-[#E2E8F0] py-16 sm:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FF] border border-[#4353FF]/20 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#4353FF] mb-3">
+              <Zap size={12} />
+              <span>04 / Clinical Execution Roadmap</span>
+            </span>
+            <h2 className="font-soro-display text-3xl sm:text-4xl !font-normal text-[#141C4D]">
+              How We Launch Your Patient Acquisition Engine
+            </h2>
+          </div>
+
+          <div className="relative">
+            {/* Desktop connecting hairline */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:block absolute top-11 left-12 right-12 h-px bg-[#E2E8F0] z-0"
+            />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 relative z-10">
+              {CLINICAL_PROCESS_STEPS.map((step) => (
+                <div
+                  key={step.num}
+                  className="group rounded-[26px] bg-[#F8FAFC] border border-[#E2E8F0] p-6 hover:border-[#4353FF]/50 hover:bg-white hover:shadow-md transition-all"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#2332D0] group-hover:bg-[#4353FF] text-white font-extrabold text-sm flex items-center justify-center mb-5 shadow-xs transition-colors">
+                    {step.num}
+                  </div>
+                  <h3 className="font-soro-display text-xl !font-normal text-[#141C4D] mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                    {step.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          SECTION 6: ONE-TIME CLINICAL PACKAGES (500K · 650K · 800K · 550K)
+      ================================================================ */}
+      <section
+        id="pricing"
+        className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20"
+      >
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E2E8F0] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#4353FF] shadow-2xs mb-3">
+            <TrendingUp size={12} />
+            <span>05 / One-Time Clinical Investment</span>
+          </span>
+          <h2 className="font-soro-display text-3xl sm:text-4xl !font-normal text-[#141C4D] mb-2">
             Healthcare Digital Marketing Packages in Nigeria
           </h2>
-          <p className="text-slate-600 text-xs sm:text-sm">
-            Pricing depends on facility type and the scope of services you need. Here&apos;s a realistic breakdown to help you budget:
+          <p className="text-sm text-[#475569]">
+            Clear, one-time project fees by facility type—zero forced monthly
+            retainers, 100% asset ownership.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-          {packages.map((pkg, idx) => (
-            <div
-              key={idx}
-              className={`p-7 rounded-3xl border flex flex-col justify-between relative transition-all ${
-                pkg.highlight
-                  ? "bg-white border-2 border-[#2258FF] shadow-[0_15px_40px_rgba(34,88,255,0.12)] scale-[1.02]"
-                  : "bg-white border border-slate-200/90 shadow-sm hover:shadow-md"
-              }`}
-            >
-              {pkg.badge && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#2258FF] text-white text-[10px] font-black uppercase tracking-wider shadow-sm">
-                  {pkg.badge}
-                </div>
-              )}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8 items-stretch">
+          {HEALTHCARE_PACKAGES.map((pkg, pkgIdx) => {
+            const isFeatured = pkg.highlight;
+            const shortCtas = [
+              "Choose Starter",
+              "Choose Growth",
+              "Choose Hospital",
+              "Choose Pharmacy",
+            ];
+            return (
+              <div
+                key={pkg.id}
+                className={`rounded-[28px] p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden transition-all ${
+                  isFeatured
+                    ? "bg-gradient-to-b from-[#4353FF] via-[#3444EB] to-[#2332D0] text-white border border-[#4353FF] ring-4 ring-[#4353FF]/10 shadow-[0_24px_54px_-18px_rgba(67,83,255,0.4)]"
+                    : "bg-white text-[#141C4D] border border-[#E2E8F0] shadow-2xs hover:border-[#4353FF]/45 hover:shadow-md"
+                }`}
+              >
+                {isFeatured && <PaperGrain />}
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[22px]">
+                    <div
+                      className={`text-xs font-extrabold uppercase tracking-wider ${
+                        isFeatured ? "text-[#DBEAFE]" : "text-[#4353FF]"
+                      }`}
+                    >
+                      {pkg.name}
+                    </div>
+                    {"badge" in pkg && pkg.badge && (
+                      <span className="px-2.5 py-0.5 rounded-full bg-white/20 border border-white/30 text-white text-[9.5px] font-extrabold uppercase tracking-wider whitespace-nowrap">
+                        Popular
+                      </span>
+                    )}
+                  </div>
+                  <div
+                    className={`text-xs mb-4 ${
+                      isFeatured ? "text-[#E0E7FF]" : "text-[#64748B]"
+                    }`}
+                  >
+                    {pkg.bestFor}
+                  </div>
 
+                  <NairaPrice amount={pkg.price} dark={isFeatured} />
+
+                  <div
+                    className={`text-[11px] font-semibold mt-1.5 mb-4 ${
+                      isFeatured ? "text-[#DBEAFE]" : "text-[#64748B]"
+                    }`}
+                  >
+                    {pkg.period}
+                  </div>
+
+                  <p
+                    className={`text-xs pb-4 mb-4 border-b leading-relaxed ${
+                      isFeatured
+                        ? "text-[#E0E7FF] border-white/20"
+                        : "text-[#475569] border-[#F1F5F9]"
+                    }`}
+                  >
+                    {pkg.desc}
+                  </p>
+
+                  <ul className="space-y-2.5 mb-6">
+                    {pkg.features.map((feat) => (
+                      <li
+                        key={feat}
+                        className={`flex items-start gap-2 text-xs ${
+                          isFeatured ? "text-white" : "text-[#1E293B]"
+                        }`}
+                      >
+                        <Check
+                          size={14}
+                          className={`flex-shrink-0 mt-0.5 ${
+                            isFeatured ? "text-[#DBEAFE]" : "text-[#4353FF]"
+                          }`}
+                        />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => selectPackageAndScroll(pkg.id)}
+                  className={`relative z-10 w-full py-3 px-4 rounded-full font-bold text-xs flex items-center justify-center gap-2 whitespace-nowrap transition-all cursor-pointer ${
+                    isFeatured
+                      ? "bg-white hover:bg-[#F7F8FC] text-[#2332D0] shadow-md font-extrabold"
+                      : "bg-[#F7F8FC] hover:bg-[#EEF2FF] text-[#141C4D] border border-[#E2E8F0]"
+                  }`}
+                >
+                  <span>{shortCtas[pkgIdx] || `Choose ${pkg.name}`}</span>
+                  <ArrowRight size={13} />
+                </button>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Clean Two-Column Companion Bar */}
+        <div className="rounded-[26px] bg-white border border-[#E2E8F0] shadow-2xs grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#E2E8F0]">
+          <div className="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#4353FF]">
+                Standalone Diagnostic
+              </span>
+              <h3 className="font-soro-display text-lg !font-normal text-[#141C4D] mt-0.5">
+                Deep Clinical Marketing Audit (One-Time)
+              </h3>
+              <p className="text-xs text-[#475569] mt-1">
+                48-hour full inspection of Google Maps 3-Pack, SEO gaps &amp; NDPA posture.
+              </p>
+              <div className="text-[#141C4D] font-mono font-extrabold text-base mt-2">
+                ₦150,000{" "}
+                <span className="text-xs font-sans font-semibold text-[#64748B]">
+                  one-time (credited if you upgrade)
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                selectPackageAndScroll(
+                  "Deep Clinical Marketing Audit (₦150,000 One-Time)"
+                )
+              }
+              className="px-5 py-3 rounded-full bg-[#F7F8FC] hover:bg-[#EEF2FF] border border-[#E2E8F0] text-[#141C4D] text-xs font-bold transition-all cursor-pointer flex-shrink-0"
+            >
+              Book Audit
+            </button>
+          </div>
+
+          <div className="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">
+                Optional Post-Launch Care
+              </span>
+              <h3 className="font-soro-display text-lg !font-normal text-[#141C4D] mt-0.5">
+                Ongoing Monthly Ads &amp; SEO Care
+              </h3>
+              <p className="text-xs text-[#475569] mt-1">
+                Need ChyWeb Digital to manage weekly Google Ads, Maps updates &amp; content after launch?
+              </p>
+              <div className="text-emerald-700 font-mono font-extrabold text-base mt-2">
+                Optional Retainer{" "}
+                <span className="text-xs font-sans font-semibold text-[#64748B]">
+                  · Scoped post-launch
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                selectPackageAndScroll("Optional Monthly Retainer Support")
+              }
+              className="px-5 py-3 rounded-full bg-[#F7F8FC] hover:bg-[#EEF2FF] border border-[#E2E8F0] text-[#141C4D] text-xs font-bold transition-all cursor-pointer flex-shrink-0"
+            >
+              Discuss Care Plan
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          SECTION 7: CONFIDENTIAL CLINICAL AUDIT & BOOKING FORM
+      ================================================================ */}
+      <section
+        id="audit-form"
+        className="bg-[#EEF2FF]/50 border-y border-[#E2E8F0] py-16 sm:py-20"
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="rounded-[32px] bg-white border border-[#E2E8F0] overflow-hidden shadow-[0_24px_60px_-24px_rgba(11,15,25,0.18)] grid grid-cols-1 lg:grid-cols-12">
+            {/* Left Royal Blue Summary Panel */}
+            <div className="lg:col-span-5 bg-gradient-to-br from-[#4353FF] via-[#3444EB] to-[#1D289E] text-white p-7 sm:p-9 flex flex-col justify-between">
               <div>
-                <div className="text-xs font-black uppercase tracking-wider text-[#2258FF] mb-1">
-                  {pkg.name}
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-[10.5px] font-extrabold uppercase tracking-wider mb-4">
+                  <ShieldCheck size={12} />
+                  <span>Confidential Clinical Review</span>
                 </div>
-                <div className="text-xs text-slate-500 mb-2">{pkg.bestFor}</div>
-                <div className="text-xl sm:text-2xl font-black text-slate-900 font-mono mb-1">
-                  {pkg.price}
-                </div>
-                <div className="text-[11px] text-slate-400 mb-4">{pkg.period}</div>
-                <p className="text-xs text-slate-600 mb-5 pb-5 border-b border-slate-100 leading-relaxed">
-                  {pkg.desc}
+                <h2 className="font-soro-display text-2xl sm:text-3xl !font-normal !text-white leading-tight mb-3">
+                  Stop losing nearby patients to facilities that simply show up first
+                </h2>
+                <p className="text-xs sm:text-sm text-[#E0E7FF] leading-relaxed mb-6">
+                  Share your facility name and location. We&apos;ll inspect your
+                  Google Maps 3-Pack presence, mobile booking speed, and NDPA/PCN
+                  readiness—with zero obligation.
                 </p>
 
-                <div className="space-y-2.5 mb-6">
-                  {pkg.features.map((feat, fIdx) => (
-                    <div key={fIdx} className="flex items-start gap-2 text-xs text-slate-700">
-                      <CheckCircle2 size={14} className="text-[#2258FF] flex-shrink-0 mt-0.5" />
-                      <span>{feat}</span>
+                <div className="space-y-2.5 text-xs">
+                  {[
+                    "Google Maps 3-Pack district ranking check",
+                    "Symptom & urgent query gap snapshot",
+                    "NDPA consent & 2026 E-Pharmacy review",
+                    "Clear one-time scope & launch timeline",
+                  ].map((item) => (
+                    <div
+                      key={item}
+                      className="flex items-center gap-2.5 text-white/90"
+                    >
+                      <CheckCircle2
+                        size={15}
+                        className="text-[#93C5FD] flex-shrink-0"
+                      />
+                      <span>{item}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <button
-                onClick={() => openAudit(`Healthcare Package: ${pkg.name}`)}
-                className={`w-full py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                  pkg.highlight
-                    ? "bg-[#2258FF] hover:bg-[#1442e6] text-white shadow-md shadow-[#2258FF]/20"
-                    : "bg-slate-100 hover:bg-slate-200 text-slate-900"
-                }`}
-              >
-                <span>Select Package</span>
-                <ArrowRight size={13} />
-              </button>
+              <div className="pt-6 mt-6 border-t border-white/15 space-y-2.5 text-xs text-slate-300">
+                <a
+                  href={CHYWEB_LOCATION.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2 hover:text-white transition-colors"
+                >
+                  <MapPin
+                    size={14}
+                    className="text-[#93C5FD] flex-shrink-0 mt-0.5"
+                  />
+                  <span>{CHYWEB_LOCATION.fullAddress}</span>
+                </a>
+                <a
+                  href={buildWhatsAppLink(
+                    "Hello ChyWeb Digital! I want to request a confidential healthcare visibility audit."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-bold text-[#93C5FD] hover:text-white transition-colors"
+                >
+                  <MessageCircle size={14} />
+                  <span>Direct Desk: {CHYWEB_LOCATION.phoneDisplay}</span>
+                </a>
+              </div>
             </div>
-          ))}
-        </div>
 
-        {/* One-off options */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-between">
-            <div>
-              <h4 className="text-base font-bold text-slate-900">Healthcare Website Design (One-Time)</h4>
-              <p className="text-xs text-slate-600 mt-1">Mobile-first design, appointment/inquiry booking, trust signals, compliant content.</p>
-              <div className="text-[#2258FF] font-mono font-bold text-lg mt-2">₦400,000 – ₦1,200,000</div>
-            </div>
-            <button
-              onClick={() => openAudit("Healthcare Website Design One-Time")}
-              className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold transition-all cursor-pointer flex-shrink-0 ml-4"
-            >
-              Request Quote
-            </button>
-          </div>
+            {/* Right Interactive Booking Form */}
+            <div className="lg:col-span-7 p-7 sm:p-9 bg-white">
+              {submittedBrief ? (
+                <div className="text-center py-8 space-y-4">
+                  <div className="w-14 h-14 rounded-full bg-[#EEF2FF] text-[#4353FF] flex items-center justify-center mx-auto">
+                    <CheckCircle2 size={28} />
+                  </div>
+                  <h3 className="font-soro-display text-2xl !font-normal text-[#141C4D]">
+                    Audit Brief Received, {submittedBrief.name}
+                  </h3>
+                  <p className="text-sm text-[#475569] max-w-md mx-auto leading-relaxed">
+                    We have logged your request for{" "}
+                    <strong className="text-[#141C4D]">
+                      {submittedBrief.facility}
+                    </strong>{" "}
+                    ({submittedBrief.plan}) &middot; Preferred Slot:{" "}
+                    <strong className="text-[#4353FF]">
+                      {submittedBrief.slot}
+                    </strong>
+                    . Confirm instantly on WhatsApp below if urgent.
+                  </p>
+                  <div className="flex flex-wrap gap-3 justify-center pt-2">
+                    <a
+                      href={buildWhatsAppLink(
+                        `Hello ChyWeb Digital! I just booked "${submittedBrief.plan}" for ${submittedBrief.facility} (${submittedBrief.name}, ${submittedBrief.phone}). Preferred slot: ${submittedBrief.slot}.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#4353FF] hover:bg-[#3242EE] px-6 py-3 text-sm font-bold text-white shadow-md transition-all"
+                    >
+                      <MessageCircle size={15} />
+                      <span>Confirm on WhatsApp</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setSubmittedBrief(null)}
+                      className="rounded-full border border-[#E2E8F0] px-5 py-3 text-xs font-bold text-[#475569] hover:text-[#141C4D] cursor-pointer"
+                    >
+                      Submit Another Facility
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleAuditSubmit} className="space-y-4">
+                  <div>
+                    <label className="block text-xs font-bold text-[#334155] mb-1.5">
+                      Selected Audit / One-Time Package
+                    </label>
+                    <select
+                      value={selectedPlan}
+                      onChange={(e) => setSelectedPlan(e.target.value)}
+                      className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm font-semibold text-[#141C4D] focus:border-[#4353FF] focus:outline-none focus:ring-2 focus:ring-[#4353FF]/15"
+                    >
+                      <option value="Free Clinical Visibility Audit">
+                        Free Clinical Visibility Audit
+                      </option>
+                      {HEALTHCARE_PACKAGES.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.id}
+                        </option>
+                      ))}
+                      <option value="Deep Clinical Marketing Audit (₦150,000 One-Time)">
+                        Deep Clinical Marketing Audit (₦150,000 One-Time)
+                      </option>
+                      <option value="Optional Monthly Retainer Support">
+                        Optional Monthly Retainer Support
+                      </option>
+                    </select>
+                  </div>
 
-          <div className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-between">
-            <div>
-              <h4 className="text-base font-bold text-slate-900">Clinical Marketing Audit (One-Time)</h4>
-              <p className="text-xs text-slate-600 mt-1">Full review of current online presence, local SEO, Google Business Profile, and compliance check.</p>
-              <div className="text-emerald-600 font-mono font-bold text-lg mt-2">₦100,000 – ₦300,000</div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-[#334155] mb-1.5">
+                        Your Full Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formState.name}
+                        onChange={(e) =>
+                          setFormState({ ...formState, name: e.target.value })
+                        }
+                        placeholder="e.g. Dr. Chinedu Okafor"
+                        className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#141C4D] placeholder:text-[#94A3B8] focus:border-[#4353FF] focus:outline-none focus:ring-2 focus:ring-[#4353FF]/15"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-[#334155] mb-1.5">
+                        Facility / Clinic / Pharmacy Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formState.facilityName}
+                        onChange={(e) =>
+                          setFormState({
+                            ...formState,
+                            facilityName: e.target.value,
+                          })
+                        }
+                        placeholder="e.g. St. Nicholas Clinic"
+                        className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#141C4D] placeholder:text-[#94A3B8] focus:border-[#4353FF] focus:outline-none focus:ring-2 focus:ring-[#4353FF]/15"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-[#334155] mb-1.5">
+                        Facility Category
+                      </label>
+                      <select
+                        value={formState.facilityType}
+                        onChange={(e) =>
+                          setFormState({
+                            ...formState,
+                            facilityType: e.target.value,
+                          })
+                        }
+                        className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#141C4D] focus:border-[#4353FF] focus:outline-none focus:ring-2 focus:ring-[#4353FF]/15"
+                      >
+                        <option value="Specialist / Private Clinic">
+                          Specialist / Private Clinic
+                        </option>
+                        <option value="Multi-Department Hospital">
+                          Multi-Department Hospital
+                        </option>
+                        <option value="Community / E-Pharmacy (2026)">
+                          Community / E-Pharmacy (2026)
+                        </option>
+                        <option value="Diagnostic / Lab Centre">
+                          Diagnostic / Lab Centre
+                        </option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-[#334155] mb-1.5">
+                        Work Email *
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={formState.email}
+                        onChange={(e) =>
+                          setFormState({ ...formState, email: e.target.value })
+                        }
+                        placeholder="admin@clinic.com.ng"
+                        className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#141C4D] placeholder:text-[#94A3B8] focus:border-[#4353FF] focus:outline-none focus:ring-2 focus:ring-[#4353FF]/15"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-[#334155] mb-1.5">
+                        WhatsApp / Direct Phone
+                      </label>
+                      <input
+                        type="tel"
+                        value={formState.phone}
+                        onChange={(e) =>
+                          setFormState({ ...formState, phone: e.target.value })
+                        }
+                        placeholder="+234 800 000 0000"
+                        className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#141C4D] placeholder:text-[#94A3B8] focus:border-[#4353FF] focus:outline-none focus:ring-2 focus:ring-[#4353FF]/15"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-[#334155] mb-1.5">
+                        City / District &amp; Website URL
+                      </label>
+                      <input
+                        type="text"
+                        value={formState.cityOrSite}
+                        onChange={(e) =>
+                          setFormState({
+                            ...formState,
+                            cityOrSite: e.target.value,
+                          })
+                        }
+                        placeholder="Lekki Phase 1 · https://..."
+                        className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#141C4D] placeholder:text-[#94A3B8] focus:border-[#4353FF] focus:outline-none focus:ring-2 focus:ring-[#4353FF]/15"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-[#334155] mb-1.5">
+                      Primary Specialties &amp; Growth Priority
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={formState.goals}
+                      onChange={(e) =>
+                        setFormState({ ...formState, goals: e.target.value })
+                      }
+                      placeholder="e.g. Pediatrics, Dental, or Google Maps 3-Pack rankings in Ikeja..."
+                      className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#141C4D] placeholder:text-[#94A3B8] focus:border-[#4353FF] focus:outline-none focus:ring-2 focus:ring-[#4353FF]/15"
+                    />
+                  </div>
+
+                  <CallSlotPicker onChange={setPreferredSlot} />
+
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#4353FF] hover:bg-[#3242EE] disabled:opacity-60 text-white py-3.5 px-6 text-sm font-bold shadow-md transition-all cursor-pointer"
+                  >
+                    <Send size={15} />
+                    <span>
+                      {submitting
+                        ? "Submitting Confidential Brief..."
+                        : "Request Free Clinical Visibility Audit"}
+                    </span>
+                  </button>
+                </form>
+              )}
             </div>
-            <button
-              onClick={() => openAudit("Clinical Marketing Audit One-Time")}
-              className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold transition-all cursor-pointer flex-shrink-0 ml-4"
-            >
-              Claim Audit
-            </button>
           </div>
         </div>
       </section>
 
-      {/* =========================================================================
-          COMPLIANCE SECTION
-      ========================================================================= */}
-      <section className="py-20 px-6 max-w-5xl mx-auto">
-        <div className="bg-white border-2 border-amber-300/80 rounded-3xl p-8 sm:p-9 shadow-sm space-y-3">
-          <div className="flex items-center gap-2 text-amber-600 font-bold text-base">
-            <ShieldCheck size={22} />
-            <span>Why This Requires Careful, Compliant Execution</span>
-          </div>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Healthcare digital marketing in Nigeria operates under real constraints that generic agencies often miss. Patient data handling must align with the Nigeria Data Protection Act, pharmaceutical advertising is subject to NAFDAC and industry advertising codes, and prescription medications generally cannot be marketed directly to consumers the way over-the-counter products can. We build every healthcare campaign with these boundaries in mind from the start, so your visibility grows without regulatory risk attached to it.
-          </p>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          FAQ SECTION
-      ========================================================================= */}
-      <section className="py-20 px-6 max-w-4xl mx-auto border-t border-slate-200">
+      {/* ================================================================
+          SECTION 8: FAQs & HEALTHCARE CLUSTER SUITE
+      ================================================================ */}
+      <div className="bg-white pt-10 pb-6">
         <FaqSection
           title="Frequently Asked Questions: Healthcare Digital Marketing in Nigeria"
-          subtitle="Clear answers regarding medical advertising compliance, NDPA patient data privacy, and timeline to results."
-          faqs={faqs}
+          subtitle="Clear answers regarding medical advertising compliance, NDPA patient privacy, and one-time pricing."
+          faqs={HEALTHCARE_FAQS}
+          supportTitle="Need direct guidance for a hospital, clinic, or pharmacy?"
+          supportDesc="Message our Lagos Healthcare Growth desk privately on WhatsApp."
+          whatsappMessage="Hello ChyWeb Digital, I have a question about compliant healthcare marketing in Nigeria."
         />
-      </section>
+      </div>
 
-      {/* =========================================================================
-          FINAL CTA BANNER
-      ========================================================================= */}
-      <section className="py-20 px-6 max-w-5xl mx-auto">
-        <div className="bg-gradient-to-r from-[#0a1e64] via-[#1040e6] to-[#2258FF] text-white rounded-3xl sm:rounded-[36px] p-8 sm:p-12 text-center relative z-10 shadow-xl space-y-6">
-          <h2 className="text-2xl sm:text-4xl font-black !text-white tracking-tight">
-            Stop Losing Patients to Facilities That Simply Show Up First
-          </h2>
-          <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-2xl mx-auto">
-            Every day your clinic, hospital, or pharmacy isn&apos;t clearly visible online, patients searching for care nearby are finding a competitor instead, not because their care is better, but because they&apos;re easier to find.
-          </p>
+      <div className="bg-white">
+        <HealthcareClusterNav
+          currentPath="/healthcare-digital-marketing-nigeria"
+          onOpenAuditModal={openAudit}
+        />
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <button
-              onClick={() => openAudit("Healthcare Free Marketing Audit")}
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-sm shadow-md transition-all cursor-pointer"
-            >
-              Book a Free Healthcare Marketing Audit →
-            </button>
-            <button
-              onClick={() => openAudit("Request a Free Visibility Check")}
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/15 hover:bg-white/20 text-white font-bold text-sm border border-white/25 transition-all cursor-pointer"
-            >
-              Request a Free Visibility Check →
-            </button>
-          </div>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-20 md:pb-12 text-center text-xs text-[#64748B]">
+          Looking for custom patient-booking web engineering?{" "}
+          <Link
+            href="/web-design-agency-lagos-nigeria"
+            prefetch={false}
+            className="font-bold text-[#4353FF] hover:underline"
+          >
+            Explore ChyWeb Web Design Agency Lagos &rarr;
+          </Link>
         </div>
-      </section>
+      </div>
 
-      {/* Cluster Nav */}
-      <HealthcareClusterNav
-        currentPath="/healthcare-digital-marketing-nigeria"
-        onOpenAuditModal={openAudit}
+      <HealthcareMobileStickyBar
+        onOpenAudit={() => openAudit("Healthcare Mobile Audit")}
+        ctaText="Free Clinical Audit"
       />
 
-      {/* Mobile Sticky Bar */}
-      <HealthcareMobileStickyBar onOpenAudit={() => openAudit("Mobile CTA")} ctaText="Free Health Audit" />
-
-      {/* Audit Modal */}
       <HealthcareAuditModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}

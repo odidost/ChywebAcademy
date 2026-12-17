@@ -1,106 +1,173 @@
 "use client";
 
 import Link from "next/link";
-import { Check, ArrowUpRight } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  CheckCircle2,
+  MapPin,
+  Sparkles,
+} from "lucide-react";
+import { CHYWEB_LOCATION } from "@/lib/location";
 
-export default function SuccessStoriesPage() {
-  const transitions = [
-    {
-      name: "Tunde Olanrewaju",
-      type: "Career Transition",
-      from: "Unemployed Graduate",
-      to: "Junior SEO Specialist at UK remote agency",
-      story: "After graduating with no marketing experience, I joined the Masterclass program. Oko David's SEO audit exercises gave me the exact portfolio I needed to close a remote job contract.",
-      increase: "+250% Income Increase",
-    },
-    {
-      name: "Chioma Nwosu",
-      type: "Business Growth",
-      from: "Local E-commerce Seller",
-      to: "Generated ₦3.5M in Meta Ads revenue",
-      story: "I struggled with scaling my online boutique store. Learning Meta Ads pixel events, target models, and copywriting structures turned my advertising ROI completely positive.",
-      increase: "₦3.5M Sales Generated",
-    },
-    {
-      name: "Ibrahim Abdul",
-      type: "Freelancing Success",
-      from: "Struggling Graphic Designer",
-      to: "Upwork Top Rated UI Designer",
-      story: "Adding HTML, CSS layouts, and WordPress design to my graphic portfolio changed my client conversations. I shifted from ₦20k logos to ₦350k complete corporate site contracts.",
-      increase: "₦350k Average Project Price",
-    },
-  ];
+const TRANSITIONS = [
+  {
+    name: "Tunde Olanrewaju",
+    type: "Career Transition",
+    from: "Unemployed Graduate",
+    to: "Junior SEO Specialist · Remote Agency",
+    story:
+      "After graduating with no marketing background, I joined the Masterclass program. Oko David's SEO audit exercises gave me the exact live portfolio I needed to close a remote contract.",
+    metric: "+250% Income Increase",
+  },
+  {
+    name: "Chioma Nwosu",
+    type: "Business Growth",
+    from: "Local E-commerce Seller",
+    to: "₦3.5M in Tracked Meta Ads Revenue",
+    story:
+      "I struggled with scaling my online boutique store. Learning Meta Ads pixel events, audience structuring, and direct-response copy turned our advertising ROI completely positive.",
+    metric: "₦3.5M Sales Generated",
+  },
+  {
+    name: "Ibrahim Abdul",
+    type: "Freelancing Scale",
+    from: "Freelance Graphic Designer",
+    to: "Top Rated Web & UI Designer",
+    story:
+      "Adding modern UI architecture, responsive builds, and technical SEO to my design toolkit transformed client conversations—shifting from small logos to ₦350k+ corporate site contracts.",
+    metric: "₦350k Avg Project Size",
+  },
+];
 
+const OUTCOME_HIGHLIGHTS = [
+  "Project-backed portfolios audited before graduation",
+  "Virtual & Physical Class access in Lagos & Worldwide",
+  "Active alumni mentorship & freelance pitch feedback",
+];
+
+export default function SuccessStoriesClient() {
   return (
-    <div className="relative min-h-screen bg-dot-grid bg-line-grid bg-noise bg-[#F5F4F0] pt-12">
-      <section className="relative pt-24 pb-20 max-w-7xl mx-auto px-6">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="px-4 py-1.5 rounded-full bg-brand-emerald/10 border border-brand-emerald/20 text-brand-emerald font-bold text-xs uppercase tracking-wider mb-6 inline-block">
-            Student Outcomes
-          </span>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 font-sans">Student Success Stories</h1>
-          <p className="text-slate-600 text-base md:text-lg mb-6">
-            Read real-world testimonials of students, business owners, and graduates who transformed their careers and businesses through Chyweb Academy.
+    <div className="min-h-screen bg-[#F7F8FC] text-[#0B0F19]">
+      {/* HERO */}
+      <section className="relative overflow-hidden bg-[#4353FF] text-white pt-12 pb-14 sm:pt-16 sm:pb-16 border-b border-white/15">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff24_1px,transparent_1px)] [background-size:24px_24px] opacity-40"
+        />
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10 text-center flex flex-col items-center">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/25 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider mb-5">
+            <Sparkles size={12} />
+            <span>Graduate &amp; Founder Outcomes</span>
+          </div>
+
+          <h1 className="font-soro-display text-4xl sm:text-5xl lg:text-[54px] !font-normal !text-white leading-[1.1] tracking-[-0.025em] mb-4 max-w-3xl">
+            Student Success Stories
+          </h1>
+          <p className="text-base sm:text-lg text-[#E0E7FF] max-w-2xl leading-relaxed mb-7">
+            Read real stories of Nigerian graduates, business owners, and
+            freelancers who built practical skills and real income with ChyWeb
+            Academy.
           </p>
-          <div className="flex flex-wrap justify-center gap-3">
+
+          <div className="flex flex-wrap justify-center gap-3 mb-6">
             <Link
               href="/student-work"
               prefetch={false}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#2258FF] hover:bg-[#1040e6] text-white font-bold text-sm shadow-md transition-all"
+              className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-[#F7F8FC] text-[#0B0F19] px-6 py-3 text-sm font-extrabold shadow-md transition-all"
             >
               <span>Inspect Live Work &amp; Projects</span>
-              <ArrowUpRight size={16} />
+              <ArrowUpRight size={15} className="text-[#4353FF]" />
             </Link>
             <Link
               href="/enroll"
               prefetch={false}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-slate-900 font-bold text-sm transition-all"
+              className="inline-flex items-center gap-2 rounded-full bg-white/12 hover:bg-white/20 border border-white/25 text-white px-6 py-3 text-sm font-bold transition-all"
             >
-              <span>Enroll in Virtual Cohort</span>
+              <span>Join Friday, Jan 29, 2027 Cohort</span>
             </Link>
           </div>
-        </div>
 
-        {/* Transition Stories Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
-          {transitions.map((t, idx) => (
-            <div key={idx} className="premium-card rounded-2xl p-8 flex flex-col justify-between hover:border-brand-primary/20 transition-all">
+          <a
+            href={CHYWEB_LOCATION.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 px-4 py-1.5 text-xs font-medium text-white transition-colors"
+          >
+            <MapPin size={13} className="text-[#93C5FD]" />
+            <span>{CHYWEB_LOCATION.fullAddress}</span>
+          </a>
+        </div>
+      </section>
+
+      {/* TRANSITION STORIES GRID */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-18">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          {TRANSITIONS.map((t) => (
+            <div
+              key={t.name}
+              className="rounded-3xl bg-white border border-[#E2E8F0] p-7 shadow-[0_14px_34px_-20px_rgba(11,15,25,0.08)] hover:border-[#4353FF]/45 transition-all flex flex-col justify-between"
+            >
               <div>
-                <span className="text-[10px] font-bold text-brand-emerald bg-brand-emerald/10 py-1 px-3 rounded-full mb-6 block w-fit">
-                  {t.type}
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FF] border border-[#4353FF]/20 px-3 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#4353FF] mb-5">
+                  <Award size={11} />
+                  <span>{t.type}</span>
                 </span>
-                <h3 className="text-xl font-bold text-slate-900 mb-1">{t.name}</h3>
-                <div className="text-xs text-slate-500 mb-6">
-                  <span>From: {t.from}</span>
-                  <span className="block mt-0.5 text-brand-emerald font-medium">To: {t.to}</span>
+
+                <h2 className="font-soro-display text-2xl !font-normal text-[#0B0F19] mb-1">
+                  {t.name}
+                </h2>
+                <div className="text-xs text-[#64748B] mb-5 pb-4 border-b border-[#F1F5F9]">
+                  <div>From: {t.from}</div>
+                  <div className="text-[#4353FF] font-bold mt-0.5">
+                    To: {t.to}
+                  </div>
                 </div>
-                <p className="text-slate-600 text-sm leading-relaxed mb-6 italic">"{t.story}"</p>
+
+                <p className="text-xs sm:text-sm text-[#334155] leading-relaxed italic mb-6">
+                  &ldquo;{t.story}&rdquo;
+                </p>
               </div>
-              <div className="border-t border-slate-100 pt-6 flex justify-between items-center text-xs font-bold text-slate-700">
-                <span>{t.increase}</span>
-                <ArrowUpRight size={16} className="text-brand-emerald" />
+
+              <div className="pt-4 border-t border-[#F1F5F9] flex items-center justify-between text-xs font-extrabold text-[#0B0F19]">
+                <span>{t.metric}</span>
+                <ArrowUpRight size={15} className="text-[#4353FF]" />
               </div>
             </div>
           ))}
         </div>
 
-        {/* Global Statistics */}
-        <div className="premium-card rounded-2xl p-8 md:p-12 text-center max-w-4xl mx-auto">
-          <h3 className="text-2xl font-bold text-slate-900 mb-8">Platform Outcomes Checklist</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-left max-w-2xl mx-auto text-sm text-slate-600">
-            <div className="flex items-center gap-3">
-              <Check className="text-brand-emerald" />
-              <span>85% Job/Contract Placement Rate</span>
+        {/* BENCHMARK CHECKLIST STRIP */}
+        <div className="rounded-3xl bg-[#0B0F19] text-white p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#93C5FD] mb-2">
+              Why ChyWeb Graduates Stand Out
             </div>
-            <div className="flex items-center gap-3">
-              <Check className="text-brand-emerald" />
-              <span>₦350,000 Average Project Price</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <Check className="text-brand-emerald" />
-              <span>Ongoing Alumni Mentorship Group</span>
-            </div>
+            <h2 className="font-soro-display text-2xl sm:text-3xl !font-normal !text-white mb-4">
+              Proof Over Certificates Alone
+            </h2>
+            <ul className="space-y-2.5 text-xs sm:text-sm text-[#E0E7FF]">
+              {OUTCOME_HIGHLIGHTS.map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <CheckCircle2
+                    size={15}
+                    className="text-[#93C5FD] flex-shrink-0"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
+
+          <Link
+            href="/courses"
+            prefetch={false}
+            className="inline-flex items-center gap-2 rounded-full bg-[#4353FF] hover:bg-[#3242EE] px-7 py-3.5 text-sm font-bold text-white flex-shrink-0 transition-colors"
+          >
+            <span>Explore Training Courses</span>
+            <ArrowRight size={15} />
+          </Link>
         </div>
       </section>
     </div>

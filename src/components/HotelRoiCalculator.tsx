@@ -32,11 +32,11 @@ export default function HotelRoiCalculator({ onOpenAuditModal }: HotelRoiCalcula
     <section className="w-full py-16 px-4 sm:px-6 relative">
       <div className="max-w-5xl mx-auto bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
         {/* Glow */}
-        <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#2258FF]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#4353FF]/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-slate-200">
           <div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2258FF]/10 text-[#2258FF] font-bold text-xs uppercase tracking-wider mb-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#4353FF]/10 text-[#4353FF] font-bold text-xs uppercase tracking-wider mb-2">
               <Calculator size={14} />
               Interactive Hotel Direct-Booking ROI Calculator
             </span>
@@ -61,7 +61,7 @@ export default function HotelRoiCalculator({ onOpenAuditModal }: HotelRoiCalcula
             <div>
               <div className="flex justify-between text-xs sm:text-sm font-bold text-slate-800 mb-2">
                 <span>Average Nightly Room Rate (₦):</span>
-                <span className="text-[#2258FF] font-black">{formatNaira(roomRate)}</span>
+                <span className="text-[#4353FF] font-black">{formatNaira(roomRate)}</span>
               </div>
               <input
                 type="range"
@@ -70,7 +70,7 @@ export default function HotelRoiCalculator({ onOpenAuditModal }: HotelRoiCalcula
                 step="5000"
                 value={roomRate}
                 onChange={(e) => setRoomRate(Number(e.target.value))}
-                className="w-full accent-[#2258FF] cursor-pointer"
+                className="w-full accent-[#4353FF] cursor-pointer"
               />
               <div className="flex justify-between text-[10px] text-slate-400 mt-1">
                 <span>₦30,000 (Mid-tier)</span>
@@ -81,7 +81,7 @@ export default function HotelRoiCalculator({ onOpenAuditModal }: HotelRoiCalcula
             <div>
               <div className="flex justify-between text-xs sm:text-sm font-bold text-slate-800 mb-2">
                 <span>Monthly Website Visitors (Sessions):</span>
-                <span className="text-[#2258FF] font-black">{monthlySessions.toLocaleString()} visitors</span>
+                <span className="text-[#4353FF] font-black">{monthlySessions.toLocaleString()} visitors</span>
               </div>
               <input
                 type="range"
@@ -90,7 +90,7 @@ export default function HotelRoiCalculator({ onOpenAuditModal }: HotelRoiCalcula
                 step="250"
                 value={monthlySessions}
                 onChange={(e) => setMonthlySessions(Number(e.target.value))}
-                className="w-full accent-[#2258FF] cursor-pointer"
+                className="w-full accent-[#4353FF] cursor-pointer"
               />
               <div className="flex justify-between text-[10px] text-slate-400 mt-1">
                 <span>500 sessions</span>
@@ -121,8 +121,8 @@ export default function HotelRoiCalculator({ onOpenAuditModal }: HotelRoiCalcula
                 <label className="block text-xs font-bold text-slate-700 mb-1">
                   ChyWeb Optimized:
                 </label>
-                <div className="flex items-center gap-1 bg-blue-50 border border-[#2258FF]/30 rounded-xl px-3 py-2 text-xs font-bold text-[#2258FF]">
-                  <Percent size={14} className="text-[#2258FF]" />
+                <div className="flex items-center gap-1 bg-blue-50 border border-[#4353FF]/30 rounded-xl px-3 py-2 text-xs font-bold text-[#4353FF]">
+                  <Percent size={14} className="text-[#4353FF]" />
                   <select
                     value={targetConversion}
                     onChange={(e) => setTargetConversion(Number(e.target.value))}
@@ -168,7 +168,7 @@ export default function HotelRoiCalculator({ onOpenAuditModal }: HotelRoiCalcula
               className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700"
             />
             {/* Vibrant ChyWeb Royal Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-br from-[#2258FF]/95 via-[#1040e6]/90 to-blue-950/92 backdrop-blur-[1px]" />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#4353FF]/95 via-[#3444EB]/90 to-blue-950/92 backdrop-blur-[1px]" />
 
             <div className="space-y-4 relative z-10">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-amber-300 text-xs font-black uppercase tracking-wider mb-1">
@@ -221,7 +221,7 @@ export default function HotelRoiCalculator({ onOpenAuditModal }: HotelRoiCalcula
               <button
                 type="button"
                 onClick={onOpenAuditModal}
-                className="w-full py-3.5 px-6 rounded-2xl bg-white hover:bg-slate-100 text-[#2258FF] font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xl transition-all hover:scale-[1.02] cursor-pointer"
+                className="w-full py-3.5 px-6 rounded-2xl bg-white hover:bg-slate-100 text-[#4353FF] font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xl transition-all hover:scale-[1.02] cursor-pointer"
               >
                 <span>Keep This Money — Request Free Audit</span>
                 <ArrowRight size={16} />

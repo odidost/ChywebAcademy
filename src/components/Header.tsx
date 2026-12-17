@@ -55,7 +55,7 @@ export default function Header() {
     {
       name: "Paid Meta Ads",
       desc: "Cost-per-lead FB & IG funnels",
-      href: "/#pricing",
+      href: "/meta-ads-agency-lagos-nigeria",
       meta: "From ₦50k",
     },
     {

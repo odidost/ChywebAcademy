@@ -24,7 +24,7 @@ export default function EcommerceMobileStickyBar({
 
         <button
           onClick={onOpenAuditModal}
-          className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-[#2258FF] to-[#1240e3] text-white font-black text-xs shadow-md active:scale-[0.98] transition-all flex items-center justify-between cursor-pointer"
+          className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-[#4353FF] to-[#3444EB] text-white font-black text-xs shadow-md active:scale-[0.98] transition-all flex items-center justify-between cursor-pointer"
         >
           <div className="text-left leading-tight">
             <span className="flex items-center gap-1.5 text-amber-300 text-[10px] font-mono font-bold uppercase">

@@ -25,6 +25,7 @@ import {
 import { supabase } from "@/lib/supabase";
 import { CHYWEB_LOCATION } from "@/lib/location";
 import { sendFormNotification } from "@/lib/notify";
+import CallSlotPicker from "@/components/CallSlotPicker";
 
 type InquiryCategory = "agency" | "academy" | "corporate";
 
@@ -105,6 +106,7 @@ const QUICK_FAQS = [
 
 export default function ContactClient() {
   const [category, setCategory] = useState<InquiryCategory>("agency");
+  const [preferredSlot, setPreferredSlot] = useState("Flexible · Anytime Mon–Sat (WAT)");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -118,6 +120,7 @@ export default function ContactClient() {
     category: InquiryCategory;
     subject: string;
     message: string;
+    slot: string;
   } | null>(null);
   const [copiedField, setCopiedField] = useState<"email" | "address" | null>(null);
   const [showCampusMap, setShowCampusMap] = useState(false);
@@ -148,6 +151,7 @@ export default function ContactClient() {
     try {
       const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
       const subject = `[${CATEGORY_META[category].label}] ${formData.subject}`;
+      const fullMessage = `Preferred Call / Visit Slot: ${preferredSlot}\n\n${formData.message.trim()}`;
 
       await Promise.allSettled([
         supabaseUrl && !supabaseUrl.includes("placeholder.supabase.co")
@@ -157,7 +161,7 @@ export default function ContactClient() {
                 email: formData.email.trim(),
                 phone: formData.phone.trim() || null,
                 subject,
-                message: formData.message.trim(),
+                message: fullMessage,
                 status: "new",
               },
             ])
@@ -169,7 +173,7 @@ export default function ContactClient() {
           phone: formData.phone.trim(),
           subject,
           courseOrService: formData.subject,
-          message: formData.message.trim(),
+          message: fullMessage,
           page: "/contact",
         }),
       ]);
@@ -182,6 +186,7 @@ export default function ContactClient() {
         category,
         subject: formData.subject,
         message: formData.message.trim(),
+        slot: preferredSlot,
       });
       setFormData({
         name: "",
@@ -738,7 +743,8 @@ export default function ContactClient() {
                     Thank you, {submittedRecord.name}!
                   </h3>
                   <p className="text-sm text-[#334155] leading-relaxed max-w-md mx-auto mb-6">
-                    Your inquiry about <strong>{submittedRecord.subject}</strong> has been logged
+                    Your inquiry about <strong>{submittedRecord.subject}</strong>{" "}
+                    (Preferred Slot: <strong className="text-[#4353FF]">{submittedRecord.slot}</strong>) has been logged
                     for {CATEGORY_META[submittedRecord.category].recipient}. Expect a reply within
                     one business day — or open this exact brief on WhatsApp for immediate chat.
                   </p>
@@ -746,7 +752,7 @@ export default function ContactClient() {
                     <a
                       href={buildWhatsAppHref(
                         CATEGORY_META[submittedRecord.category].whatsappNumber,
-                        `Hello ChyWeb Digital, I just submitted the contact form.\nName: ${submittedRecord.name}\nTopic: ${submittedRecord.subject}\nDetails: ${submittedRecord.message}`
+                        `Hello ChyWeb Digital, I just submitted the contact form.\nName: ${submittedRecord.name}\nTopic: ${submittedRecord.subject}\nPreferred Slot: ${submittedRecord.slot}\nDetails: ${submittedRecord.message}`
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -860,6 +866,8 @@ export default function ContactClient() {
                       className="w-full rounded-xl border border-[#CBD5E1] bg-[#FAFAFA] focus:bg-white focus:border-[#4353FF] focus:outline-none focus:ring-2 focus:ring-[#4353FF]/15 px-4 py-3 text-sm text-[#0B0F19] transition-all resize-y"
                     />
                   </div>
+
+                  <CallSlotPicker onChange={setPreferredSlot} label="Preferred Call or Campus Visit Slot (WAT)" />
 
                   <button
                     type="submit"

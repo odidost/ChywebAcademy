@@ -35,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/hospitality-audit",
     "/ecommerce-seo-agency-nigeria",
     "/seo-agency-nigeria",
+    "/meta-ads-agency-lagos-nigeria",
     "/seo-for-real-estate-developers-in-nigeria",
     "/real-estate-web-designer-nigeria",
     "/healthcare-digital-marketing-nigeria",

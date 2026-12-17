@@ -37,6 +37,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { sendFormNotification } from "@/lib/notify";
+import CallSlotPicker from "@/components/CallSlotPicker";
 
 const buildWhatsAppUrl = (number: string, text: string) =>
   `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
@@ -584,6 +585,7 @@ export default function WebDesignAgencyClient() {
   const [activePreviewId, setActivePreviewId] = useState(PREVIEW_SHOWCASE[0].id);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [selectedPackage, setSelectedPackage] = useState(PACKAGE_OPTIONS[0]);
+  const [preferredSlot, setPreferredSlot] = useState("Flexible · Anytime Mon–Sat (WAT)");
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -597,6 +599,7 @@ export default function WebDesignAgencyClient() {
     pkg: string;
     websiteUrl: string;
     goals: string;
+    slot: string;
   } | null>(null);
 
   const activePreview =
@@ -616,7 +619,7 @@ export default function WebDesignAgencyClient() {
     try {
       const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
       const subject = `[Web Design Proposal] ${selectedPackage}`;
-      const messageBody = `Website: ${formData.websiteUrl.trim() || "New build"}\nGoals: ${
+      const messageBody = `Preferred Call Slot: ${preferredSlot}\nWebsite: ${formData.websiteUrl.trim() || "New build"}\nGoals: ${
         formData.goals.trim() || "Requesting discovery call & scope"
       }`;
 
@@ -653,6 +656,7 @@ export default function WebDesignAgencyClient() {
         pkg: selectedPackage,
         websiteUrl: formData.websiteUrl.trim() || "None / New Build",
         goals: formData.goals.trim() || "Requesting fixed scope & timeline",
+        slot: preferredSlot,
       });
       setFormData({ name: "", phone: "", email: "", websiteUrl: "", goals: "" });
     }
@@ -1852,15 +1856,15 @@ export default function WebDesignAgencyClient() {
                     Brief Received, {submittedBrief.name}.
                   </h4>
                   <p className="text-sm text-[#334155] leading-relaxed max-w-md mx-auto mb-6">
-                    We&apos;ve queued your request for <strong>{submittedBrief.pkg}</strong>. Want
-                    to lock a 35-minute slot immediately? Send this exact brief to Stephen Odido on
-                    WhatsApp.
+                    We&apos;ve queued your request for <strong>{submittedBrief.pkg}</strong>{" "}
+                    (Preferred Slot: <strong className="text-[#4353FF]">{submittedBrief.slot}</strong>).
+                    Send this brief to Stephen Odido on WhatsApp to confirm immediately.
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-3">
                     <a
                       href={buildWhatsAppUrl(
                         "2348138780514",
-                        `Hello Stephen Odido, I just requested a Web Design proposal.\nName: ${submittedBrief.name}\nPackage: ${submittedBrief.pkg}\nExisting URL: ${submittedBrief.websiteUrl}\nGoals: ${submittedBrief.goals}`
+                        `Hello Stephen Odido, I just requested a Web Design proposal.\nName: ${submittedBrief.name}\nPackage: ${submittedBrief.pkg}\nPreferred Slot: ${submittedBrief.slot}\nExisting URL: ${submittedBrief.websiteUrl}\nGoals: ${submittedBrief.goals}`
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -2000,6 +2004,8 @@ export default function WebDesignAgencyClient() {
                       className="w-full rounded-xl border border-[#CBD5E1] bg-[#FAFAFA] focus:bg-white focus:border-[#4353FF] focus:outline-none focus:ring-2 focus:ring-[#4353FF]/15 px-4 py-3 text-sm text-[#0B0F19] resize-y"
                     />
                   </div>
+
+                  <CallSlotPicker onChange={setPreferredSlot} label="Preferred 35-Min Discovery Call Slot (WAT)" />
 
                   <button
                     type="submit"

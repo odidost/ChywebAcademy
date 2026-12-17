@@ -1,179 +1,294 @@
 "use client";
 
 import Link from "next/link";
-import { Check, Megaphone, ArrowUpRight, BarChart } from "lucide-react";
 import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  BarChart,
+  Check,
+  CheckCircle2,
+  MapPin,
+  Megaphone,
+  Sparkles,
+} from "lucide-react";
 import FaqSection from "@/components/FaqSection";
-import DecorativeIcon from "@/components/DecorativeIcon";
+import { CHYWEB_LOCATION } from "@/lib/location";
 
-export default function DigitalMarketingPage() {
-  const topics = [
-    "Search Engine Optimization (SEO) fundamentals",
-    "Google Ads (Search & Display Networks)",
-    "Meta Advertising (Facebook & Instagram campaigns)",
-    "LinkedIn Marketing for B2B leads",
-    "Email Campaign Setup & Autoresponders",
-    "Google Analytics 4 (GA4) traffic tracking",
-    "High-converting landing page Copywriting",
-    "Affiliate marketing setup basics",
-    "Conversion Rate Optimization (CRO) rules",
-  ];
+const TOPICS = [
+  "Search Engine Optimization (SEO) & AI Search (GEO/AEO)",
+  "Google Ads (Search & Display Networks)",
+  "Meta Advertising (Facebook & Instagram Lead Funnels)",
+  "LinkedIn Marketing for High-Ticket B2B Leads",
+  "Email Campaign Setup & Automated Sequences",
+  "Google Analytics 4 (GA4) Traffic & Attribution",
+  "High-Converting Landing Page Copywriting",
+  "Affiliate & Partner Campaign Setup",
+  "Conversion Rate Optimization (CRO) Rules",
+];
 
-  const modules = [
-    { num: "Module 1", title: "Digital Marketing Foundations & Strategy", desc: "Understand marketing ecosystems, customer persona modeling, competitive research, and strategic funnel planning." },
-    { num: "Module 2", title: "Search Engine Optimization (SEO) Masterclass", desc: "Learn key keyword mapping, on-page edits, link strategies, local listings, and modern AI search setups." },
-    { num: "Module 3", title: "Google Search & Display Advertising", desc: "Set up Google Ads Manager, research keyword bids, structure high-converting campaigns, and configure display campaigns." },
-    { num: "Module 4", title: "Meta Ads (Facebook & Instagram Marketing)", desc: "Build custom and lookalike audiences, configure pixel tracking, script conversion-focused ad creatives, and scale budgets." },
-    { num: "Module 5", title: "B2B Lead Generation via LinkedIn", desc: "Optimize personal and business LinkedIn profiles. Plan organic content networks and execute paid sponsored messaging campaigns." },
-    { num: "Module 6", title: "Email Marketing & Auto-flow Automation", desc: "Design high-converting newsletter templates, write subject lines that convert, build subscriber lists, and program automated sequences." },
-    { num: "Module 7", title: "Conversion Copywriting & Landing Page Optimization", desc: "Master copywriting formulas (AIDA, PAS). Structure layouts that guide visitor clicks to lead submissions and sales." },
-    { num: "Module 8", title: "Analytics & Traffic Attribution (GA4)", desc: "Install GA4 tracking, define conversion event targets, measure acquisition channels, and construct Looker Studio reports." },
-    { num: "Module 9", title: "Affiliate & Influencer Marketing Campaigns", desc: "Understand commission programs, negotiate influencer partnerships, tracking links, and configure secondary sales funnels." },
-    { num: "Module 10", title: "Capstone Campaigns & Performance Audits", desc: "Create, budget, deploy, and report on a live marketing campaign for a local business to demonstrate practical outcomes." },
-  ];
+const MODULES = [
+  {
+    num: "Module 01",
+    title: "Digital Marketing Foundations & Strategy",
+    desc: "Understand marketing ecosystems, customer persona modeling, competitive research, and strategic funnel planning.",
+  },
+  {
+    num: "Module 02",
+    title: "Search Engine Optimization (SEO & AI Search)",
+    desc: "Learn keyword mapping, on-page structure, internal linking, Google Maps local listings, and modern AI Search (GEO/AEO) visibility.",
+  },
+  {
+    num: "Module 03",
+    title: "Google Search & Display Advertising",
+    desc: "Set up Google Ads Manager, research commercial intent bids, structure campaigns, and cut wasted search spend.",
+  },
+  {
+    num: "Module 04",
+    title: "Meta Ads (Facebook & Instagram Marketing)",
+    desc: "Build custom and lookalike audiences, configure Meta Pixel conversion events, script direct-response ads, and scale cost per lead.",
+  },
+  {
+    num: "Module 05",
+    title: "B2B Lead Generation via LinkedIn",
+    desc: "Optimize personal and company LinkedIn positioning, plan authority content networks, and run targeted outreach funnels.",
+  },
+  {
+    num: "Module 06",
+    title: "Email Marketing & Automation Flows",
+    desc: "Design clean newsletter templates, write high-open subject lines, segment lists, and build automated lead-nurture workflows.",
+  },
+  {
+    num: "Module 07",
+    title: "Conversion Copywriting & Landing Pages",
+    desc: "Master proven copywriting frameworks (AIDA, PAS) and page hierarchy that guides visitors to WhatsApp and form bookings.",
+  },
+  {
+    num: "Module 08",
+    title: "Analytics & Traffic Attribution (GA4)",
+    desc: "Install GA4 tracking, configure conversion goal events, evaluate channel ROI, and assemble transparent executive dashboards.",
+  },
+  {
+    num: "Module 09",
+    title: "Affiliate & Creator Partnership Campaigns",
+    desc: "Structure commission incentives, vet partner creators, monitor attribution links, and build scalable partner channels.",
+  },
+  {
+    num: "Module 10",
+    title: "Capstone Campaigns & Performance Audits",
+    desc: "Plan, configure, audit, and defend a complete digital marketing campaign for a real Nigerian business before graduation.",
+  },
+];
 
-  const faqs = [
-    { question: "1. Who is this program designed for?", answer: "Entrepreneurs, graduates, copywriters, and corporate teams looking to gain practical marketing skills." },
-    { question: "2. Will I need ad budget during training?", answer: "No. Staged demonstration campaigns are conducted. Setting up live ad budgets is optional." },
-  ];
+const FAQS = [
+  {
+    question: "Who is this program designed for?",
+    answer:
+      "Entrepreneurs, career switchers, graduates, copywriters, and corporate marketing teams looking for practical, revenue-focused acquisition skills.",
+  },
+  {
+    question: "Will I need an ad budget during training?",
+    answer:
+      "No. We walk through live sandbox configurations and real agency campaign breakdowns in class. Running live paid spend of your own is optional.",
+  },
+  {
+    question: "Can I attend virtually or physically in Lagos?",
+    answer:
+      "Yes! Our Class Format is Virtual & Physical Class—join interactively live online or in person at 1 Molat Plaza, Gbetu New Road, Awoyaya, Ibeju-Lekki, Lagos.",
+  },
+];
 
+export default function DigitalMarketingClient() {
   return (
-    <div className="relative overflow-hidden bg-dot-grid bg-line-grid bg-noise">
-      {/* Decorative Orbs */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#2258FF]/5 blur-[100px] pointer-events-none"></div>
+    <div className="min-h-screen bg-[#F7F8FC] text-[#0B0F19]">
+      {/* ================================================================
+          SECTION 1: COBALT HERO HEADER
+      ================================================================ */}
+      <section className="relative overflow-hidden bg-[#4353FF] text-white pt-12 pb-14 sm:pt-16 sm:pb-16 border-b border-white/15">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff24_1px,transparent_1px)] [background-size:24px_24px] opacity-40"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-1/4 w-[480px] h-[260px] rounded-full bg-white/10 blur-3xl"
+        />
 
-      {/* Hero */}
-      <section className="relative pt-32 pb-28 bg-[#EAEBE0] text-slate-800 rounded-b-[40px] overflow-hidden border-b border-slate-300/40 z-10">
-        <div className="absolute inset-0 bg-dot-grid opacity-60 pointer-events-none z-0"></div>
-        <DecorativeIcon Icon={Megaphone} size="w-[36rem] h-[36rem]" position="absolute -right-24 -top-20" opacity="opacity-[0.03]" rotation="rotate-12" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+          <div className="lg:col-span-7 text-left">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/25 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white mb-5 backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-[#34D399]" />
+              <span>Starts Friday, Jan 29, 2027 · Full Funnel Track</span>
+            </div>
 
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative z-10">
-          
-          {/* Left Column: Heading & CTAs */}
-          <div className="flex flex-col items-start text-left lg:col-span-7 z-10">
-            <span className="px-4 py-1.5 rounded-full bg-[#2258FF]/10 border border-[#2258FF]/20 text-[#2258FF] font-bold text-xs uppercase tracking-wider mb-6">
-              Full Marketing Masterclass Track
-            </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-[56px] xl:text-[62px] font-extrabold tracking-tight leading-[1.1] mb-6 text-slate-900">
-              Digital Marketing <br/>
-              <span className="text-[#2258FF]">Training Program</span>
+            <h1 className="font-soro-display text-3xl sm:text-5xl lg:text-[54px] !font-normal !text-white leading-[1.1] tracking-[-0.025em] mb-4">
+              Digital Marketing Training Program
             </h1>
-            <p className="text-slate-655 text-lg leading-relaxed mb-8 max-w-xl font-sans">
-              Master the exact paid and organic channels businesses use to acquire leads, drive organic search traffic, and scale digital sales.
+            <p className="text-base sm:text-lg text-[#E0E7FF] leading-relaxed mb-7 max-w-xl">
+              Master the exact paid, organic, and AI search channels Nigerian
+              and global brands use to acquire qualified leads and scale revenue.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mb-8">
-              <Link href="/enroll" prefetch={false} className="px-8 py-4 rounded-xl bg-[#2258FF] hover:bg-[#1040e6] text-white font-bold text-base shadow-[0_8px_24px_rgba(34,88,255,0.2)] transition-all hover:-translate-y-0.5">
-                Register for Masterclass
+
+            <div className="flex flex-wrap gap-3 mb-6">
+              <Link
+                href="/enroll"
+                prefetch={false}
+                className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-[#F7F8FC] text-[#0B0F19] px-7 py-3.5 text-sm font-extrabold shadow-lg transition-all"
+              >
+                <span>Register for Masterclass</span>
+                <ArrowRight size={15} className="text-[#4353FF]" />
               </Link>
-              <Link href="#syllabus" prefetch={false} className="px-8 py-4 rounded-xl bg-slate-200/60 border border-slate-355 text-slate-800 font-bold text-base hover:bg-slate-200/80 transition-all">
-                View Syllabus
-              </Link>
-              <Link href="/student-work" prefetch={false} className="px-6 py-4 rounded-xl bg-white border border-slate-300 text-[#2258FF] font-bold text-base hover:bg-slate-50 transition-all">
-                See Our Work &amp; Virtual Cohorts
+              <a
+                href="#syllabus"
+                className="inline-flex items-center gap-2 rounded-full bg-white/12 hover:bg-white/20 border border-white/25 text-white px-6 py-3.5 text-sm font-bold transition-all"
+              >
+                <span>View Syllabus</span>
+              </a>
+              <Link
+                href="/digital-marketing-training-nigeria"
+                prefetch={false}
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white px-5 py-3.5 text-sm font-bold transition-all"
+              >
+                <span>Nigeria Cohort Guide →</span>
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 text-xs font-semibold text-slate-600 border-t border-slate-300 pt-6 w-full">
-              <div className="flex items-center gap-2">
-                <Check size={14} className="text-[#2258FF]" />
-                <span>Google & Meta Ads Manager Setup</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check size={14} className="text-[#2258FF]" />
-                <span>Funnels & Conversion Copywriting</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check size={14} className="text-[#2258FF]" />
-                <span>GA4 Attribution & Conversion Pixel</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check size={14} className="text-[#2258FF]" />
-                <span>Ad Budget Allocation & ROI Tracking</span>
-              </div>
+            <a
+              href={CHYWEB_LOCATION.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 px-4 py-1.5 text-xs font-medium text-white mb-6 transition-colors"
+            >
+              <MapPin size={13} className="text-[#93C5FD] flex-shrink-0" />
+              <span>{CHYWEB_LOCATION.fullAddress}</span>
+            </a>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-5 border-t border-white/20">
+              {[
+                { label: "Class Format", value: "Virtual & Physical Class" },
+                { label: "Duration", value: "10 Weeks" },
+                { label: "Tuition", value: "From ₦80k / ₦150k" },
+                { label: "Outcome", value: "Verified Certificate" },
+              ].map((s) => (
+                <div
+                  key={s.label}
+                  className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-center flex flex-col justify-center"
+                >
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#E0E7FF]">
+                    {s.label}
+                  </div>
+                  <div className="text-xs font-extrabold text-white mt-0.5">
+                    {s.value}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Right Column: Layered Marketing Widgets */}
-          <div className="hidden lg:block lg:col-span-5 relative h-[450px]">
-            {/* Base Funnel Mock */}
+          {/* Right Live Funnel Mockup */}
+          <div className="lg:col-span-5">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2 }}
-              className="absolute inset-0 bg-slate-900/75 border border-white/15 backdrop-blur-md rounded-2xl p-6 shadow-2xl flex flex-col justify-between"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="rounded-3xl bg-[#0B0F19] border border-white/15 p-6 shadow-2xl space-y-4"
             >
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <div className="flex gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-green-500/80"></span>
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <div className="flex gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/30" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/30" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/30" />
                 </div>
-                <span className="text-[10px] text-slate-400 font-mono">marketing-funnel-roi</span>
+                <span className="text-[10px] font-mono text-[#93C5FD]">
+                  chyweb-growth-funnel
+                </span>
               </div>
-              <div className="flex-1 flex flex-col gap-3 justify-center items-center">
-                <div className="w-full bg-white/5 border border-white/10 p-2.5 rounded flex justify-between text-[10px]">
-                  <span className="text-slate-300">Impression Reach</span>
-                  <strong className="text-white">125,000 Users</strong>
-                </div>
-                <div className="w-[85%] bg-brand-emerald/10 border border-brand-emerald/20 p-2.5 rounded flex justify-between text-[10px]">
-                  <span className="text-brand-emerald">Leads Acquired</span>
-                  <strong className="text-brand-emerald">4,200 (3.3%)</strong>
-                </div>
-                <div className="w-[70%] bg-brand-gold/10 border border-brand-gold/20 p-2.5 rounded flex justify-between text-[10px]">
-                  <span className="text-brand-gold">Conversions/Sales</span>
-                  <strong className="text-brand-gold">320 Paid</strong>
-                </div>
-              </div>
-            </motion.div>
 
-            {/* Floating Ads Cost Badge */}
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -top-6 -right-4 bg-white/10 border border-white/15 backdrop-blur-lg rounded-xl p-4 shadow-xl w-44 flex items-center gap-2"
-            >
-              <BarChart size={18} className="text-brand-emerald" />
-              <div>
-                <span className="text-[9px] text-slate-300 font-bold block">Ad Spend ROI</span>
-                <span className="text-xs text-white font-bold">4.2x Multiplier</span>
+              <div className="space-y-2.5">
+                <div className="rounded-xl bg-white/5 border border-white/10 px-4 py-3 flex justify-between items-center text-xs">
+                  <span className="text-slate-300">Campaign Reach</span>
+                  <strong className="text-white">220,000+ Targeted</strong>
+                </div>
+                <div className="rounded-xl bg-[#4353FF]/25 border border-[#4353FF]/40 px-4 py-3 flex justify-between items-center text-xs">
+                  <span className="text-[#E0E7FF]">Qualified Enquiries</span>
+                  <strong className="text-white">1,381+ Conversations</strong>
+                </div>
+                <div className="rounded-xl bg-white/5 border border-white/10 px-4 py-3 flex justify-between items-center text-xs">
+                  <span className="text-slate-300">GA4 Attribution</span>
+                  <strong className="text-[#93C5FD]">Verified ROAS</strong>
+                </div>
               </div>
-            </motion.div>
 
-            {/* Floating Campaign Status Badge */}
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
-              className="absolute -bottom-6 left-4 bg-slate-900 border border-brand-gold/40 backdrop-blur-md rounded-xl p-4 shadow-2xl w-44 flex items-center gap-2"
-            >
-              <Megaphone size={18} className="text-brand-gold" />
-              <div>
-                <span className="text-[9px] text-brand-gold font-bold block">Meta Campaigns</span>
-                <span className="text-xs text-white font-bold">Live Running</span>
+              <div className="grid grid-cols-2 gap-3 pt-2">
+                <div className="rounded-xl bg-white/5 border border-white/10 p-3 flex items-center gap-2">
+                  <BarChart size={16} className="text-[#93C5FD]" />
+                  <div>
+                    <div className="text-[10px] text-slate-400">Stack</div>
+                    <div className="text-xs font-bold text-white">
+                      SEO + Meta + GA4
+                    </div>
+                  </div>
+                </div>
+                <div className="rounded-xl bg-white/5 border border-white/10 p-3 flex items-center gap-2">
+                  <Megaphone size={16} className="text-[#93C5FD]" />
+                  <div>
+                    <div className="text-[10px] text-slate-400">Capstone</div>
+                    <div className="text-xs font-bold text-white">
+                      Live Portfolio
+                    </div>
+                  </div>
+                </div>
               </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Overview */}
-      <section className="py-24 bg-transparent border-b border-slate-200/60 relative z-10">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <h2 className="text-3xl font-bold text-slate-900 mb-6">Course Overview</h2>
-            <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-4">
-              Our 10-week Masterclass provides complete marketing competency. You will gain practical skills in search engine visibility, paid ad optimization, conversion copywriting, and analytics tracking.
+      {/* ================================================================
+          SECTION 2: OVERVIEW & SKILLS COVERED
+      ================================================================ */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-18">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-5">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FF] border border-[#4353FF]/20 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#4353FF] mb-3">
+              <Sparkles size={12} />
+              <span>Course Overview</span>
+            </span>
+            <h2 className="font-soro-display text-3xl sm:text-4xl !font-normal text-[#0B0F19] mb-4">
+              Learn Execution, Not Outdated Slides
+            </h2>
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed mb-4">
+              Over 10 structured weeks, you learn how to build full-funnel
+              acquisition systems—combining search rankings, Meta &amp; Google
+              advertising, conversion copywriting, and analytics reporting.
             </p>
-            <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
-              Learn how to plan integrated campaigns, structure marketing budgets, and analyze conversion channels using Google and Meta dashboard suites.
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed mb-6">
+              Want to inspect student deliverables before enrolling? Explore our
+              published campaigns and portfolios.
             </p>
+            <Link
+              href="/student-work"
+              prefetch={false}
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#4353FF] hover:underline"
+            >
+              <span>Inspect Student &amp; Client Work</span>
+              <ArrowRight size={14} />
+            </Link>
           </div>
 
-          <div className="premium-bento-card rounded-[20px] p-8 border-t-4 border-brand-emerald/30">
-            <h3 className="text-lg font-bold text-slate-900 mb-6">Skills Covered</h3>
-            <ul className="flex flex-col gap-3 text-sm text-slate-600">
-              {topics.map((t, idx) => (
-                <li key={idx} className="flex items-center gap-3">
-                  <Check size={16} className="text-brand-emerald flex-shrink-0" />
+          <div className="lg:col-span-7 rounded-3xl bg-white border border-[#E2E8F0] p-7 sm:p-8 shadow-2xs">
+            <h3 className="font-soro-display text-xl !font-normal text-[#0B0F19] mb-5">
+              Core Skills Covered
+            </h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {TOPICS.map((t) => (
+                <li
+                  key={t}
+                  className="flex items-start gap-2.5 text-xs sm:text-sm text-[#334155]"
+                >
+                  <Check
+                    size={15}
+                    className="text-[#4353FF] flex-shrink-0 mt-0.5"
+                  />
                   <span>{t}</span>
                 </li>
               ))}
@@ -182,45 +297,81 @@ export default function DigitalMarketingPage() {
         </div>
       </section>
 
-      {/* Modules */}
-      <section id="syllabus" className="py-24 bg-slate-50/50 backdrop-blur-sm relative z-10">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-3xl md:text-4xl font-bold text-center text-slate-900 mb-16 relative">
-            Syllabus & Core Modules
-            <span className="block w-16 h-1 bg-gradient-to-r from-brand-primary to-brand-secondary mx-auto mt-4 rounded"></span>
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {modules.map((m, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.05 }}
-                className="premium-bento-card rounded-[20px] p-8 hover:-translate-y-1 transition-all"
+      {/* ================================================================
+          SECTION 3: 10-MODULE SYLLABUS
+      ================================================================ */}
+      <section
+        id="syllabus"
+        className="bg-white border-y border-[#E2E8F0] py-14 sm:py-18"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FF] border border-[#4353FF]/20 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#4353FF] mb-3">
+              <span>10-Week Syllabus</span>
+            </span>
+            <h2 className="font-soro-display text-3xl sm:text-4xl !font-normal text-[#0B0F19]">
+              Syllabus &amp; Core Modules
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {MODULES.map((m) => (
+              <div
+                key={m.num}
+                className="rounded-3xl bg-[#F7F8FC] border border-[#E2E8F0] p-6 hover:border-[#4353FF]/45 hover:bg-white transition-all"
               >
-                <span className="text-xs font-bold text-brand-emerald uppercase tracking-widest block mb-2">{m.num}</span>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">{m.title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">{m.desc}</p>
-              </motion.div>
+                <span className="inline-block text-[10.5px] font-extrabold uppercase tracking-wider text-[#4353FF] bg-[#EEF2FF] px-2.5 py-1 rounded-full mb-3">
+                  {m.num}
+                </span>
+                <h3 className="font-soro-display text-xl !font-normal text-[#0B0F19] mb-2">
+                  {m.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                  {m.desc}
+                </p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* FAQ */}
-      <FaqSection faqs={faqs} title="Frequently Asked Questions About Digital Marketing" />
+      {/* ================================================================
+          SECTION 4: FAQ & ENROLLMENT CTA
+      ================================================================ */}
+      <FaqSection
+        faqs={FAQS}
+        title="Frequently Asked Questions"
+        subtitle="Clear answers about the Digital Marketing Training Program."
+        whatsappMessage="Hello ChyWeb Academy, I have a question about the Digital Marketing Training Program."
+      />
 
-      {/* CTA Box */}
-      <section id="enroll" className="py-24 bg-slate-50/50 backdrop-blur-sm text-center border-t border-slate-200/60 relative z-10">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="rounded-[32px] border border-slate-200/60 bg-white p-12 md:p-16 shadow-md">
-            <h2 className="text-3xl font-bold text-slate-900 mb-6">Build Practical Marketing Skills</h2>
-            <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-8 max-w-xl mx-auto">
-              Join the cohort and gain job-ready digital marketing skills through hands-on campaign configurations and personal mentorship.
-            </p>
-            <Link href="/enroll" prefetch={false} className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-brand-emerald hover:bg-brand-emerald-hover text-white font-bold shadow-lg hover:-translate-y-0.5 transition-all">
-              Enroll in Masterclass (₦150,000)
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-16">
+        <div className="rounded-3xl bg-[#4353FF] text-white p-8 sm:p-12 text-center shadow-xl">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider mb-4">
+            <CheckCircle2 size={12} />
+            <span>Cohort Starts Friday, Jan 29, 2027</span>
+          </div>
+          <h2 className="font-soro-display text-3xl sm:text-4xl !font-normal !text-white mb-3">
+            Build Practical Marketing Skills That Pay
+          </h2>
+          <p className="text-sm sm:text-base text-[#E0E7FF] max-w-xl mx-auto mb-7">
+            Join virtually from anywhere or physically at {CHYWEB_LOCATION.shortAddress}.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link
+              href="/enroll"
+              prefetch={false}
+              className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-[#F7F8FC] text-[#0B0F19] px-7 py-3.5 text-sm font-extrabold shadow-md transition-all"
+            >
+              <span>Enroll in Masterclass (₦150,000)</span>
+              <ArrowRight size={15} className="text-[#4353FF]" />
+            </Link>
+            <Link
+              href="/pricing"
+              prefetch={false}
+              className="inline-flex items-center gap-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white px-6 py-3.5 text-sm font-bold transition-all"
+            >
+              <span>Compare Tuition Plans</span>
             </Link>
           </div>
         </div>

@@ -445,7 +445,7 @@ export default function AutomatedRevenueSystems() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#64748b] inline-flex items-center gap-1.5">
-                    <Globe size={13} className="text-[#2258FF]" />
+                    <Globe size={13} className="text-[#4353FF]" />
                     <span>Client / Project: {activeSystem.client}</span>
                   </span>
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -522,7 +522,7 @@ export default function AutomatedRevenueSystems() {
                           value={businessInput}
                           onChange={(e) => setBusinessInput(e.target.value)}
                           placeholder="e.g. yourbusiness.com.ng or @yourbrand"
-                          className="flex-1 px-4 py-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] focus:border-[#2258FF] focus:bg-white focus:outline-none text-sm text-[#0b0f19] placeholder:text-[#94a3b8] transition-all"
+                          className="flex-1 px-4 py-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] focus:border-[#4353FF] focus:bg-white focus:outline-none text-sm text-[#0b0f19] placeholder:text-[#94a3b8] transition-all"
                         />
                         <button
                           type="submit"
@@ -545,7 +545,7 @@ export default function AutomatedRevenueSystems() {
                         <span>Free 30-min audit • Fixed pricing • Zero obligation</span>
                       </span>
                       {businessInput.trim() && (
-                        <span className="text-[#2258FF] font-bold">
+                        <span className="text-[#4353FF] font-bold">
                           ✓ Pre-filled for David on WhatsApp
                         </span>
                       )}
@@ -608,7 +608,7 @@ export default function AutomatedRevenueSystems() {
                   <div className="p-5 sm:p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <span className="text-xs font-bold text-[#0b0f19] inline-flex items-center gap-1.5">
-                        <TrendingUp size={14} className="text-[#2258FF]" />
+                        <TrendingUp size={14} className="text-[#4353FF]" />
                         <span>Verified Analytics Screenshot</span>
                       </span>
                       {activeSystem.proofImages.length > 1 && (
@@ -683,7 +683,7 @@ export default function AutomatedRevenueSystems() {
                           href={activeSystem.siteShowcase.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#2258FF] hover:underline flex-shrink-0"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#4353FF] hover:underline flex-shrink-0"
                         >
                           <span>Visit Live</span>
                           <ExternalLink size={11} />

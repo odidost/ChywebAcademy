@@ -55,7 +55,7 @@ export default function HospitalityBackgroundEffects() {
       top: "18%",
       right: "5%",
       size: 30,
-      color: "text-[#2258FF]/30 hover:text-[#2258FF]",
+      color: "text-[#4353FF]/30 hover:text-[#4353FF]",
       delay: 1.2,
       duration: 8.5,
       label: "Boutique Hotel",
@@ -95,7 +95,7 @@ export default function HospitalityBackgroundEffects() {
       top: "76%",
       right: "5%",
       size: 28,
-      color: "text-[#2258FF]/30 hover:text-[#2258FF]",
+      color: "text-[#4353FF]/30 hover:text-[#4353FF]",
       delay: 0.4,
       duration: 6,
       label: "5-Star Experience",
@@ -141,7 +141,7 @@ export default function HospitalityBackgroundEffects() {
             <div className="relative p-3 rounded-2xl bg-white/40 backdrop-blur-xs border border-white/60 shadow-xs group-hover:bg-white group-hover:shadow-lg group-hover:scale-125 transition-all duration-300">
               <IconComponent size={item.size} className={`${item.color} transition-colors duration-300`} />
               {/* Tooltip on hover */}
-              <span className="absolute -bottom-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-[#2258FF] text-white text-[10px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none shadow-md">
+              <span className="absolute -bottom-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-[#4353FF] text-white text-[10px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none shadow-md">
                 {item.label}
               </span>
             </div>
@@ -151,7 +151,7 @@ export default function HospitalityBackgroundEffects() {
 
       {/* Ambient Hospitality Glow Orbs */}
       <div className="absolute top-[10%] left-[20%] w-[500px] h-[500px] bg-amber-400/5 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-[40%] right-[15%] w-[600px] h-[600px] bg-[#2258FF]/6 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute top-[40%] right-[15%] w-[600px] h-[600px] bg-[#4353FF]/6 rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute bottom-[15%] left-[25%] w-[550px] h-[550px] bg-emerald-500/5 rounded-full blur-[140px] pointer-events-none" />
     </div>
   );

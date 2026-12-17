@@ -6,7 +6,7 @@ interface DecorativeIconProps {
   opacity?: string; // e.g. "opacity-[0.03]"
   position?: string; // e.g. "absolute top-1/2 -left-20"
   rotation?: string; // e.g. "rotate-12"
-  color?: string; // e.g. "text-[#2258FF]"
+  color?: string; // e.g. "text-[#4353FF]"
   strokeWidth?: number; // e.g. 0.4
   className?: string;
 }
@@ -17,7 +17,7 @@ export default function DecorativeIcon({
   opacity = "opacity-[0.03]",
   position = "absolute top-10 right-10",
   rotation = "rotate-0",
-  color = "text-[#2258FF]",
+  color = "text-[#4353FF]",
   strokeWidth = 0.4,
   className = ""
 }: DecorativeIconProps) {

@@ -3,17 +3,13 @@
 import { useState } from "react";
 import {
   Activity,
-  Search,
-  CheckCircle2,
-  AlertCircle,
-  ShieldAlert,
-  Bot,
   ArrowRight,
+  Bot,
+  HeartPulse,
   Loader2,
   Lock,
-  Sparkles,
   MapPin,
-  HeartPulse,
+  Search,
 } from "lucide-react";
 
 interface HealthcareVisibilityCheckerProps {
@@ -24,8 +20,9 @@ export default function HealthcareVisibilityChecker({
   onOpenAudit,
 }: HealthcareVisibilityCheckerProps) {
   const [facilityName, setFacilityName] = useState("");
-  const [cityDistrict, setCityDistrict] = useState("Lekki Phase 1 / Victoria Island, Lagos");
-  const [facilityType, setFacilityType] = useState("Multi-Specialty Clinic");
+  const [cityDistrict, setCityDistrict] = useState(
+    "Lekki Phase 1 / Victoria Island, Lagos"
+  );
   const [isScanning, setIsScanning] = useState(false);
   const [scanResult, setScanResult] = useState<null | {
     score: number;
@@ -46,74 +43,96 @@ export default function HealthcareVisibilityChecker({
       setIsScanning(false);
       setScanResult({
         score: 48,
-        mapsRanking: "Outside Google 3-Pack (Position #9–#15 for 'near me' queries)",
-        symptomCoverage: "Facility-Name Only — Invisible for 82% of local symptom searches",
-        aiSearchPresence: "Thin Entity Data — ChatGPT & Gemini cite competitors first",
-        complianceStatus: "NDPA Data Notice & 2026 E-Pharmacy verification required",
+        mapsRanking:
+          "Outside Google 3-Pack (Position #9–#15 for urgent 'near me' queries)",
+        symptomCoverage:
+          "Facility-Name Only — Invisible for 82% of local symptom searches",
+        aiSearchPresence:
+          "Thin Entity Data — ChatGPT & Gemini cite competitor hospitals first",
+        complianceStatus:
+          "NDPA data consent notice & PCN 2026 verification recommended",
       });
-    }, 1500);
+    }, 1100);
   };
 
   return (
-    <div className="bg-[#07192f] border-2 border-cyan-500/30 rounded-3xl p-6 sm:p-8 md:p-10 text-white shadow-2xl relative overflow-hidden">
-      {/* Background glow effects */}
-      <div className="absolute -top-24 -right-24 w-72 h-72 bg-cyan-600/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+    <div className="bg-gradient-to-br from-[#2332D0] via-[#1E2BA8] to-[#172185] border border-white/20 rounded-[28px] p-6 sm:p-8 md:p-10 text-white shadow-2xl relative overflow-hidden">
+      <div className="absolute -top-24 -right-24 w-72 h-72 bg-white/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-[#4353FF]/30 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-5xl mx-auto">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-white/10">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-white/15">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-2">
-              <Activity size={14} />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-[11px] font-extrabold uppercase tracking-wider mb-3">
+              <Activity size={13} />
               <span>Interactive Patient Discovery Diagnostic</span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+            <h3 className="font-soro-display text-2xl sm:text-3xl !font-normal !text-white tracking-tight">
               Test Your Facility&apos;s Online Patient Visibility
             </h3>
-            <p className="text-white/70 text-xs sm:text-sm mt-1 max-w-xl">
-              Nigeria serves 200M+ people. Are patients finding your clinic, hospital, or pharmacy when searching urgent symptoms, or are they finding a competitor?
+            <p className="text-[#E0E7FF] text-xs sm:text-sm mt-1.5 max-w-xl">
+              Nigeria serves 200M+ people. Check whether urgent local patients
+              discover your clinic, hospital, or pharmacy—or book a competitor
+              nearby.
             </p>
           </div>
 
-          <div className="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-cyan-400/20 text-cyan-300 flex items-center justify-center flex-shrink-0">
+          <div className="bg-white/5 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3 flex-shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#4353FF]/25 text-[#93C5FD] flex items-center justify-center flex-shrink-0">
               <HeartPulse size={20} />
             </div>
             <div className="text-xs">
-              <div className="text-white/60">Search Behavior Rule:</div>
-              <div className="font-bold text-cyan-300">Patients Search Symptoms, Not Names</div>
+              <div className="text-slate-400">Search Behavior Rule:</div>
+              <div className="font-bold text-[#93C5FD]">
+                Patients Search Symptoms, Not Names
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Scan Form */}
         <div className="pt-8">
-          <form onSubmit={handleScan} className="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-6">
+          <form
+            onSubmit={handleScan}
+            className="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-6"
+          >
             <div className="sm:col-span-5">
-              <label className="block text-xs font-bold text-white/80 mb-1">Facility Name</label>
+              <label className="block text-xs font-bold text-slate-300 mb-1.5">
+                Facility Name
+              </label>
               <input
                 type="text"
                 required
                 placeholder="e.g. Lifecrest Medical / Medplus Lekki"
                 value={facilityName}
                 onChange={(e) => setFacilityName(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white/10 border border-white/20 rounded-xl text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-cyan-400"
+                className="w-full px-3.5 py-2.5 bg-white/10 border border-white/20 rounded-xl text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#4353FF]"
               />
             </div>
 
             <div className="sm:col-span-4">
-              <label className="block text-xs font-bold text-white/80 mb-1">Target District / City</label>
+              <label className="block text-xs font-bold text-slate-300 mb-1.5">
+                Target District / City
+              </label>
               <select
                 value={cityDistrict}
                 onChange={(e) => setCityDistrict(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-[#0e2744] border border-white/20 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-400 cursor-pointer"
+                className="w-full px-3.5 py-2.5 bg-[#192282] border border-white/25 rounded-xl text-sm text-white focus:outline-none focus:border-white cursor-pointer"
               >
-                <option value="Lekki Phase 1 / Victoria Island, Lagos">Lekki Phase 1 / VI, Lagos</option>
-                <option value="Ikeja / GRA / Surulere, Lagos">Ikeja / Mainland, Lagos</option>
-                <option value="Maitama / Wuse 2 / Garki, Abuja">Maitama / Wuse 2, Abuja</option>
-                <option value="GRA / Old GRA, Port Harcourt">GRA, Port Harcourt</option>
-                <option value="Bodija / Ring Road, Ibadan">Bodija, Ibadan</option>
+                <option value="Lekki Phase 1 / Victoria Island, Lagos">
+                  Lekki Phase 1 / VI, Lagos
+                </option>
+                <option value="Ikeja / GRA / Surulere, Lagos">
+                  Ikeja / Mainland, Lagos
+                </option>
+                <option value="Maitama / Wuse 2 / Garki, Abuja">
+                  Maitama / Wuse 2, Abuja
+                </option>
+                <option value="GRA / Old GRA, Port Harcourt">
+                  GRA, Port Harcourt
+                </option>
+                <option value="Bodija / Ring Road, Ibadan">
+                  Bodija, Ibadan
+                </option>
               </select>
             </div>
 
@@ -121,7 +140,7 @@ export default function HealthcareVisibilityChecker({
               <button
                 type="submit"
                 disabled={isScanning}
-                className="w-full py-2.5 px-4 bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-600 hover:to-teal-600 text-white font-extrabold text-xs sm:text-sm rounded-xl shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-50"
+                className="w-full py-2.5 px-4 bg-white hover:bg-[#EEF2FF] text-[#2332D0] font-extrabold text-xs sm:text-sm rounded-xl shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-50"
               >
                 {isScanning ? (
                   <>
@@ -138,68 +157,80 @@ export default function HealthcareVisibilityChecker({
             </div>
           </form>
 
-          {/* Diagnostic Result */}
           {scanResult && (
-            <div className="bg-white/5 border border-cyan-500/40 rounded-2xl p-6 animate-fadeIn">
+            <div className="bg-white/5 border border-[#4353FF]/40 rounded-2xl p-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
                 <div>
-                  <span className="text-xs font-bold text-cyan-300 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#93C5FD] uppercase tracking-wider">
                     Diagnostic Report for {facilityName} ({cityDistrict})
                   </span>
                   <div className="text-lg font-bold text-white mt-0.5">
-                    Estimated Patient Discovery Score: <span className="text-amber-400 font-mono">{scanResult.score}/100</span> (Needs Immediate Optimization)
+                    Estimated Patient Discovery Score:{" "}
+                    <span className="text-amber-300 font-mono">
+                      {scanResult.score}/100
+                    </span>{" "}
+                    (Needs Immediate Optimisation)
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-red-500/20 border border-red-500/30 text-red-300 text-xs font-bold">
-                    Patients Leaking to Competitors
-                  </span>
-                </div>
+                <span className="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-200 text-xs font-bold w-fit">
+                  Patients Leaking to Competitors
+                </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
-                <div className="p-3.5 bg-black/20 rounded-xl border border-white/10">
-                  <div className="flex items-center gap-2 text-xs font-bold text-cyan-300 mb-1">
+                <div className="p-4 bg-[#161E72]/75 rounded-xl border border-white/15">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#93C5FD] mb-1">
                     <MapPin size={15} />
                     <span>Google Maps 3-Pack Footprint</span>
                   </div>
-                  <p className="text-xs text-white/80">{scanResult.mapsRanking}</p>
+                  <p className="text-xs text-[#E0E7FF]">
+                    {scanResult.mapsRanking}
+                  </p>
                 </div>
 
-                <div className="p-3.5 bg-black/20 rounded-xl border border-white/10">
+                <div className="p-4 bg-[#161E72]/75 rounded-xl border border-white/15">
                   <div className="flex items-center gap-2 text-xs font-bold text-amber-300 mb-1">
                     <HeartPulse size={15} />
-                    <span>Symptom & Urgent Query Visibility</span>
+                    <span>Symptom &amp; Urgent Query Visibility</span>
                   </div>
-                  <p className="text-xs text-white/80">{scanResult.symptomCoverage}</p>
+                  <p className="text-xs text-[#E0E7FF]">
+                    {scanResult.symptomCoverage}
+                  </p>
                 </div>
 
-                <div className="p-3.5 bg-black/20 rounded-xl border border-white/10">
-                  <div className="flex items-center gap-2 text-xs font-bold text-indigo-300 mb-1">
+                <div className="p-4 bg-[#161E72]/75 rounded-xl border border-white/15">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#DBEAFE] mb-1">
                     <Bot size={15} />
-                    <span>ChatGPT & Gemini AI Overviews</span>
+                    <span>ChatGPT &amp; Gemini AI Overviews</span>
                   </div>
-                  <p className="text-xs text-white/80">{scanResult.aiSearchPresence}</p>
+                  <p className="text-xs text-[#E0E7FF]">
+                    {scanResult.aiSearchPresence}
+                  </p>
                 </div>
 
-                <div className="p-3.5 bg-black/20 rounded-xl border border-white/10">
+                <div className="p-4 bg-[#161E72]/75 rounded-xl border border-white/15">
                   <div className="flex items-center gap-2 text-xs font-bold text-emerald-300 mb-1">
                     <Lock size={15} />
-                    <span>NDPA & E-Pharmacy Compliance</span>
+                    <span>NDPA &amp; E-Pharmacy Compliance</span>
                   </div>
-                  <p className="text-xs text-white/80">{scanResult.complianceStatus}</p>
+                  <p className="text-xs text-[#E0E7FF]">
+                    {scanResult.complianceStatus}
+                  </p>
                 </div>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <p className="text-xs text-white/70">
-                  Fix these gaps before a competitor claims your corridor&apos;s search volume.
+              <div className="mt-5 pt-4 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p className="text-xs text-[#E0E7FF]">
+                  Fix these gaps before another clinic captures your district&apos;s
+                  patient searches.
                 </p>
                 <button
                   type="button"
-                  onClick={() => onOpenAudit(`Healthcare Visibility & SEO Audit (${facilityName})`)}
-                  className="py-2.5 px-5 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white font-bold text-xs flex items-center gap-2 cursor-pointer transition-all shadow-lg shadow-cyan-500/25"
+                  onClick={() =>
+                    onOpenAudit(`Healthcare Visibility & SEO Audit (${facilityName})`)
+                  }
+                  className="py-2.5 px-5 rounded-full bg-white hover:bg-[#EEF2FF] text-[#2332D0] font-extrabold text-xs flex items-center gap-2 cursor-pointer transition-all shadow-lg"
                 >
                   <span>Claim Full 48-Hour Clinical Audit</span>
                   <ArrowRight size={14} />

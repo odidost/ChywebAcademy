@@ -6,7 +6,7 @@ export async function generateMetadata() {
   return getPageMetadata("/healthcare-digital-marketing-nigeria", {
     title: "Healthcare Digital Marketing in Nigeria | Hospitals, Clinics & Pharmacies",
     description:
-      "Nigeria's specialist healthcare digital marketing agency for clinics, hospitals, and pharmacies. Compliant patient acquisition, local SEO, Google Maps 3-Pack, and NDPA-safe marketing.",
+      "Nigeria's specialist healthcare digital marketing agency for clinics, hospitals, and pharmacies. One-time compliant setup for local SEO, Google Maps 3-Pack, and NDPA-safe patient acquisition.",
     keywords: [
       "Healthcare Digital Marketing in Nigeria",
       "hospital digital marketing Lagos",
@@ -16,6 +16,16 @@ export async function generateMetadata() {
       "Electronic Pharmacy Regulations 2026 marketing",
       "NDPA compliant medical marketing",
     ],
+    alternates: {
+      canonical: "https://chyweb.com.ng/healthcare-digital-marketing-nigeria",
+    },
+    openGraph: {
+      title: "Healthcare Digital Marketing in Nigeria | Hospitals, Clinics & Pharmacies",
+      description:
+        "One-time patient acquisition build, Google Maps 3-Pack optimisation, and NDPA-aligned marketing for Nigerian clinics, hospitals, and licensed pharmacies.",
+      url: "https://chyweb.com.ng/healthcare-digital-marketing-nigeria",
+      type: "website",
+    },
   });
 }
 
@@ -26,9 +36,9 @@ export default function HealthcareDigitalMarketingPage() {
       {
         "@type": "MedicalOrganization",
         "@id": "https://chyweb.com.ng/#healthcare-marketing",
-        name: "ChyWeb Academy - Healthcare Digital Marketing in Nigeria",
+        name: "ChyWeb Digital - Healthcare Digital Marketing in Nigeria",
         url: "https://chyweb.com.ng/healthcare-digital-marketing-nigeria",
-        telephone: "0906 762 3555",
+        telephone: "+234 906 762 3555",
         email: "chywebacademy@gmail.com",
         address: POSTAL_ADDRESS_SCHEMA,
         description:
@@ -39,7 +49,8 @@ export default function HealthcareDigitalMarketingPage() {
         name: "Healthcare Digital Marketing Services",
         provider: {
           "@type": "Organization",
-          name: "ChyWeb Academy",
+          name: "ChyWeb Digital",
+          url: "https://chyweb.com.ng",
         },
         areaServed: {
           "@type": "Country",
@@ -47,31 +58,31 @@ export default function HealthcareDigitalMarketingPage() {
         },
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Healthcare Marketing Packages",
+          name: "Healthcare Digital Marketing One-Time Packages",
           itemListElement: [
             {
               "@type": "Offer",
               itemOffered: {
                 "@type": "Service",
-                name: "Clinic Starter Retainer",
+                name: "Clinic Starter Package (One-Time)",
               },
-              price: "150000",
+              price: "500000",
               priceCurrency: "NGN",
             },
             {
               "@type": "Offer",
               itemOffered: {
                 "@type": "Service",
-                name: "Clinic Growth Marketing",
+                name: "Clinic Growth System (One-Time)",
               },
-              price: "350000",
+              price: "650000",
               priceCurrency: "NGN",
             },
             {
               "@type": "Offer",
               itemOffered: {
                 "@type": "Service",
-                name: "Hospital / Multi-Department Platform",
+                name: "Hospital Multi-Department Suite (One-Time)",
               },
               price: "800000",
               priceCurrency: "NGN",
@@ -80,9 +91,9 @@ export default function HealthcareDigitalMarketingPage() {
               "@type": "Offer",
               itemOffered: {
                 "@type": "Service",
-                name: "Pharmacy Visibility (2026 Regs)",
+                name: "Pharmacy Visibility Package (2026 Regs · One-Time)",
               },
-              price: "200000",
+              price: "550000",
               priceCurrency: "NGN",
             },
           ],
@@ -128,7 +139,7 @@ export default function HealthcareDigitalMarketingPage() {
             name: "How much does healthcare digital marketing cost in Nigeria?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Pricing ranges from ₦150,000 monthly for a single clinic to ₦2,000,000+ for multi-department hospitals, with website design and one-off audits available separately.",
+              text: "Our complete one-time packages are ₦500,000 for Clinic Starter, ₦550,000 for Pharmacy Visibility, ₦650,000 for Clinic Growth, and ₦800,000 for Hospital Multi-Department setups—with zero forced retainers.",
             },
           },
         ],
