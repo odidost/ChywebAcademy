@@ -139,7 +139,7 @@ export default function HealthcareDigitalMarketingPage() {
             name: "How much does healthcare digital marketing cost in Nigeria?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Our complete one-time packages are ₦500,000 for Clinic Starter, ₦550,000 for Pharmacy Visibility, ₦650,000 for Clinic Growth, and ₦800,000 for Hospital Multi-Department setups—with zero forced retainers.",
+              text: "Our complete one-time packages (30 Days Done-For-You) are ₦500,000 for Clinic Starter, ₦550,000 for Pharmacy Visibility, ₦650,000 for Clinic Growth, and ₦800,000 for Hospital Enterprise. Ad spend is separate and paid directly to your own Meta or Google Ads account.",
             },
           },
         ],

@@ -255,9 +255,9 @@ export default function HealthcareMarketingClient() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.05 }}
-            className="font-soro-display text-3xl sm:text-5xl lg:text-[54px] !font-normal !text-white leading-[1.08] tracking-[-0.025em] mb-3.5 max-w-3xl text-balance"
+            className="font-soro-display text-3xl sm:text-5xl lg:text-[52px] !font-normal !text-white leading-[1.08] tracking-[-0.025em] mb-3.5 max-w-4xl text-balance"
           >
-            Healthcare Digital Marketing Across Nigeria
+            Healthcare Digital Marketing Across Lagos, Nigeria
           </motion.h1>
 
           <motion.p
@@ -333,7 +333,7 @@ export default function HealthcareMarketingClient() {
               { label: "National Reach", value: "109M+ Online NG" },
               { label: "E-Pharmacy Rules", value: "PCN 2026 Aligned" },
               { label: "Patient Privacy", value: "NDPA Safe Forms" },
-              { label: "One-Time Build", value: "From ₦500,000" },
+              { label: "One-Time Build", value: "30 Days Done-For-You" },
             ].map((spec) => (
               <div
                 key={spec.label}
@@ -783,7 +783,9 @@ export default function HealthcareMarketingClient() {
               <button
                 type="button"
                 onClick={() =>
-                  selectPackageAndScroll("Clinic Growth (₦650,000 One-Time)")
+                  selectPackageAndScroll(
+                    "Clinic Growth (₦650,000 One-Time · 30 Days Done-For-You)"
+                  )
                 }
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F8FC] hover:bg-[#EEF2FF] border border-[#E2E8F0] px-5 py-3 text-xs font-bold text-[#141C4D] transition-colors cursor-pointer"
               >
@@ -1035,18 +1037,33 @@ export default function HealthcareMarketingClient() {
         id="pricing"
         className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20"
       >
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-10">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E2E8F0] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#4353FF] shadow-2xs mb-3">
             <TrendingUp size={12} />
-            <span>05 / One-Time Clinical Investment</span>
+            <span>05 / One-Time Payment &middot; 30 Days Done-For-You</span>
           </span>
           <h2 className="font-soro-display text-3xl sm:text-4xl !font-normal text-[#141C4D] mb-2">
             Healthcare Digital Marketing Packages in Nigeria
           </h2>
           <p className="text-sm text-[#475569]">
-            Clear, one-time project fees by facility type—zero forced monthly
-            retainers, 100% asset ownership.
+            One-time payment covering a full 30-day Done-For-You build, launch &amp;
+            optimisation sprint—zero forced monthly retainers, 100% asset ownership.
           </p>
+        </div>
+
+        {/* Transparent Billing & Ad Spend Ownership Notice */}
+        <div className="max-w-4xl mx-auto mb-9 rounded-2xl bg-[#EEF2FF] border border-[#4353FF]/25 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-[13px] text-[#141C4D]">
+          <div className="flex items-start sm:items-center gap-2.5">
+            <ShieldCheck size={17} className="text-[#4353FF] flex-shrink-0 mt-0.5 sm:mt-0" />
+            <span>
+              <strong>Ad Spend Is Separate:</strong> Your advertising budget is{" "}
+              <strong>paid directly to your own Meta or Google Ads account</strong>
+              —we never mark up or hold your ad budget.
+            </span>
+          </div>
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-white border border-[#4353FF]/20 text-[10.5px] font-extrabold uppercase tracking-wider text-[#4353FF] whitespace-nowrap w-fit">
+            100% Ad Account Ownership
+          </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8 items-stretch">
@@ -1242,7 +1259,7 @@ export default function HealthcareMarketingClient() {
                     "Google Maps 3-Pack district ranking check",
                     "Symptom & urgent query gap snapshot",
                     "NDPA consent & 2026 E-Pharmacy review",
-                    "Clear one-time scope & launch timeline",
+                    "30-day Done-For-You launch & ad budget plan",
                   ].map((item) => (
                     <div
                       key={item}
