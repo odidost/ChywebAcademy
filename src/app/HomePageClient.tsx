@@ -1346,14 +1346,15 @@ export default function HomePageClient() {
                   <span>Discuss Strategy</span>
                   <ArrowRight size={15} />
                 </a>
-                <Link
-                  href="/seo-agency-nigeria"
-                  prefetch={false}
+                <a
+                  href="https://docs.google.com/presentation/d/1KyvBl-ELEAerCbYDDa-px8qnggOlYUcx/edit?slide=id.p12#slide=id.p12"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 px-6 py-3.5 rounded-full bg-white hover:bg-[#F7F8FC] text-[#0F172A] border border-[#E5E7EB] hover:border-[#4353FF] font-semibold text-sm transition-colors"
                 >
                   <span>SEO Results</span>
                   <ArrowUpRight size={15} />
-                </Link>
+                </a>
               </div>
             </div>
 
@@ -1438,14 +1439,15 @@ export default function HomePageClient() {
                   <span>Discuss Your Build</span>
                   <ArrowRight size={15} />
                 </a>
-                <Link
-                  href="/student-work"
-                  prefetch={false}
+                <a
+                  href="https://docs.google.com/presentation/d/16MKpNZDsmSBWfDNQST2YfvIxNRTMAz_w/edit?usp=sharing&ouid=102164691056328297729&rtpof=true&sd=true"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 px-6 py-3.5 rounded-full bg-white hover:bg-[#F7F8FC] text-[#0F172A] border border-[#E5E7EB] hover:border-[#4353FF] font-semibold text-sm transition-colors"
                 >
                   <span>View Portfolio</span>
                   <ArrowUpRight size={15} />
-                </Link>
+                </a>
               </div>
             </div>
           </div>

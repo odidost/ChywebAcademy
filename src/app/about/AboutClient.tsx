@@ -531,14 +531,15 @@ export default function AboutClient() {
                   <span>Discuss Strategy</span>
                   <ArrowRight size={14} />
                 </a>
-                <Link
-                  href="/seo-agency-nigeria"
-                  prefetch={false}
+                <a
+                  href="https://docs.google.com/presentation/d/1KyvBl-ELEAerCbYDDa-px8qnggOlYUcx/edit?slide=id.p12#slide=id.p12"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white hover:border-[#4353FF] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#0B0F19] transition-colors"
                 >
                   <span>SEO Practice</span>
                   <ArrowUpRight size={14} />
-                </Link>
+                </a>
               </div>
             </div>
           </motion.div>
@@ -579,14 +580,15 @@ export default function AboutClient() {
                   <span>Discuss Your Build</span>
                   <ArrowRight size={14} />
                 </a>
-                <Link
-                  href="/student-work"
-                  prefetch={false}
+                <a
+                  href="https://docs.google.com/presentation/d/16MKpNZDsmSBWfDNQST2YfvIxNRTMAz_w/edit?usp=sharing&ouid=102164691056328297729&rtpof=true&sd=true"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white hover:border-[#4353FF] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#0B0F19] transition-colors"
                 >
                   <span>View Portfolio</span>
                   <ArrowUpRight size={14} />
-                </Link>
+                </a>
               </div>
             </div>
 
